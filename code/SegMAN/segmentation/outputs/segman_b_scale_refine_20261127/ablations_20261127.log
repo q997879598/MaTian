@@ -1,0 +1,14 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_scale_refine_20261127/best_scale_refine_20261127.pth
+ablation 50 198
+ablation 100 198
+ablation 150 198
+Traceback (most recent call last):
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/ablate_scale_refine_20261127.py", line 64, in <module>
+    main()
+  File "/root/miniconda3/envs/segman/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/ablate_scale_refine_20261127.py", line 58, in main
+    raise RuntimeError(f'Full-model replay mismatch in {subset} {key}')
+RuntimeError: Full-model replay mismatch in all mIoU

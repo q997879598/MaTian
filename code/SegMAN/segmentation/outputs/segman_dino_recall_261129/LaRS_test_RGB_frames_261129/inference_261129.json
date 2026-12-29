@@ -1,0 +1,8 @@
+{
+  "method": "balanced",
+  "weights": {
+    "outputs/segman_dino_recall_261129/dinov2_vitb14_261129.pth": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "outputs/segman_dino_recall_261129/expert_261129.pth": "92b5f469fa8333dcda6077381b8fe595dda59c380e3734b36213a4c3d9b30532",
+    "outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth": "3009d152ae5fae68ac9632329ec9f24f95cc6e01d3a09f59ddf52e787fbfa404"
+  }
+}

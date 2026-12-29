@@ -1,0 +1,3 @@
+Executing tools/ablate_scale_refine_20261128.py
+Executing tools/train_appearance_refine_20261128.py
+Selected appearance_refine and wrote outputs/segman_b_resume_20261128/run_summary_20261128.json

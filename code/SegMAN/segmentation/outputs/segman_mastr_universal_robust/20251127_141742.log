@@ -1,0 +1,1011 @@
+2025-11-27 14:17:42,904 - mmseg - INFO - Multi-processing start method is `None`
+2025-11-27 14:17:42,905 - mmseg - INFO - OpenCV num_threads is `12
+2025-11-27 14:17:42,905 - mmseg - INFO - OMP num threads is 12
+2025-11-27 14:17:42,905 - mmseg - INFO - MKL num threads is 12
+2025-11-27 14:17:42,965 - mmseg - INFO - Environment info:
+------------------------------------------------------------
+sys.platform: linux
+Python: 3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]
+CUDA available: True
+GPU 0: NVIDIA vGPU-32GB
+CUDA_HOME: /usr/local/cuda
+NVCC: Cuda compilation tools, release 12.1, V12.1.105
+GCC: gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
+PyTorch: 2.1.2+cu121
+PyTorch compiling details: PyTorch built with:
+  - GCC 9.3
+  - C++ Version: 201703
+  - Intel(R) oneAPI Math Kernel Library Version 2022.2-Product Build 20220804 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.1.1 (Git Hash 64f6bcbcbab628e96f33a62c3e975f8535a7bde4)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX512
+  - CUDA Runtime 12.1
+  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90
+  - CuDNN 8.9.2
+  - Magma 2.6.1
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=12.1, CUDNN_VERSION=8.9.2, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=0 -fabi-version=11 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DUSE_FBGEMM -DUSE_QNNPACK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-unused-parameter -Wno-unused-function -Wno-unused-result -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wno-psabi -Wno-error=pedantic -Wno-error=old-style-cast -Wno-invalid-partial-specialization -Wno-unused-private-field -Wno-aligned-allocation-unavailable -Wno-missing-braces -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Werror=cast-function-type -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_DISABLE_GPU_ASSERTS=ON, TORCH_VERSION=2.1.2, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, 
+
+TorchVision: 0.16.2+cu121
+OpenCV: 4.11.0
+MMCV: 1.7.2
+MMCV Compiler: GCC 9.3
+MMCV CUDA Compiler: 12.1
+MMSegmentation: 0.30.0+ac60643
+------------------------------------------------------------
+
+2025-11-27 14:17:42,966 - mmseg - INFO - Distributed training: False
+2025-11-27 14:17:44,881 - mmseg - INFO - Config:
+norm_cfg = dict(type='SyncBN', requires_grad=True)
+model = dict(
+    type='EncoderDecoder',
+    pretrained=None,
+    backbone=dict(
+        type='SegMANEncoder_b',
+        style='pytorch',
+        pretrained='/root/autodl-tmp/SegMAN/pretrained/SegMAN_Encoder_b.pth.tar'
+    ),
+    decode_head=dict(
+        type='MaritimeSegMANDecoder',
+        in_channels=[96, 160, 364, 560],
+        in_index=[0, 1, 2, 3],
+        channels=180,
+        dropout_ratio=0.1,
+        num_classes=3,
+        norm_cfg=dict(type='SyncBN', requires_grad=True),
+        align_corners=False,
+        decoder_params=dict(embed_dim=128),
+        loss_decode=[
+            dict(type='CrossEntropyLoss', use_sigmoid=False, loss_weight=1.0),
+            dict(type='DiceLoss', use_sigmoid=False, loss_weight=3.0)
+        ],
+        feat_proj_dim=320,
+        sampler=None),
+    train_cfg=dict(),
+    test_cfg=dict(mode='whole'))
+dataset_type = 'MaSTr1325Dataset'
+data_root = '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325'
+img_norm_cfg = dict(
+    mean=[123.675, 116.28, 103.53], std=[58.395, 57.12, 57.375], to_rgb=True)
+crop_size = (512, 512)
+train_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(type='LoadAnnotations'),
+    dict(type='Resize', img_scale=(1325, 954), ratio_range=(0.5, 2.0)),
+    dict(type='RandomCrop', crop_size=(512, 512), cat_max_ratio=0.75),
+    dict(type='RandomFlip', prob=0.5),
+    dict(
+        type='PhotoMetricDistortion',
+        brightness_delta=32,
+        contrast_range=(0.5, 1.5),
+        saturation_range=(0.0, 2.0),
+        hue_delta=18),
+    dict(
+        type='Normalize',
+        mean=[123.675, 116.28, 103.53],
+        std=[58.395, 57.12, 57.375],
+        to_rgb=True),
+    dict(type='Pad', size=(512, 512), pad_val=0, seg_pad_val=255),
+    dict(type='DefaultFormatBundle'),
+    dict(type='Collect', keys=['img', 'gt_semantic_seg'])
+]
+test_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(
+        type='MultiScaleFlipAug',
+        img_scale=(2048, 2048),
+        flip=False,
+        transforms=[
+            dict(type='Resize', keep_ratio=True),
+            dict(type='RandomFlip'),
+            dict(
+                type='Normalize',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(type='Pad', size_divisor=32, pad_val=0, seg_pad_val=255),
+            dict(type='ImageToTensor', keys=['img']),
+            dict(type='Collect', keys=['img'])
+        ])
+]
+data = dict(
+    samples_per_gpu=4,
+    workers_per_gpu=4,
+    train=[
+        dict(
+            type='MaSTr1325Dataset',
+            data_root=None,
+            img_dir=
+            '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/images',
+            ann_dir='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/masks',
+            split=
+            '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/train_images_clear.txt',
+            pipeline=[
+                dict(type='LoadImageFromFile'),
+                dict(type='LoadAnnotations'),
+                dict(
+                    type='Resize',
+                    img_scale=(1325, 954),
+                    ratio_range=(0.5, 2.0)),
+                dict(
+                    type='RandomCrop',
+                    crop_size=(512, 512),
+                    cat_max_ratio=0.75),
+                dict(type='RandomFlip', prob=0.5),
+                dict(
+                    type='PhotoMetricDistortion',
+                    brightness_delta=32,
+                    contrast_range=(0.5, 1.5),
+                    saturation_range=(0.0, 2.0),
+                    hue_delta=18),
+                dict(
+                    type='Normalize',
+                    mean=[123.675, 116.28, 103.53],
+                    std=[58.395, 57.12, 57.375],
+                    to_rgb=True),
+                dict(type='Pad', size=(512, 512), pad_val=0, seg_pad_val=255),
+                dict(type='DefaultFormatBundle'),
+                dict(type='Collect', keys=['img', 'gt_semantic_seg'])
+            ]),
+        dict(
+            type='MaSTr1325Dataset',
+            data_root=None,
+            img_dir=
+            '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_Fog/images',
+            ann_dir='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/masks',
+            split=
+            '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_Fog/train_images_fog.txt',
+            pipeline=[
+                dict(type='LoadImageFromFile'),
+                dict(type='LoadAnnotations'),
+                dict(
+                    type='Resize',
+                    img_scale=(1325, 954),
+                    ratio_range=(0.5, 2.0)),
+                dict(
+                    type='RandomCrop',
+                    crop_size=(512, 512),
+                    cat_max_ratio=0.75),
+                dict(type='RandomFlip', prob=0.5),
+                dict(
+                    type='PhotoMetricDistortion',
+                    brightness_delta=32,
+                    contrast_range=(0.5, 1.5),
+                    saturation_range=(0.0, 2.0),
+                    hue_delta=18),
+                dict(
+                    type='Normalize',
+                    mean=[123.675, 116.28, 103.53],
+                    std=[58.395, 57.12, 57.375],
+                    to_rgb=True),
+                dict(type='Pad', size=(512, 512), pad_val=0, seg_pad_val=255),
+                dict(type='DefaultFormatBundle'),
+                dict(type='Collect', keys=['img', 'gt_semantic_seg'])
+            ])
+    ],
+    val=[
+        dict(
+            type='MaSTr1325Dataset',
+            data_root=None,
+            img_dir=
+            '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/images',
+            ann_dir='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/masks',
+            split=
+            '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/val_images_clear.txt',
+            pipeline=[
+                dict(type='LoadImageFromFile'),
+                dict(
+                    type='MultiScaleFlipAug',
+                    img_scale=(2048, 2048),
+                    flip=False,
+                    transforms=[
+                        dict(type='Resize', keep_ratio=True),
+                        dict(type='RandomFlip'),
+                        dict(
+                            type='Normalize',
+                            mean=[123.675, 116.28, 103.53],
+                            std=[58.395, 57.12, 57.375],
+                            to_rgb=True),
+                        dict(
+                            type='Pad',
+                            size_divisor=32,
+                            pad_val=0,
+                            seg_pad_val=255),
+                        dict(type='ImageToTensor', keys=['img']),
+                        dict(type='Collect', keys=['img'])
+                    ])
+            ]),
+        dict(
+            type='MaSTr1325Dataset',
+            data_root=None,
+            img_dir=
+            '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_Fog/images',
+            ann_dir='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/masks',
+            split=
+            '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_Fog/val_images_fog.txt',
+            pipeline=[
+                dict(type='LoadImageFromFile'),
+                dict(
+                    type='MultiScaleFlipAug',
+                    img_scale=(2048, 2048),
+                    flip=False,
+                    transforms=[
+                        dict(type='Resize', keep_ratio=True),
+                        dict(type='RandomFlip'),
+                        dict(
+                            type='Normalize',
+                            mean=[123.675, 116.28, 103.53],
+                            std=[58.395, 57.12, 57.375],
+                            to_rgb=True),
+                        dict(
+                            type='Pad',
+                            size_divisor=32,
+                            pad_val=0,
+                            seg_pad_val=255),
+                        dict(type='ImageToTensor', keys=['img']),
+                        dict(type='Collect', keys=['img'])
+                    ])
+            ])
+    ],
+    test=[
+        dict(
+            type='MaSTr1325Dataset',
+            data_root=None,
+            img_dir=
+            '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/images',
+            ann_dir='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/masks',
+            split=
+            '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/val_images_clear.txt',
+            pipeline=[
+                dict(type='LoadImageFromFile'),
+                dict(
+                    type='MultiScaleFlipAug',
+                    img_scale=(2048, 2048),
+                    flip=False,
+                    transforms=[
+                        dict(type='Resize', keep_ratio=True),
+                        dict(type='RandomFlip'),
+                        dict(
+                            type='Normalize',
+                            mean=[123.675, 116.28, 103.53],
+                            std=[58.395, 57.12, 57.375],
+                            to_rgb=True),
+                        dict(
+                            type='Pad',
+                            size_divisor=32,
+                            pad_val=0,
+                            seg_pad_val=255),
+                        dict(type='ImageToTensor', keys=['img']),
+                        dict(type='Collect', keys=['img'])
+                    ])
+            ]),
+        dict(
+            type='MaSTr1325Dataset',
+            data_root=None,
+            img_dir=
+            '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_Fog/images',
+            ann_dir='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/masks',
+            split=
+            '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_Fog/val_images_fog.txt',
+            pipeline=[
+                dict(type='LoadImageFromFile'),
+                dict(
+                    type='MultiScaleFlipAug',
+                    img_scale=(2048, 2048),
+                    flip=False,
+                    transforms=[
+                        dict(type='Resize', keep_ratio=True),
+                        dict(type='RandomFlip'),
+                        dict(
+                            type='Normalize',
+                            mean=[123.675, 116.28, 103.53],
+                            std=[58.395, 57.12, 57.375],
+                            to_rgb=True),
+                        dict(
+                            type='Pad',
+                            size_divisor=32,
+                            pad_val=0,
+                            seg_pad_val=255),
+                        dict(type='ImageToTensor', keys=['img']),
+                        dict(type='Collect', keys=['img'])
+                    ])
+            ])
+    ])
+log_config = dict(
+    interval=50, hooks=[dict(type='TextLoggerHook', by_epoch=False)])
+dist_params = dict(backend='nccl')
+log_level = 'INFO'
+load_from = 'outputs/segman_mastr_mixed_final/best_weighted_final.pth'
+resume_from = None
+workflow = [('train', 1)]
+cudnn_benchmark = True
+optimizer = dict(
+    type='AdamW',
+    lr=1e-05,
+    betas=(0.9, 0.999),
+    weight_decay=0.01,
+    paramwise_cfg=dict(
+        custom_keys=dict(
+            pos_block=dict(decay_mult=0.0),
+            norm=dict(decay_mult=0.0),
+            head=dict(lr_mult=10.0))))
+optimizer_config = dict(
+    type='GradientCumulativeOptimizerHook',
+    cumulative_iters=2,
+    grad_clip=dict(max_norm=5.0, norm_type=2))
+lr_config = dict(
+    policy='poly',
+    warmup='linear',
+    warmup_iters=1500,
+    warmup_ratio=1e-06,
+    power=1.0,
+    min_lr=0.0,
+    by_epoch=False)
+runner = dict(type='IterBasedRunner', max_iters=10000)
+checkpoint_config = dict(by_epoch=False, interval=2000, max_keep_ckpts=-1)
+evaluation = dict(interval=170000, metric='mIoU')
+clear_root = '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325'
+fog_root = '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_Fog'
+train_clear_split = '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/train_images_clear.txt'
+val_clear_split = '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/val_images_clear.txt'
+train_fog_split = '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_Fog/train_images_fog.txt'
+val_fog_split = '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_Fog/val_images_fog.txt'
+ds_train_clear = dict(
+    type='MaSTr1325Dataset',
+    data_root=None,
+    img_dir='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/images',
+    ann_dir='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/masks',
+    split=
+    '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/train_images_clear.txt',
+    pipeline=[
+        dict(type='LoadImageFromFile'),
+        dict(type='LoadAnnotations'),
+        dict(type='Resize', img_scale=(1325, 954), ratio_range=(0.5, 2.0)),
+        dict(type='RandomCrop', crop_size=(512, 512), cat_max_ratio=0.75),
+        dict(type='RandomFlip', prob=0.5),
+        dict(
+            type='PhotoMetricDistortion',
+            brightness_delta=32,
+            contrast_range=(0.5, 1.5),
+            saturation_range=(0.0, 2.0),
+            hue_delta=18),
+        dict(
+            type='Normalize',
+            mean=[123.675, 116.28, 103.53],
+            std=[58.395, 57.12, 57.375],
+            to_rgb=True),
+        dict(type='Pad', size=(512, 512), pad_val=0, seg_pad_val=255),
+        dict(type='DefaultFormatBundle'),
+        dict(type='Collect', keys=['img', 'gt_semantic_seg'])
+    ])
+ds_train_fog = dict(
+    type='MaSTr1325Dataset',
+    data_root=None,
+    img_dir='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_Fog/images',
+    ann_dir='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/masks',
+    split=
+    '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_Fog/train_images_fog.txt',
+    pipeline=[
+        dict(type='LoadImageFromFile'),
+        dict(type='LoadAnnotations'),
+        dict(type='Resize', img_scale=(1325, 954), ratio_range=(0.5, 2.0)),
+        dict(type='RandomCrop', crop_size=(512, 512), cat_max_ratio=0.75),
+        dict(type='RandomFlip', prob=0.5),
+        dict(
+            type='PhotoMetricDistortion',
+            brightness_delta=32,
+            contrast_range=(0.5, 1.5),
+            saturation_range=(0.0, 2.0),
+            hue_delta=18),
+        dict(
+            type='Normalize',
+            mean=[123.675, 116.28, 103.53],
+            std=[58.395, 57.12, 57.375],
+            to_rgb=True),
+        dict(type='Pad', size=(512, 512), pad_val=0, seg_pad_val=255),
+        dict(type='DefaultFormatBundle'),
+        dict(type='Collect', keys=['img', 'gt_semantic_seg'])
+    ])
+ds_val_clear = dict(
+    type='MaSTr1325Dataset',
+    data_root=None,
+    img_dir='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/images',
+    ann_dir='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/masks',
+    split=
+    '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/val_images_clear.txt',
+    pipeline=[
+        dict(type='LoadImageFromFile'),
+        dict(
+            type='MultiScaleFlipAug',
+            img_scale=(2048, 2048),
+            flip=False,
+            transforms=[
+                dict(type='Resize', keep_ratio=True),
+                dict(type='RandomFlip'),
+                dict(
+                    type='Normalize',
+                    mean=[123.675, 116.28, 103.53],
+                    std=[58.395, 57.12, 57.375],
+                    to_rgb=True),
+                dict(type='Pad', size_divisor=32, pad_val=0, seg_pad_val=255),
+                dict(type='ImageToTensor', keys=['img']),
+                dict(type='Collect', keys=['img'])
+            ])
+    ])
+ds_val_fog = dict(
+    type='MaSTr1325Dataset',
+    data_root=None,
+    img_dir='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_Fog/images',
+    ann_dir='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325/masks',
+    split=
+    '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_Fog/val_images_fog.txt',
+    pipeline=[
+        dict(type='LoadImageFromFile'),
+        dict(
+            type='MultiScaleFlipAug',
+            img_scale=(2048, 2048),
+            flip=False,
+            transforms=[
+                dict(type='Resize', keep_ratio=True),
+                dict(type='RandomFlip'),
+                dict(
+                    type='Normalize',
+                    mean=[123.675, 116.28, 103.53],
+                    std=[58.395, 57.12, 57.375],
+                    to_rgb=True),
+                dict(type='Pad', size_divisor=32, pad_val=0, seg_pad_val=255),
+                dict(type='ImageToTensor', keys=['img']),
+                dict(type='Collect', keys=['img'])
+            ])
+    ])
+find_unused_parameters = False
+work_dir = 'outputs/segman_mastr_universal_robust'
+gpu_ids = [0]
+auto_resume = False
+
+2025-11-27 14:17:44,882 - mmseg - INFO - Set random seed to 918508087, deterministic: False
+2025-11-27 14:17:46,846 - mmseg - INFO - loaded pretrained weights using state_dict_ema from /root/autodl-tmp/SegMAN/pretrained/SegMAN_Encoder_b.pth.tar
+2025-11-27 14:17:47,056 - mmseg - INFO - EncoderDecoder(
+  (backbone): SegMANEncoder(
+    (patch_embed): Sequential(
+      (0): Conv2d(3, 48, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+      (1): BatchNorm2d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): GELU(approximate='none')
+      (3): Conv2d(48, 48, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (4): BatchNorm2d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (5): GELU(approximate='none')
+      (6): Conv2d(48, 96, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+      (7): BatchNorm2d(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (8): GELU(approximate='none')
+      (9): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (10): BatchNorm2d(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (layers): ModuleList(
+      (0): BasicLayer(
+        (rope): RoPE()
+        (blocks): ModuleList(
+          (0-3): 4 x Block(
+            (cpe1): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+            (norm1): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(96, 96, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=96)
+              (proj): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+                (1): BatchNorm2d(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 4x21x21])
+            )
+            (cpe2): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+            (norm2): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(96, 384, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=384)
+              (fc2): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): Identity()
+            (layer_scale1): LayerScale(96, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(96, init_value=1e-06, bias=True)
+          )
+        )
+      )
+      (1): Sequential(
+        (0): Conv2d(96, 160, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (1): BatchNorm2d(160, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+      (2): BasicLayer(
+        (rope): RoPE()
+        (blocks): ModuleList(
+          (0-3): 4 x Block(
+            (cpe1): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+            (norm1): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(160, 480, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(160, 160, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=160)
+              (proj): Conv2d(160, 160, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+                (1): BatchNorm2d(160, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 8x17x17])
+            )
+            (cpe2): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+            (norm2): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(160, 640, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(640, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=640)
+              (fc2): Conv2d(640, 160, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): Identity()
+            (layer_scale1): LayerScale(160, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(160, init_value=1e-06, bias=True)
+          )
+        )
+      )
+      (3): Sequential(
+        (0): Conv2d(160, 364, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+      (4): BasicLayer(
+        (rope): RoPE()
+        (blocks): ModuleList(
+          (0-17): 18 x Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): Identity()
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+        )
+      )
+      (5): Sequential(
+        (0): Conv2d(364, 560, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (1): BatchNorm2d(560, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+      (6): BasicLayer(
+        (rope): RoPE()
+        (blocks): ModuleList(
+          (0-3): 4 x Block(
+            (cpe1): Conv2d(560, 560, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=560)
+            (norm1): LayerNorm2d((560,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(560, 1680, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(560, 560, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=560)
+              (proj): Conv2d(560, 560, kernel_size=(1, 1), stride=(1, 1))
+              (rpb): ParameterList(
+                  (0): Parameter containing: [torch.float32 of size 20x13x13]
+                  (1): Parameter containing: [torch.float32 of size 20x49x49]
+              )
+            )
+            (cpe2): Conv2d(560, 560, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=560)
+            (norm2): LayerNorm2d((560,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(560, 1680, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1680, 1680, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1680)
+              (fc2): Conv2d(1680, 560, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): Identity()
+            (layer_scale1): LayerScale(560, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(560, init_value=1e-06, bias=True)
+          )
+        )
+      )
+      (7): Identity()
+    )
+  )
+  (decode_head): MaritimeSegMANDecoder(
+    input_transform=multiple_select, ignore_index=255, align_corners=False
+    (loss_decode): ModuleList(
+      (0): CrossEntropyLoss(avg_non_ignore=False)
+      (1): DiceLoss()
+    )
+    (conv_seg): Conv2d(180, 3, kernel_size=(1, 1), stride=(1, 1))
+    (dropout): Dropout2d(p=0.1, inplace=False)
+    (conv_downsample_2): ConvModule(
+      (conv): Conv2d(180, 360, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+      (bn): _BatchNormXd(360, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+    (conv_downsample_4): ConvModule(
+      (conv): Conv2d(180, 720, kernel_size=(5, 5), stride=(4, 4), padding=(1, 1), bias=False)
+      (bn): _BatchNormXd(720, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+    (linear_c4): MLP(
+      (proj): Linear(in_features=560, out_features=320, bias=True)
+    )
+    (linear_c3): MLP(
+      (proj): Linear(in_features=364, out_features=320, bias=True)
+    )
+    (linear_c2): MLP(
+      (proj): Linear(in_features=160, out_features=320, bias=True)
+    )
+    (linear_fuse): ConvModule(
+      (conv): Conv2d(960, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+    (reduce_channels): ModuleList(
+      (0): ConvModule(
+        (conv): Conv2d(720, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (1): ConvModule(
+        (conv): Conv2d(1440, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (2): ConvModule(
+        (conv): Conv2d(2880, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+    )
+    (vssm): VSSMBlock(
+      (norm1): LayerNorm2d((540,), eps=1e-06, elementwise_affine=True)
+      (cpe1): Conv2d(540, 540, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=540)
+      (token_mixer): VSSM()
+      (norm2): LayerNorm2d((540,), eps=1e-06, elementwise_affine=True)
+      (cpe2): Conv2d(540, 540, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=540)
+      (mlp): FFN(
+        (fc1): Conv2d(540, 2160, kernel_size=(1, 1), stride=(1, 1))
+        (act_layer): GELU(approximate='none')
+        (dwconv): Conv2d(2160, 2160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=2160)
+        (fc2): Conv2d(2160, 540, kernel_size=(1, 1), stride=(1, 1))
+        (drop): Identity()
+      )
+      (drop_path): Identity()
+      (layer_scale1): Identity()
+      (layer_scale2): Identity()
+    )
+    (short_path): ConvModule(
+      (conv): Conv2d(180, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+    (image_pool): Sequential(
+      (0): AdaptiveAvgPool2d(output_size=1)
+      (1): ConvModule(
+        (conv): Conv2d(180, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+    )
+    (proj_out): ConvModule(
+      (conv): Conv2d(540, 320, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): _BatchNormXd(320, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+    (cat): ConvModule(
+      (conv): Conv2d(1860, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+    (strip_pooling): StripPooling(
+      (pool_h): AdaptiveAvgPool2d(output_size=(1, None))
+      (pool_v): AdaptiveAvgPool2d(output_size=(None, 1))
+      (conv_h): ConvModule(
+        (conv): Conv2d(180, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+      (conv_v): ConvModule(
+        (conv): Conv2d(180, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+    )
+    (vis_gating): VisibilityGating(
+      (avg_pool): AdaptiveAvgPool2d(output_size=1)
+      (fc): Sequential(
+        (0): Linear(in_features=180, out_features=11, bias=False)
+        (1): ReLU(inplace=True)
+        (2): Linear(in_features=11, out_features=180, bias=False)
+        (3): Sigmoid()
+      )
+    )
+  )
+  init_cfg={'type': 'Normal', 'std': 0.01, 'override': {'name': 'conv_seg'}}
+)
+2025-11-27 14:17:47,147 - mmseg - INFO - Loaded 1060 images
+2025-11-27 14:17:47,150 - mmseg - INFO - Loaded 1060 images
+2025-11-27 14:17:49,910 - mmseg - INFO - Loaded 265 images
+2025-11-27 14:17:49,912 - mmseg - INFO - Loaded 265 images
+2025-11-27 14:17:49,913 - mmseg - INFO - load checkpoint from local path: outputs/segman_mastr_mixed_final/best_weighted_final.pth
+2025-11-27 14:17:50,793 - mmseg - INFO - Start running, host: root@autodl-container-85b6438982-cd4fb773, work_dir: /root/autodl-tmp/SegMAN/segmentation/outputs/segman_mastr_universal_robust
+2025-11-27 14:17:50,793 - mmseg - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) PolyLrUpdaterHook                  
+(NORMAL      ) CheckpointHook                     
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) PolyLrUpdaterHook                  
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) PolyLrUpdaterHook                  
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+ -------------------- 
+after_train_iter:
+(ABOVE_NORMAL) GradientCumulativeOptimizerHook    
+(NORMAL      ) CheckpointHook                     
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) CheckpointHook                     
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_val_epoch:
+(LOW         ) IterTimerHook                      
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_val_iter:
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_val_epoch:
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+after_run:
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+2025-11-27 14:17:50,794 - mmseg - INFO - workflow: [('train', 1)], max: 10000 iters
+2025-11-27 14:17:50,794 - mmseg - INFO - Checkpoints will be saved to /root/autodl-tmp/SegMAN/segmentation/outputs/segman_mastr_universal_robust by HardDiskBackend.
+2025-11-27 14:17:52,347 - mmseg - WARNING - GradientCumulativeOptimizerHook may slightly decrease performance if the model has BatchNorm layers.
+2025-11-27 14:18:15,954 - mmseg - INFO - Iter [50/10000]	lr: 3.251e-07, eta: 1:22:52, time: 0.500, data_time: 0.017, memory: 19944, decode.loss_ce: 0.0960, decode.loss_dice: 0.1020, decode.acc_seg: 95.3674, loss: 0.1980, grad_norm: 1.5751
+2025-11-27 14:18:38,897 - mmseg - INFO - Iter [100/10000]	lr: 6.535e-07, eta: 1:19:04, time: 0.459, data_time: 0.014, memory: 19944, decode.loss_ce: 0.0933, decode.loss_dice: 0.1013, decode.acc_seg: 95.4662, loss: 0.1946, grad_norm: 1.6055
+2025-11-27 14:18:59,195 - mmseg - INFO - Iter [150/10000]	lr: 9.785e-07, eta: 1:14:40, time: 0.406, data_time: 0.011, memory: 19944, decode.loss_ce: 0.1003, decode.loss_dice: 0.1095, decode.acc_seg: 95.2412, loss: 0.2097, grad_norm: 2.2536
+2025-11-27 14:19:20,661 - mmseg - INFO - Iter [200/10000]	lr: 1.300e-06, eta: 1:13:14, time: 0.429, data_time: 0.012, memory: 19944, decode.loss_ce: 0.0930, decode.loss_dice: 0.1048, decode.acc_seg: 95.1716, loss: 0.1978, grad_norm: 2.2713
+2025-11-27 14:19:42,519 - mmseg - INFO - Iter [250/10000]	lr: 1.619e-06, eta: 1:12:30, time: 0.437, data_time: 0.012, memory: 19944, decode.loss_ce: 0.0997, decode.loss_dice: 0.0960, decode.acc_seg: 95.2699, loss: 0.1957, grad_norm: 1.3667
+2025-11-27 14:20:05,690 - mmseg - INFO - Iter [300/10000]	lr: 1.934e-06, eta: 1:12:35, time: 0.463, data_time: 0.014, memory: 19944, decode.loss_ce: 0.0952, decode.loss_dice: 0.0984, decode.acc_seg: 95.2495, loss: 0.1937, grad_norm: 1.5864
+2025-11-27 14:20:28,089 - mmseg - INFO - Iter [350/10000]	lr: 2.245e-06, eta: 1:12:11, time: 0.448, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1008, decode.loss_dice: 0.0942, decode.acc_seg: 95.2201, loss: 0.1950, grad_norm: 2.9398
+2025-11-27 14:20:51,080 - mmseg - INFO - Iter [400/10000]	lr: 2.554e-06, eta: 1:12:02, time: 0.460, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1095, decode.loss_dice: 0.0973, decode.acc_seg: 95.3509, loss: 0.2068, grad_norm: 3.0827
+2025-11-27 14:21:12,697 - mmseg - INFO - Iter [450/10000]	lr: 2.859e-06, eta: 1:11:21, time: 0.432, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1003, decode.loss_dice: 0.0697, decode.acc_seg: 95.3445, loss: 0.1700, grad_norm: 1.6243
+2025-11-27 14:21:33,959 - mmseg - INFO - Iter [500/10000]	lr: 3.161e-06, eta: 1:10:36, time: 0.425, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1217, decode.loss_dice: 0.1163, decode.acc_seg: 94.4402, loss: 0.2380, grad_norm: 1.7168
+2025-11-27 14:21:57,906 - mmseg - INFO - Iter [550/10000]	lr: 3.459e-06, eta: 1:10:42, time: 0.479, data_time: 0.055, memory: 19944, decode.loss_ce: 0.0991, decode.loss_dice: 0.0841, decode.acc_seg: 95.0335, loss: 0.1832, grad_norm: 2.2435
+2025-11-27 14:22:19,877 - mmseg - INFO - Iter [600/10000]	lr: 3.754e-06, eta: 1:10:12, time: 0.439, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1032, decode.loss_dice: 0.0998, decode.acc_seg: 95.2293, loss: 0.2030, grad_norm: 2.0225
+2025-11-27 14:22:42,201 - mmseg - INFO - Iter [650/10000]	lr: 4.046e-06, eta: 1:09:49, time: 0.446, data_time: 0.013, memory: 19944, decode.loss_ce: 0.0976, decode.loss_dice: 0.1293, decode.acc_seg: 95.0402, loss: 0.2268, grad_norm: 2.2224
+2025-11-27 14:23:03,679 - mmseg - INFO - Iter [700/10000]	lr: 4.334e-06, eta: 1:09:14, time: 0.430, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1136, decode.loss_dice: 0.0926, decode.acc_seg: 94.7751, loss: 0.2063, grad_norm: 1.8996
+2025-11-27 14:23:25,357 - mmseg - INFO - Iter [750/10000]	lr: 4.619e-06, eta: 1:08:44, time: 0.434, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1055, decode.loss_dice: 0.1130, decode.acc_seg: 95.1830, loss: 0.2185, grad_norm: 1.4010
+2025-11-27 14:23:47,240 - mmseg - INFO - Iter [800/10000]	lr: 4.901e-06, eta: 1:08:17, time: 0.438, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1029, decode.loss_dice: 0.1054, decode.acc_seg: 95.2269, loss: 0.2084, grad_norm: 1.5235
+2025-11-27 14:24:08,572 - mmseg - INFO - Iter [850/10000]	lr: 5.179e-06, eta: 1:07:44, time: 0.427, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1010, decode.loss_dice: 0.0995, decode.acc_seg: 94.8589, loss: 0.2005, grad_norm: 1.3995
+2025-11-27 14:24:30,439 - mmseg - INFO - Iter [900/10000]	lr: 5.455e-06, eta: 1:07:18, time: 0.437, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1052, decode.loss_dice: 0.1053, decode.acc_seg: 95.2232, loss: 0.2105, grad_norm: 1.1889
+2025-11-27 14:24:52,814 - mmseg - INFO - Iter [950/10000]	lr: 5.726e-06, eta: 1:06:58, time: 0.447, data_time: 0.013, memory: 19944, decode.loss_ce: 0.0988, decode.loss_dice: 0.0937, decode.acc_seg: 95.2578, loss: 0.1925, grad_norm: 1.6060
+2025-11-27 14:25:14,914 - mmseg - INFO - Exp name: segman_b_mastr_mixed_82.py
+2025-11-27 14:25:14,914 - mmseg - INFO - Iter [1000/10000]	lr: 5.995e-06, eta: 1:06:35, time: 0.442, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1034, decode.loss_dice: 0.1019, decode.acc_seg: 95.1911, loss: 0.2053, grad_norm: 1.7308
+2025-11-27 14:25:36,986 - mmseg - INFO - Iter [1050/10000]	lr: 6.260e-06, eta: 1:06:12, time: 0.441, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1029, decode.loss_dice: 0.0916, decode.acc_seg: 95.1499, loss: 0.1944, grad_norm: 1.5791
+2025-11-27 14:26:01,762 - mmseg - INFO - Iter [1100/10000]	lr: 6.521e-06, eta: 1:06:10, time: 0.496, data_time: 0.056, memory: 19944, decode.loss_ce: 0.1161, decode.loss_dice: 0.1023, decode.acc_seg: 94.6037, loss: 0.2184, grad_norm: 1.6690
+2025-11-27 14:26:23,511 - mmseg - INFO - Iter [1150/10000]	lr: 6.780e-06, eta: 1:05:44, time: 0.435, data_time: 0.012, memory: 19944, decode.loss_ce: 0.0941, decode.loss_dice: 0.0817, decode.acc_seg: 95.5731, loss: 0.1758, grad_norm: 1.5011
+2025-11-27 14:26:44,911 - mmseg - INFO - Iter [1200/10000]	lr: 7.035e-06, eta: 1:05:15, time: 0.428, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1090, decode.loss_dice: 0.0956, decode.acc_seg: 95.1352, loss: 0.2046, grad_norm: 1.7420
+2025-11-27 14:27:09,553 - mmseg - INFO - Iter [1250/10000]	lr: 7.287e-06, eta: 1:05:09, time: 0.493, data_time: 0.015, memory: 19944, decode.loss_ce: 0.1095, decode.loss_dice: 0.0976, decode.acc_seg: 95.1201, loss: 0.2071, grad_norm: 2.1306
+2025-11-27 14:27:31,724 - mmseg - INFO - Iter [1300/10000]	lr: 7.535e-06, eta: 1:04:46, time: 0.443, data_time: 0.013, memory: 19944, decode.loss_ce: 0.0976, decode.loss_dice: 0.0840, decode.acc_seg: 95.4093, loss: 0.1816, grad_norm: 1.9759
+2025-11-27 14:27:51,461 - mmseg - INFO - Iter [1350/10000]	lr: 7.780e-06, eta: 1:04:07, time: 0.395, data_time: 0.010, memory: 19944, decode.loss_ce: 0.1091, decode.loss_dice: 0.0784, decode.acc_seg: 95.2141, loss: 0.1875, grad_norm: 1.6253
+2025-11-27 14:28:11,542 - mmseg - INFO - Iter [1400/10000]	lr: 8.022e-06, eta: 1:03:31, time: 0.402, data_time: 0.011, memory: 19944, decode.loss_ce: 0.1022, decode.loss_dice: 0.1024, decode.acc_seg: 95.4590, loss: 0.2046, grad_norm: 1.2409
+2025-11-27 14:28:31,433 - mmseg - INFO - Iter [1450/10000]	lr: 8.260e-06, eta: 1:02:56, time: 0.398, data_time: 0.011, memory: 19944, decode.loss_ce: 0.1112, decode.loss_dice: 0.0928, decode.acc_seg: 95.0840, loss: 0.2040, grad_norm: 1.0469
+2025-11-27 14:28:54,043 - mmseg - INFO - Iter [1500/10000]	lr: 8.495e-06, eta: 1:02:37, time: 0.452, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1100, decode.loss_dice: 0.0995, decode.acc_seg: 94.4497, loss: 0.2095, grad_norm: 1.0723
+2025-11-27 14:29:16,973 - mmseg - INFO - Iter [1550/10000]	lr: 8.451e-06, eta: 1:02:19, time: 0.459, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1153, decode.loss_dice: 0.1009, decode.acc_seg: 94.6411, loss: 0.2163, grad_norm: 1.1833
+2025-11-27 14:29:44,495 - mmseg - INFO - Iter [1600/10000]	lr: 8.401e-06, eta: 1:02:25, time: 0.550, data_time: 0.059, memory: 19944, decode.loss_ce: 0.1112, decode.loss_dice: 0.1021, decode.acc_seg: 94.7547, loss: 0.2133, grad_norm: 1.4528
+2025-11-27 14:30:07,135 - mmseg - INFO - Iter [1650/10000]	lr: 8.351e-06, eta: 1:02:05, time: 0.453, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1003, decode.loss_dice: 0.0987, decode.acc_seg: 95.1982, loss: 0.1990, grad_norm: 1.5728
+2025-11-27 14:30:29,628 - mmseg - INFO - Iter [1700/10000]	lr: 8.301e-06, eta: 1:01:43, time: 0.450, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1168, decode.loss_dice: 0.1230, decode.acc_seg: 94.6665, loss: 0.2398, grad_norm: 1.9469
+2025-11-27 14:30:52,254 - mmseg - INFO - Iter [1750/10000]	lr: 8.251e-06, eta: 1:01:23, time: 0.453, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1073, decode.loss_dice: 0.0873, decode.acc_seg: 95.0671, loss: 0.1946, grad_norm: 2.0944
+2025-11-27 14:31:15,900 - mmseg - INFO - Iter [1800/10000]	lr: 8.201e-06, eta: 1:01:06, time: 0.473, data_time: 0.015, memory: 19944, decode.loss_ce: 0.0976, decode.loss_dice: 0.1013, decode.acc_seg: 95.3608, loss: 0.1989, grad_norm: 1.8027
+2025-11-27 14:31:39,014 - mmseg - INFO - Iter [1850/10000]	lr: 8.151e-06, eta: 1:00:47, time: 0.462, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1046, decode.loss_dice: 0.1075, decode.acc_seg: 94.7974, loss: 0.2121, grad_norm: 1.4426
+2025-11-27 14:32:02,381 - mmseg - INFO - Iter [1900/10000]	lr: 8.101e-06, eta: 1:00:29, time: 0.467, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1057, decode.loss_dice: 0.0938, decode.acc_seg: 95.1972, loss: 0.1995, grad_norm: 1.1010
+2025-11-27 14:32:23,061 - mmseg - INFO - Iter [1950/10000]	lr: 8.051e-06, eta: 1:00:00, time: 0.414, data_time: 0.011, memory: 19944, decode.loss_ce: 0.1115, decode.loss_dice: 0.1003, decode.acc_seg: 95.1140, loss: 0.2118, grad_norm: 1.1799
+2025-11-27 14:32:43,555 - mmseg - INFO - Saving checkpoint at 2000 iterations
+2025-11-27 14:32:45,433 - mmseg - INFO - Exp name: segman_b_mastr_mixed_82.py
+2025-11-27 14:32:45,433 - mmseg - INFO - Iter [2000/10000]	lr: 8.001e-06, eta: 0:59:37, time: 0.447, data_time: 0.011, memory: 19944, decode.loss_ce: 0.1196, decode.loss_dice: 0.1012, decode.acc_seg: 95.0668, loss: 0.2208, grad_norm: 1.1458
+2025-11-27 14:33:06,703 - mmseg - INFO - Iter [2050/10000]	lr: 7.951e-06, eta: 0:59:11, time: 0.425, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1086, decode.loss_dice: 0.0945, decode.acc_seg: 95.1815, loss: 0.2030, grad_norm: 1.4136
+2025-11-27 14:33:28,608 - mmseg - INFO - Iter [2100/10000]	lr: 7.901e-06, eta: 0:58:47, time: 0.438, data_time: 0.013, memory: 19944, decode.loss_ce: 0.0966, decode.loss_dice: 0.1049, decode.acc_seg: 95.3071, loss: 0.2016, grad_norm: 1.7935
+2025-11-27 14:33:52,024 - mmseg - INFO - Iter [2150/10000]	lr: 7.851e-06, eta: 0:58:28, time: 0.468, data_time: 0.054, memory: 19944, decode.loss_ce: 0.1122, decode.loss_dice: 0.0846, decode.acc_seg: 95.2083, loss: 0.1969, grad_norm: 1.6240
+2025-11-27 14:34:14,280 - mmseg - INFO - Iter [2200/10000]	lr: 7.801e-06, eta: 0:58:06, time: 0.445, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1174, decode.loss_dice: 0.1197, decode.acc_seg: 94.6917, loss: 0.2370, grad_norm: 1.6968
+2025-11-27 14:34:36,122 - mmseg - INFO - Iter [2250/10000]	lr: 7.751e-06, eta: 0:57:42, time: 0.437, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1164, decode.loss_dice: 0.0998, decode.acc_seg: 94.7004, loss: 0.2162, grad_norm: 1.7439
+2025-11-27 14:34:57,635 - mmseg - INFO - Iter [2300/10000]	lr: 7.701e-06, eta: 0:57:17, time: 0.430, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1062, decode.loss_dice: 0.1144, decode.acc_seg: 95.3891, loss: 0.2207, grad_norm: 1.2951
+2025-11-27 14:35:18,692 - mmseg - INFO - Iter [2350/10000]	lr: 7.651e-06, eta: 0:56:50, time: 0.421, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1090, decode.loss_dice: 0.0819, decode.acc_seg: 95.1408, loss: 0.1909, grad_norm: 1.2282
+2025-11-27 14:35:38,457 - mmseg - INFO - Iter [2400/10000]	lr: 7.601e-06, eta: 0:56:20, time: 0.395, data_time: 0.011, memory: 19944, decode.loss_ce: 0.0951, decode.loss_dice: 0.1000, decode.acc_seg: 95.6888, loss: 0.1951, grad_norm: 1.5695
+2025-11-27 14:35:58,452 - mmseg - INFO - Iter [2450/10000]	lr: 7.551e-06, eta: 0:55:51, time: 0.400, data_time: 0.011, memory: 19944, decode.loss_ce: 0.0997, decode.loss_dice: 0.0913, decode.acc_seg: 95.2293, loss: 0.1910, grad_norm: 1.6161
+2025-11-27 14:36:18,209 - mmseg - INFO - Iter [2500/10000]	lr: 7.501e-06, eta: 0:55:21, time: 0.395, data_time: 0.011, memory: 19944, decode.loss_ce: 0.1154, decode.loss_dice: 0.0903, decode.acc_seg: 94.7104, loss: 0.2056, grad_norm: 1.4311
+2025-11-27 14:36:38,657 - mmseg - INFO - Iter [2550/10000]	lr: 7.451e-06, eta: 0:54:54, time: 0.409, data_time: 0.011, memory: 19944, decode.loss_ce: 0.1065, decode.loss_dice: 0.1045, decode.acc_seg: 95.0471, loss: 0.2110, grad_norm: 1.9835
+2025-11-27 14:37:01,715 - mmseg - INFO - Iter [2600/10000]	lr: 7.401e-06, eta: 0:54:35, time: 0.461, data_time: 0.014, memory: 19944, decode.loss_ce: 0.0953, decode.loss_dice: 0.0831, decode.acc_seg: 95.4362, loss: 0.1784, grad_norm: 2.0530
+2025-11-27 14:37:24,297 - mmseg - INFO - Iter [2650/10000]	lr: 7.351e-06, eta: 0:54:14, time: 0.452, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1004, decode.loss_dice: 0.0699, decode.acc_seg: 95.4561, loss: 0.1703, grad_norm: 1.3605
+2025-11-27 14:37:49,334 - mmseg - INFO - Iter [2700/10000]	lr: 7.301e-06, eta: 0:53:59, time: 0.501, data_time: 0.057, memory: 19944, decode.loss_ce: 0.1106, decode.loss_dice: 0.1012, decode.acc_seg: 94.9949, loss: 0.2118, grad_norm: 2.1762
+2025-11-27 14:38:12,303 - mmseg - INFO - Iter [2750/10000]	lr: 7.251e-06, eta: 0:53:39, time: 0.459, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1192, decode.loss_dice: 0.0969, decode.acc_seg: 94.9540, loss: 0.2160, grad_norm: 2.4986
+2025-11-27 14:38:34,787 - mmseg - INFO - Iter [2800/10000]	lr: 7.201e-06, eta: 0:53:18, time: 0.450, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1164, decode.loss_dice: 0.1031, decode.acc_seg: 94.9547, loss: 0.2195, grad_norm: 1.5815
+2025-11-27 14:38:56,893 - mmseg - INFO - Iter [2850/10000]	lr: 7.151e-06, eta: 0:52:55, time: 0.442, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1288, decode.loss_dice: 0.1515, decode.acc_seg: 94.2254, loss: 0.2803, grad_norm: 1.3617
+2025-11-27 14:39:19,495 - mmseg - INFO - Iter [2900/10000]	lr: 7.101e-06, eta: 0:52:34, time: 0.452, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1100, decode.loss_dice: 0.1126, decode.acc_seg: 94.8787, loss: 0.2227, grad_norm: 1.7907
+2025-11-27 14:39:41,774 - mmseg - INFO - Iter [2950/10000]	lr: 7.051e-06, eta: 0:52:12, time: 0.446, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1191, decode.loss_dice: 0.0947, decode.acc_seg: 94.9497, loss: 0.2138, grad_norm: 1.9435
+2025-11-27 14:40:03,385 - mmseg - INFO - Exp name: segman_b_mastr_mixed_82.py
+2025-11-27 14:40:03,385 - mmseg - INFO - Iter [3000/10000]	lr: 7.001e-06, eta: 0:51:48, time: 0.432, data_time: 0.013, memory: 19944, decode.loss_ce: 0.0957, decode.loss_dice: 0.0781, decode.acc_seg: 95.3059, loss: 0.1738, grad_norm: 1.8649
+2025-11-27 14:40:24,581 - mmseg - INFO - Iter [3050/10000]	lr: 6.951e-06, eta: 0:51:24, time: 0.424, data_time: 0.012, memory: 19944, decode.loss_ce: 0.0897, decode.loss_dice: 0.0893, decode.acc_seg: 95.6025, loss: 0.1790, grad_norm: 1.7234
+2025-11-27 14:40:45,721 - mmseg - INFO - Iter [3100/10000]	lr: 6.901e-06, eta: 0:50:59, time: 0.423, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1086, decode.loss_dice: 0.1227, decode.acc_seg: 95.0866, loss: 0.2314, grad_norm: 2.4795
+2025-11-27 14:41:07,106 - mmseg - INFO - Iter [3150/10000]	lr: 6.851e-06, eta: 0:50:35, time: 0.428, data_time: 0.012, memory: 19944, decode.loss_ce: 0.0959, decode.loss_dice: 0.0937, decode.acc_seg: 95.1241, loss: 0.1896, grad_norm: 2.5615
+2025-11-27 14:41:30,340 - mmseg - INFO - Iter [3200/10000]	lr: 6.801e-06, eta: 0:50:16, time: 0.465, data_time: 0.054, memory: 19944, decode.loss_ce: 0.1102, decode.loss_dice: 0.0914, decode.acc_seg: 95.0476, loss: 0.2016, grad_norm: 1.8705
+2025-11-27 14:41:49,893 - mmseg - INFO - Iter [3250/10000]	lr: 6.751e-06, eta: 0:49:48, time: 0.391, data_time: 0.010, memory: 19944, decode.loss_ce: 0.1034, decode.loss_dice: 0.0939, decode.acc_seg: 95.0391, loss: 0.1972, grad_norm: 1.9295
+2025-11-27 14:42:09,401 - mmseg - INFO - Iter [3300/10000]	lr: 6.701e-06, eta: 0:49:20, time: 0.390, data_time: 0.010, memory: 19944, decode.loss_ce: 0.1134, decode.loss_dice: 0.0985, decode.acc_seg: 94.5945, loss: 0.2119, grad_norm: 1.9339
+2025-11-27 14:42:29,310 - mmseg - INFO - Iter [3350/10000]	lr: 6.651e-06, eta: 0:48:54, time: 0.398, data_time: 0.011, memory: 19944, decode.loss_ce: 0.1052, decode.loss_dice: 0.0965, decode.acc_seg: 95.1779, loss: 0.2017, grad_norm: 1.7964
+2025-11-27 14:42:52,106 - mmseg - INFO - Iter [3400/10000]	lr: 6.601e-06, eta: 0:48:33, time: 0.456, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1272, decode.loss_dice: 0.1139, decode.acc_seg: 94.9079, loss: 0.2411, grad_norm: 8.7925
+2025-11-27 14:43:15,017 - mmseg - INFO - Iter [3450/10000]	lr: 6.551e-06, eta: 0:48:13, time: 0.458, data_time: 0.014, memory: 19944, decode.loss_ce: 0.0911, decode.loss_dice: 0.1161, decode.acc_seg: 95.2988, loss: 0.2072, grad_norm: 9.0365
+2025-11-27 14:43:39,706 - mmseg - INFO - Iter [3500/10000]	lr: 6.501e-06, eta: 0:47:56, time: 0.494, data_time: 0.016, memory: 19944, decode.loss_ce: 0.0941, decode.loss_dice: 0.1022, decode.acc_seg: 95.4859, loss: 0.1963, grad_norm: 2.1413
+2025-11-27 14:44:04,747 - mmseg - INFO - Iter [3550/10000]	lr: 6.451e-06, eta: 0:47:39, time: 0.501, data_time: 0.015, memory: 19944, decode.loss_ce: 0.1026, decode.loss_dice: 0.0971, decode.acc_seg: 95.0570, loss: 0.1998, grad_norm: 1.9022
+2025-11-27 14:44:29,367 - mmseg - INFO - Iter [3600/10000]	lr: 6.401e-06, eta: 0:47:21, time: 0.492, data_time: 0.015, memory: 19944, decode.loss_ce: 0.0922, decode.loss_dice: 0.1037, decode.acc_seg: 95.6816, loss: 0.1959, grad_norm: 1.7483
+2025-11-27 14:44:53,705 - mmseg - INFO - Iter [3650/10000]	lr: 6.351e-06, eta: 0:47:03, time: 0.487, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1078, decode.loss_dice: 0.0941, decode.acc_seg: 94.9486, loss: 0.2019, grad_norm: 2.5883
+2025-11-27 14:45:17,852 - mmseg - INFO - Iter [3700/10000]	lr: 6.301e-06, eta: 0:46:44, time: 0.483, data_time: 0.015, memory: 19944, decode.loss_ce: 0.1029, decode.loss_dice: 0.0983, decode.acc_seg: 95.3861, loss: 0.2012, grad_norm: 2.1082
+2025-11-27 14:45:43,245 - mmseg - INFO - Iter [3750/10000]	lr: 6.251e-06, eta: 0:46:27, time: 0.508, data_time: 0.057, memory: 19944, decode.loss_ce: 0.0986, decode.loss_dice: 0.0816, decode.acc_seg: 95.2405, loss: 0.1802, grad_norm: 5.3106
+2025-11-27 14:46:07,765 - mmseg - INFO - Iter [3800/10000]	lr: 6.201e-06, eta: 0:46:08, time: 0.490, data_time: 0.015, memory: 19944, decode.loss_ce: 0.1234, decode.loss_dice: 0.1029, decode.acc_seg: 94.7624, loss: 0.2263, grad_norm: 5.5845
+2025-11-27 14:46:31,568 - mmseg - INFO - Iter [3850/10000]	lr: 6.151e-06, eta: 0:45:48, time: 0.476, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1173, decode.loss_dice: 0.0939, decode.acc_seg: 95.0887, loss: 0.2112, grad_norm: 1.6652
+2025-11-27 14:46:52,860 - mmseg - INFO - Iter [3900/10000]	lr: 6.101e-06, eta: 0:45:24, time: 0.426, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1098, decode.loss_dice: 0.1193, decode.acc_seg: 94.8492, loss: 0.2291, grad_norm: 2.6134
+2025-11-27 14:47:15,373 - mmseg - INFO - Iter [3950/10000]	lr: 6.051e-06, eta: 0:45:02, time: 0.450, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1176, decode.loss_dice: 0.1027, decode.acc_seg: 94.9948, loss: 0.2202, grad_norm: 3.9330
+2025-11-27 14:47:38,248 - mmseg - INFO - Saving checkpoint at 4000 iterations
+2025-11-27 14:47:40,059 - mmseg - INFO - Exp name: segman_b_mastr_mixed_82.py
+2025-11-27 14:47:40,059 - mmseg - INFO - Iter [4000/10000]	lr: 6.001e-06, eta: 0:44:43, time: 0.494, data_time: 0.013, memory: 19944, decode.loss_ce: 0.0974, decode.loss_dice: 0.0913, decode.acc_seg: 95.1771, loss: 0.1887, grad_norm: 2.7502
+2025-11-27 14:48:01,361 - mmseg - INFO - Iter [4050/10000]	lr: 5.951e-06, eta: 0:44:19, time: 0.426, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1087, decode.loss_dice: 0.1065, decode.acc_seg: 95.1988, loss: 0.2152, grad_norm: 1.6445
+2025-11-27 14:48:24,576 - mmseg - INFO - Iter [4100/10000]	lr: 5.901e-06, eta: 0:43:58, time: 0.464, data_time: 0.014, memory: 19944, decode.loss_ce: 0.0942, decode.loss_dice: 0.0710, decode.acc_seg: 95.5107, loss: 0.1652, grad_norm: 1.4716
+2025-11-27 14:48:47,765 - mmseg - INFO - Iter [4150/10000]	lr: 5.851e-06, eta: 0:43:37, time: 0.464, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1033, decode.loss_dice: 0.0952, decode.acc_seg: 95.4581, loss: 0.1986, grad_norm: 0.9467
+2025-11-27 14:49:10,161 - mmseg - INFO - Iter [4200/10000]	lr: 5.801e-06, eta: 0:43:15, time: 0.448, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1011, decode.loss_dice: 0.0963, decode.acc_seg: 95.2159, loss: 0.1974, grad_norm: 1.5235
+2025-11-27 14:49:34,175 - mmseg - INFO - Iter [4250/10000]	lr: 5.751e-06, eta: 0:42:54, time: 0.480, data_time: 0.055, memory: 19944, decode.loss_ce: 0.1058, decode.loss_dice: 0.0969, decode.acc_seg: 95.1949, loss: 0.2027, grad_norm: 2.2289
+2025-11-27 14:49:55,339 - mmseg - INFO - Iter [4300/10000]	lr: 5.701e-06, eta: 0:42:30, time: 0.423, data_time: 0.013, memory: 19944, decode.loss_ce: 0.0972, decode.loss_dice: 0.1153, decode.acc_seg: 95.1544, loss: 0.2125, grad_norm: 2.5203
+2025-11-27 14:50:17,736 - mmseg - INFO - Iter [4350/10000]	lr: 5.651e-06, eta: 0:42:08, time: 0.448, data_time: 0.013, memory: 19944, decode.loss_ce: 0.0958, decode.loss_dice: 0.0914, decode.acc_seg: 95.4172, loss: 0.1871, grad_norm: 1.9268
+2025-11-27 14:50:39,867 - mmseg - INFO - Iter [4400/10000]	lr: 5.601e-06, eta: 0:41:45, time: 0.443, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1292, decode.loss_dice: 0.1001, decode.acc_seg: 94.3230, loss: 0.2294, grad_norm: 1.3072
+2025-11-27 14:51:02,566 - mmseg - INFO - Iter [4450/10000]	lr: 5.551e-06, eta: 0:41:23, time: 0.454, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1036, decode.loss_dice: 0.0820, decode.acc_seg: 95.2167, loss: 0.1856, grad_norm: 1.1597
+2025-11-27 14:51:24,717 - mmseg - INFO - Iter [4500/10000]	lr: 5.501e-06, eta: 0:41:01, time: 0.443, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1058, decode.loss_dice: 0.1016, decode.acc_seg: 95.1374, loss: 0.2074, grad_norm: 1.6876
+2025-11-27 14:51:47,164 - mmseg - INFO - Iter [4550/10000]	lr: 5.451e-06, eta: 0:40:38, time: 0.449, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1120, decode.loss_dice: 0.1011, decode.acc_seg: 94.7771, loss: 0.2131, grad_norm: 2.4577
+2025-11-27 14:52:09,602 - mmseg - INFO - Iter [4600/10000]	lr: 5.401e-06, eta: 0:40:16, time: 0.449, data_time: 0.012, memory: 19944, decode.loss_ce: 0.0971, decode.loss_dice: 0.0914, decode.acc_seg: 95.3663, loss: 0.1885, grad_norm: 1.9124
+2025-11-27 14:52:31,886 - mmseg - INFO - Iter [4650/10000]	lr: 5.351e-06, eta: 0:39:54, time: 0.446, data_time: 0.014, memory: 19944, decode.loss_ce: 0.0953, decode.loss_dice: 0.0922, decode.acc_seg: 95.3274, loss: 0.1876, grad_norm: 1.3480
+2025-11-27 14:52:53,592 - mmseg - INFO - Iter [4700/10000]	lr: 5.301e-06, eta: 0:39:30, time: 0.434, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1179, decode.loss_dice: 0.1125, decode.acc_seg: 94.6931, loss: 0.2304, grad_norm: 1.5596
+2025-11-27 14:53:15,694 - mmseg - INFO - Iter [4750/10000]	lr: 5.251e-06, eta: 0:39:08, time: 0.442, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1165, decode.loss_dice: 0.1088, decode.acc_seg: 95.0021, loss: 0.2253, grad_norm: 2.4624
+2025-11-27 14:53:40,298 - mmseg - INFO - Iter [4800/10000]	lr: 5.201e-06, eta: 0:38:48, time: 0.492, data_time: 0.056, memory: 19944, decode.loss_ce: 0.1029, decode.loss_dice: 0.0975, decode.acc_seg: 95.1267, loss: 0.2004, grad_norm: 2.8216
+2025-11-27 14:54:02,616 - mmseg - INFO - Iter [4850/10000]	lr: 5.151e-06, eta: 0:38:25, time: 0.446, data_time: 0.013, memory: 19944, decode.loss_ce: 0.0994, decode.loss_dice: 0.0947, decode.acc_seg: 95.1748, loss: 0.1941, grad_norm: 2.1168
+2025-11-27 14:54:24,261 - mmseg - INFO - Iter [4900/10000]	lr: 5.101e-06, eta: 0:38:02, time: 0.433, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1083, decode.loss_dice: 0.1049, decode.acc_seg: 95.2828, loss: 0.2132, grad_norm: 1.6145
+2025-11-27 14:54:46,555 - mmseg - INFO - Iter [4950/10000]	lr: 5.051e-06, eta: 0:37:40, time: 0.446, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1080, decode.loss_dice: 0.0961, decode.acc_seg: 94.9914, loss: 0.2042, grad_norm: 1.5520
+2025-11-27 14:55:08,785 - mmseg - INFO - Exp name: segman_b_mastr_mixed_82.py
+2025-11-27 14:55:08,785 - mmseg - INFO - Iter [5000/10000]	lr: 5.001e-06, eta: 0:37:17, time: 0.445, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1170, decode.loss_dice: 0.1030, decode.acc_seg: 94.7021, loss: 0.2200, grad_norm: 1.6243
+2025-11-27 14:55:29,381 - mmseg - INFO - Iter [5050/10000]	lr: 4.951e-06, eta: 0:36:53, time: 0.412, data_time: 0.011, memory: 19944, decode.loss_ce: 0.1137, decode.loss_dice: 0.1190, decode.acc_seg: 94.7540, loss: 0.2327, grad_norm: 1.8476
+2025-11-27 14:55:48,619 - mmseg - INFO - Iter [5100/10000]	lr: 4.901e-06, eta: 0:36:28, time: 0.385, data_time: 0.010, memory: 19944, decode.loss_ce: 0.1084, decode.loss_dice: 0.0924, decode.acc_seg: 94.8123, loss: 0.2008, grad_norm: 1.9197
+2025-11-27 14:56:08,210 - mmseg - INFO - Iter [5150/10000]	lr: 4.851e-06, eta: 0:36:03, time: 0.392, data_time: 0.010, memory: 19944, decode.loss_ce: 0.0975, decode.loss_dice: 0.0823, decode.acc_seg: 95.3692, loss: 0.1798, grad_norm: 1.6654
+2025-11-27 14:56:29,178 - mmseg - INFO - Iter [5200/10000]	lr: 4.801e-06, eta: 0:35:39, time: 0.419, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1015, decode.loss_dice: 0.0975, decode.acc_seg: 95.5040, loss: 0.1989, grad_norm: 1.7510
+2025-11-27 14:56:54,092 - mmseg - INFO - Iter [5250/10000]	lr: 4.751e-06, eta: 0:35:19, time: 0.498, data_time: 0.016, memory: 19944, decode.loss_ce: 0.1070, decode.loss_dice: 0.0764, decode.acc_seg: 95.1005, loss: 0.1834, grad_norm: 1.6633
+2025-11-27 14:57:19,051 - mmseg - INFO - Iter [5300/10000]	lr: 4.701e-06, eta: 0:34:59, time: 0.499, data_time: 0.016, memory: 19944, decode.loss_ce: 0.1100, decode.loss_dice: 0.1038, decode.acc_seg: 94.9106, loss: 0.2138, grad_norm: 1.6241
+2025-11-27 14:57:45,122 - mmseg - INFO - Iter [5350/10000]	lr: 4.651e-06, eta: 0:34:40, time: 0.521, data_time: 0.058, memory: 19944, decode.loss_ce: 0.1113, decode.loss_dice: 0.0978, decode.acc_seg: 95.2077, loss: 0.2091, grad_norm: 1.7706
+2025-11-27 14:58:08,854 - mmseg - INFO - Iter [5400/10000]	lr: 4.601e-06, eta: 0:34:19, time: 0.475, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1017, decode.loss_dice: 0.0875, decode.acc_seg: 94.8542, loss: 0.1892, grad_norm: 2.2782
+2025-11-27 14:58:34,169 - mmseg - INFO - Iter [5450/10000]	lr: 4.551e-06, eta: 0:33:59, time: 0.506, data_time: 0.016, memory: 19944, decode.loss_ce: 0.1078, decode.loss_dice: 0.1038, decode.acc_seg: 95.1301, loss: 0.2116, grad_norm: 2.4662
+2025-11-27 14:58:59,362 - mmseg - INFO - Iter [5500/10000]	lr: 4.501e-06, eta: 0:33:39, time: 0.504, data_time: 0.016, memory: 19944, decode.loss_ce: 0.1182, decode.loss_dice: 0.0994, decode.acc_seg: 94.7343, loss: 0.2176, grad_norm: 1.6315
+2025-11-27 14:59:24,105 - mmseg - INFO - Iter [5550/10000]	lr: 4.451e-06, eta: 0:33:18, time: 0.495, data_time: 0.015, memory: 19944, decode.loss_ce: 0.0871, decode.loss_dice: 0.1039, decode.acc_seg: 95.4323, loss: 0.1909, grad_norm: 1.5959
+2025-11-27 14:59:47,980 - mmseg - INFO - Iter [5600/10000]	lr: 4.401e-06, eta: 0:32:57, time: 0.477, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1078, decode.loss_dice: 0.0938, decode.acc_seg: 95.1551, loss: 0.2015, grad_norm: 2.4223
+2025-11-27 15:00:10,593 - mmseg - INFO - Iter [5650/10000]	lr: 4.351e-06, eta: 0:32:35, time: 0.452, data_time: 0.013, memory: 19944, decode.loss_ce: 0.0985, decode.loss_dice: 0.1071, decode.acc_seg: 95.2232, loss: 0.2056, grad_norm: 3.1952
+2025-11-27 15:00:31,636 - mmseg - INFO - Iter [5700/10000]	lr: 4.301e-06, eta: 0:32:11, time: 0.421, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1060, decode.loss_dice: 0.0898, decode.acc_seg: 95.4469, loss: 0.1958, grad_norm: 2.1469
+2025-11-27 15:00:52,800 - mmseg - INFO - Iter [5750/10000]	lr: 4.251e-06, eta: 0:31:48, time: 0.423, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1058, decode.loss_dice: 0.1032, decode.acc_seg: 95.1300, loss: 0.2090, grad_norm: 2.1206
+2025-11-27 15:01:17,050 - mmseg - INFO - Iter [5800/10000]	lr: 4.201e-06, eta: 0:31:27, time: 0.485, data_time: 0.015, memory: 19944, decode.loss_ce: 0.1177, decode.loss_dice: 0.0899, decode.acc_seg: 94.9791, loss: 0.2077, grad_norm: 2.3598
+2025-11-27 15:01:44,126 - mmseg - INFO - Iter [5850/10000]	lr: 4.151e-06, eta: 0:31:07, time: 0.542, data_time: 0.058, memory: 19944, decode.loss_ce: 0.1040, decode.loss_dice: 0.0937, decode.acc_seg: 95.0640, loss: 0.1977, grad_norm: 1.2547
+2025-11-27 15:02:08,500 - mmseg - INFO - Iter [5900/10000]	lr: 4.101e-06, eta: 0:30:46, time: 0.487, data_time: 0.015, memory: 19944, decode.loss_ce: 0.0873, decode.loss_dice: 0.0973, decode.acc_seg: 95.8571, loss: 0.1845, grad_norm: 1.5875
+2025-11-27 15:02:28,966 - mmseg - INFO - Iter [5950/10000]	lr: 4.051e-06, eta: 0:30:22, time: 0.409, data_time: 0.011, memory: 19944, decode.loss_ce: 0.1020, decode.loss_dice: 0.0799, decode.acc_seg: 95.1912, loss: 0.1819, grad_norm: 2.0561
+2025-11-27 15:02:49,033 - mmseg - INFO - Saving checkpoint at 6000 iterations
+2025-11-27 15:02:50,558 - mmseg - INFO - Exp name: segman_b_mastr_mixed_82.py
+2025-11-27 15:02:50,559 - mmseg - INFO - Iter [6000/10000]	lr: 4.001e-06, eta: 0:29:59, time: 0.432, data_time: 0.011, memory: 19944, decode.loss_ce: 0.0981, decode.loss_dice: 0.0850, decode.acc_seg: 95.4061, loss: 0.1832, grad_norm: 1.7987
+2025-11-27 15:03:11,286 - mmseg - INFO - Iter [6050/10000]	lr: 3.951e-06, eta: 0:29:36, time: 0.415, data_time: 0.011, memory: 19944, decode.loss_ce: 0.1038, decode.loss_dice: 0.0862, decode.acc_seg: 95.5054, loss: 0.1900, grad_norm: 1.3989
+2025-11-27 15:03:32,782 - mmseg - INFO - Iter [6100/10000]	lr: 3.901e-06, eta: 0:29:12, time: 0.430, data_time: 0.012, memory: 19944, decode.loss_ce: 0.0945, decode.loss_dice: 0.0917, decode.acc_seg: 95.3748, loss: 0.1862, grad_norm: 1.3186
+2025-11-27 15:03:53,742 - mmseg - INFO - Iter [6150/10000]	lr: 3.851e-06, eta: 0:28:49, time: 0.419, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1034, decode.loss_dice: 0.0996, decode.acc_seg: 95.2631, loss: 0.2030, grad_norm: 2.7606
+2025-11-27 15:04:14,381 - mmseg - INFO - Iter [6200/10000]	lr: 3.801e-06, eta: 0:28:25, time: 0.413, data_time: 0.011, memory: 19944, decode.loss_ce: 0.1066, decode.loss_dice: 0.0898, decode.acc_seg: 95.2311, loss: 0.1964, grad_norm: 3.1513
+2025-11-27 15:04:38,861 - mmseg - INFO - Iter [6250/10000]	lr: 3.751e-06, eta: 0:28:04, time: 0.490, data_time: 0.016, memory: 19944, decode.loss_ce: 0.1137, decode.loss_dice: 0.1240, decode.acc_seg: 94.5739, loss: 0.2378, grad_norm: 2.0356
+2025-11-27 15:05:02,837 - mmseg - INFO - Iter [6300/10000]	lr: 3.701e-06, eta: 0:27:43, time: 0.480, data_time: 0.015, memory: 19944, decode.loss_ce: 0.0861, decode.loss_dice: 0.0759, decode.acc_seg: 95.6689, loss: 0.1621, grad_norm: 1.6419
+2025-11-27 15:05:26,413 - mmseg - INFO - Iter [6350/10000]	lr: 3.651e-06, eta: 0:27:21, time: 0.471, data_time: 0.014, memory: 19944, decode.loss_ce: 0.0890, decode.loss_dice: 0.0824, decode.acc_seg: 95.5369, loss: 0.1715, grad_norm: 1.1837
+2025-11-27 15:05:51,063 - mmseg - INFO - Iter [6400/10000]	lr: 3.601e-06, eta: 0:27:00, time: 0.493, data_time: 0.057, memory: 19944, decode.loss_ce: 0.1122, decode.loss_dice: 0.1011, decode.acc_seg: 94.7371, loss: 0.2133, grad_norm: 1.2920
+2025-11-27 15:06:13,420 - mmseg - INFO - Iter [6450/10000]	lr: 3.551e-06, eta: 0:26:37, time: 0.447, data_time: 0.013, memory: 19944, decode.loss_ce: 0.0873, decode.loss_dice: 0.0842, decode.acc_seg: 95.6222, loss: 0.1715, grad_norm: 1.3177
+2025-11-27 15:06:37,896 - mmseg - INFO - Iter [6500/10000]	lr: 3.501e-06, eta: 0:26:16, time: 0.489, data_time: 0.015, memory: 19944, decode.loss_ce: 0.1015, decode.loss_dice: 0.0805, decode.acc_seg: 95.0619, loss: 0.1820, grad_norm: 1.0495
+2025-11-27 15:07:02,702 - mmseg - INFO - Iter [6550/10000]	lr: 3.451e-06, eta: 0:25:54, time: 0.496, data_time: 0.015, memory: 19944, decode.loss_ce: 0.1120, decode.loss_dice: 0.0941, decode.acc_seg: 94.8856, loss: 0.2062, grad_norm: 0.9777
+2025-11-27 15:07:26,566 - mmseg - INFO - Iter [6600/10000]	lr: 3.401e-06, eta: 0:25:32, time: 0.477, data_time: 0.014, memory: 19944, decode.loss_ce: 0.0993, decode.loss_dice: 0.0748, decode.acc_seg: 95.6916, loss: 0.1741, grad_norm: 1.2842
+2025-11-27 15:07:49,623 - mmseg - INFO - Iter [6650/10000]	lr: 3.351e-06, eta: 0:25:10, time: 0.461, data_time: 0.014, memory: 19944, decode.loss_ce: 0.0924, decode.loss_dice: 0.0995, decode.acc_seg: 95.8658, loss: 0.1919, grad_norm: 1.4502
+2025-11-27 15:08:13,334 - mmseg - INFO - Iter [6700/10000]	lr: 3.301e-06, eta: 0:24:48, time: 0.474, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1054, decode.loss_dice: 0.0907, decode.acc_seg: 94.8414, loss: 0.1960, grad_norm: 1.2159
+2025-11-27 15:08:38,866 - mmseg - INFO - Iter [6750/10000]	lr: 3.251e-06, eta: 0:24:27, time: 0.511, data_time: 0.016, memory: 19944, decode.loss_ce: 0.1218, decode.loss_dice: 0.1058, decode.acc_seg: 94.7799, loss: 0.2276, grad_norm: 3.3282
+2025-11-27 15:09:03,276 - mmseg - INFO - Iter [6800/10000]	lr: 3.201e-06, eta: 0:24:05, time: 0.488, data_time: 0.015, memory: 19944, decode.loss_ce: 0.0928, decode.loss_dice: 0.0880, decode.acc_seg: 95.5313, loss: 0.1808, grad_norm: 3.6148
+2025-11-27 15:09:24,402 - mmseg - INFO - Iter [6850/10000]	lr: 3.151e-06, eta: 0:23:42, time: 0.423, data_time: 0.012, memory: 19944, decode.loss_ce: 0.0953, decode.loss_dice: 0.1081, decode.acc_seg: 95.3837, loss: 0.2034, grad_norm: 2.3980
+2025-11-27 15:09:47,920 - mmseg - INFO - Iter [6900/10000]	lr: 3.101e-06, eta: 0:23:20, time: 0.470, data_time: 0.055, memory: 19944, decode.loss_ce: 0.1155, decode.loss_dice: 0.1219, decode.acc_seg: 94.5721, loss: 0.2373, grad_norm: 2.5670
+2025-11-27 15:10:08,024 - mmseg - INFO - Iter [6950/10000]	lr: 3.051e-06, eta: 0:22:56, time: 0.402, data_time: 0.010, memory: 19944, decode.loss_ce: 0.1108, decode.loss_dice: 0.1095, decode.acc_seg: 94.6278, loss: 0.2202, grad_norm: 1.6882
+2025-11-27 15:10:27,727 - mmseg - INFO - Exp name: segman_b_mastr_mixed_82.py
+2025-11-27 15:10:27,728 - mmseg - INFO - Iter [7000/10000]	lr: 3.001e-06, eta: 0:22:32, time: 0.394, data_time: 0.011, memory: 19944, decode.loss_ce: 0.1102, decode.loss_dice: 0.0767, decode.acc_seg: 94.9936, loss: 0.1869, grad_norm: 1.3473
+2025-11-27 15:10:49,259 - mmseg - INFO - Iter [7050/10000]	lr: 2.951e-06, eta: 0:22:09, time: 0.431, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1016, decode.loss_dice: 0.0858, decode.acc_seg: 95.4222, loss: 0.1874, grad_norm: 3.3973
+2025-11-27 15:11:15,236 - mmseg - INFO - Iter [7100/10000]	lr: 2.901e-06, eta: 0:21:48, time: 0.520, data_time: 0.016, memory: 19944, decode.loss_ce: 0.0976, decode.loss_dice: 0.0786, decode.acc_seg: 95.3445, loss: 0.1762, grad_norm: 3.4870
+2025-11-27 15:11:40,783 - mmseg - INFO - Iter [7150/10000]	lr: 2.851e-06, eta: 0:21:27, time: 0.511, data_time: 0.016, memory: 19944, decode.loss_ce: 0.1054, decode.loss_dice: 0.1234, decode.acc_seg: 95.0728, loss: 0.2288, grad_norm: 1.4596
+2025-11-27 15:12:05,991 - mmseg - INFO - Iter [7200/10000]	lr: 2.801e-06, eta: 0:21:05, time: 0.504, data_time: 0.016, memory: 19944, decode.loss_ce: 0.1131, decode.loss_dice: 0.0941, decode.acc_seg: 95.0134, loss: 0.2072, grad_norm: 1.3176
+2025-11-27 15:12:30,793 - mmseg - INFO - Iter [7250/10000]	lr: 2.751e-06, eta: 0:20:44, time: 0.496, data_time: 0.015, memory: 19944, decode.loss_ce: 0.0927, decode.loss_dice: 0.0775, decode.acc_seg: 95.7776, loss: 0.1702, grad_norm: 1.5897
+2025-11-27 15:12:55,231 - mmseg - INFO - Iter [7300/10000]	lr: 2.701e-06, eta: 0:20:22, time: 0.489, data_time: 0.015, memory: 19944, decode.loss_ce: 0.1218, decode.loss_dice: 0.0985, decode.acc_seg: 94.6925, loss: 0.2202, grad_norm: 2.2025
+2025-11-27 15:13:20,578 - mmseg - INFO - Iter [7350/10000]	lr: 2.651e-06, eta: 0:20:00, time: 0.507, data_time: 0.016, memory: 19944, decode.loss_ce: 0.0913, decode.loss_dice: 0.0896, decode.acc_seg: 95.3560, loss: 0.1810, grad_norm: 2.0952
+2025-11-27 15:13:45,454 - mmseg - INFO - Iter [7400/10000]	lr: 2.601e-06, eta: 0:19:38, time: 0.497, data_time: 0.015, memory: 19944, decode.loss_ce: 0.1186, decode.loss_dice: 0.1164, decode.acc_seg: 94.9936, loss: 0.2350, grad_norm: 2.4163
+2025-11-27 15:14:11,215 - mmseg - INFO - Iter [7450/10000]	lr: 2.551e-06, eta: 0:19:16, time: 0.515, data_time: 0.057, memory: 19944, decode.loss_ce: 0.1076, decode.loss_dice: 0.0856, decode.acc_seg: 95.0615, loss: 0.1932, grad_norm: 2.1454
+2025-11-27 15:14:36,027 - mmseg - INFO - Iter [7500/10000]	lr: 2.501e-06, eta: 0:18:54, time: 0.496, data_time: 0.015, memory: 19944, decode.loss_ce: 0.1191, decode.loss_dice: 0.0882, decode.acc_seg: 94.7519, loss: 0.2073, grad_norm: 1.5147
+2025-11-27 15:14:57,719 - mmseg - INFO - Iter [7550/10000]	lr: 2.451e-06, eta: 0:18:31, time: 0.434, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1126, decode.loss_dice: 0.1045, decode.acc_seg: 94.8217, loss: 0.2171, grad_norm: 1.9415
+2025-11-27 15:15:20,755 - mmseg - INFO - Iter [7600/10000]	lr: 2.401e-06, eta: 0:18:09, time: 0.461, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1121, decode.loss_dice: 0.0794, decode.acc_seg: 95.0128, loss: 0.1916, grad_norm: 1.7780
+2025-11-27 15:15:44,957 - mmseg - INFO - Iter [7650/10000]	lr: 2.351e-06, eta: 0:17:47, time: 0.484, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1064, decode.loss_dice: 0.0946, decode.acc_seg: 94.9152, loss: 0.2010, grad_norm: 1.2609
+2025-11-27 15:16:05,368 - mmseg - INFO - Iter [7700/10000]	lr: 2.301e-06, eta: 0:17:23, time: 0.408, data_time: 0.011, memory: 19944, decode.loss_ce: 0.1121, decode.loss_dice: 0.1302, decode.acc_seg: 94.4741, loss: 0.2423, grad_norm: 1.2622
+2025-11-27 15:16:26,476 - mmseg - INFO - Iter [7750/10000]	lr: 2.251e-06, eta: 0:17:00, time: 0.422, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1057, decode.loss_dice: 0.0824, decode.acc_seg: 95.0247, loss: 0.1881, grad_norm: 1.4595
+2025-11-27 15:16:48,794 - mmseg - INFO - Iter [7800/10000]	lr: 2.201e-06, eta: 0:16:37, time: 0.446, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1136, decode.loss_dice: 0.0824, decode.acc_seg: 95.2626, loss: 0.1960, grad_norm: 1.1683
+2025-11-27 15:17:11,229 - mmseg - INFO - Iter [7850/10000]	lr: 2.151e-06, eta: 0:16:15, time: 0.449, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1078, decode.loss_dice: 0.0776, decode.acc_seg: 95.2511, loss: 0.1855, grad_norm: 1.1928
+2025-11-27 15:17:33,122 - mmseg - INFO - Iter [7900/10000]	lr: 2.101e-06, eta: 0:15:52, time: 0.438, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1074, decode.loss_dice: 0.0910, decode.acc_seg: 95.1165, loss: 0.1985, grad_norm: 1.3799
+2025-11-27 15:17:55,349 - mmseg - INFO - Iter [7950/10000]	lr: 2.051e-06, eta: 0:15:29, time: 0.445, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1094, decode.loss_dice: 0.1034, decode.acc_seg: 95.2808, loss: 0.2129, grad_norm: 1.6810
+2025-11-27 15:18:19,452 - mmseg - INFO - Saving checkpoint at 8000 iterations
+2025-11-27 15:18:21,364 - mmseg - INFO - Exp name: segman_b_mastr_mixed_82.py
+2025-11-27 15:18:21,364 - mmseg - INFO - Iter [8000/10000]	lr: 2.001e-06, eta: 0:15:07, time: 0.520, data_time: 0.056, memory: 19944, decode.loss_ce: 0.1062, decode.loss_dice: 0.1031, decode.acc_seg: 94.8451, loss: 0.2093, grad_norm: 1.9384
+2025-11-27 15:18:43,439 - mmseg - INFO - Iter [8050/10000]	lr: 1.951e-06, eta: 0:14:44, time: 0.442, data_time: 0.013, memory: 19944, decode.loss_ce: 0.0997, decode.loss_dice: 0.1048, decode.acc_seg: 95.3220, loss: 0.2045, grad_norm: 3.2153
+2025-11-27 15:19:05,332 - mmseg - INFO - Iter [8100/10000]	lr: 1.901e-06, eta: 0:14:21, time: 0.438, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1146, decode.loss_dice: 0.1134, decode.acc_seg: 94.9091, loss: 0.2280, grad_norm: 3.9402
+2025-11-27 15:19:26,759 - mmseg - INFO - Iter [8150/10000]	lr: 1.851e-06, eta: 0:13:58, time: 0.429, data_time: 0.012, memory: 19944, decode.loss_ce: 0.0933, decode.loss_dice: 0.0866, decode.acc_seg: 95.3939, loss: 0.1799, grad_norm: 2.4474
+2025-11-27 15:19:49,466 - mmseg - INFO - Iter [8200/10000]	lr: 1.801e-06, eta: 0:13:36, time: 0.454, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1061, decode.loss_dice: 0.1066, decode.acc_seg: 95.2183, loss: 0.2127, grad_norm: 3.8246
+2025-11-27 15:20:11,778 - mmseg - INFO - Iter [8250/10000]	lr: 1.751e-06, eta: 0:13:13, time: 0.446, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1258, decode.loss_dice: 0.1287, decode.acc_seg: 94.2152, loss: 0.2544, grad_norm: 4.0206
+2025-11-27 15:20:34,338 - mmseg - INFO - Iter [8300/10000]	lr: 1.701e-06, eta: 0:12:50, time: 0.451, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1000, decode.loss_dice: 0.0782, decode.acc_seg: 95.2999, loss: 0.1783, grad_norm: 1.5114
+2025-11-27 15:20:57,066 - mmseg - INFO - Iter [8350/10000]	lr: 1.651e-06, eta: 0:12:28, time: 0.455, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1051, decode.loss_dice: 0.1111, decode.acc_seg: 94.9516, loss: 0.2162, grad_norm: 1.1671
+2025-11-27 15:21:19,943 - mmseg - INFO - Iter [8400/10000]	lr: 1.601e-06, eta: 0:12:05, time: 0.458, data_time: 0.013, memory: 19944, decode.loss_ce: 0.0939, decode.loss_dice: 0.0971, decode.acc_seg: 95.4579, loss: 0.1911, grad_norm: 1.2191
+2025-11-27 15:21:41,533 - mmseg - INFO - Iter [8450/10000]	lr: 1.551e-06, eta: 0:11:42, time: 0.432, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1056, decode.loss_dice: 0.0887, decode.acc_seg: 95.3985, loss: 0.1943, grad_norm: 1.0887
+2025-11-27 15:22:06,120 - mmseg - INFO - Iter [8500/10000]	lr: 1.501e-06, eta: 0:11:20, time: 0.492, data_time: 0.056, memory: 19944, decode.loss_ce: 0.1036, decode.loss_dice: 0.0917, decode.acc_seg: 95.2303, loss: 0.1953, grad_norm: 1.1803
+2025-11-27 15:22:26,668 - mmseg - INFO - Iter [8550/10000]	lr: 1.451e-06, eta: 0:10:57, time: 0.411, data_time: 0.011, memory: 19944, decode.loss_ce: 0.1018, decode.loss_dice: 0.1039, decode.acc_seg: 95.3373, loss: 0.2057, grad_norm: 1.2067
+2025-11-27 15:22:48,821 - mmseg - INFO - Iter [8600/10000]	lr: 1.401e-06, eta: 0:10:34, time: 0.443, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1130, decode.loss_dice: 0.0977, decode.acc_seg: 94.9776, loss: 0.2107, grad_norm: 1.3309
+2025-11-27 15:23:11,324 - mmseg - INFO - Iter [8650/10000]	lr: 1.351e-06, eta: 0:10:11, time: 0.450, data_time: 0.014, memory: 19944, decode.loss_ce: 0.0951, decode.loss_dice: 0.0914, decode.acc_seg: 95.2613, loss: 0.1865, grad_norm: 1.4098
+2025-11-27 15:23:33,277 - mmseg - INFO - Iter [8700/10000]	lr: 1.301e-06, eta: 0:09:49, time: 0.439, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1101, decode.loss_dice: 0.0939, decode.acc_seg: 95.3017, loss: 0.2040, grad_norm: 1.4475
+2025-11-27 15:23:56,139 - mmseg - INFO - Iter [8750/10000]	lr: 1.251e-06, eta: 0:09:26, time: 0.457, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1161, decode.loss_dice: 0.1003, decode.acc_seg: 95.3116, loss: 0.2164, grad_norm: 1.6751
+2025-11-27 15:24:18,441 - mmseg - INFO - Iter [8800/10000]	lr: 1.201e-06, eta: 0:09:03, time: 0.446, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1143, decode.loss_dice: 0.0944, decode.acc_seg: 95.1062, loss: 0.2087, grad_norm: 1.7147
+2025-11-27 15:24:38,598 - mmseg - INFO - Iter [8850/10000]	lr: 1.151e-06, eta: 0:08:40, time: 0.403, data_time: 0.010, memory: 19944, decode.loss_ce: 0.1184, decode.loss_dice: 0.0869, decode.acc_seg: 94.9644, loss: 0.2054, grad_norm: 1.4209
+2025-11-27 15:24:58,982 - mmseg - INFO - Iter [8900/10000]	lr: 1.101e-06, eta: 0:08:17, time: 0.408, data_time: 0.011, memory: 19944, decode.loss_ce: 0.1173, decode.loss_dice: 0.0962, decode.acc_seg: 94.6916, loss: 0.2135, grad_norm: 1.9210
+2025-11-27 15:25:18,800 - mmseg - INFO - Iter [8950/10000]	lr: 1.051e-06, eta: 0:07:54, time: 0.396, data_time: 0.011, memory: 19944, decode.loss_ce: 0.0947, decode.loss_dice: 0.0998, decode.acc_seg: 95.5356, loss: 0.1945, grad_norm: 2.0979
+2025-11-27 15:25:41,988 - mmseg - INFO - Exp name: segman_b_mastr_mixed_82.py
+2025-11-27 15:25:41,988 - mmseg - INFO - Iter [9000/10000]	lr: 1.001e-06, eta: 0:07:32, time: 0.464, data_time: 0.014, memory: 19944, decode.loss_ce: 0.0979, decode.loss_dice: 0.0950, decode.acc_seg: 95.4065, loss: 0.1929, grad_norm: 1.4774
+2025-11-27 15:26:07,085 - mmseg - INFO - Iter [9050/10000]	lr: 9.510e-07, eta: 0:07:09, time: 0.502, data_time: 0.057, memory: 19944, decode.loss_ce: 0.1035, decode.loss_dice: 0.1096, decode.acc_seg: 95.0222, loss: 0.2132, grad_norm: 1.2412
+2025-11-27 15:26:29,346 - mmseg - INFO - Iter [9100/10000]	lr: 9.010e-07, eta: 0:06:47, time: 0.445, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1079, decode.loss_dice: 0.0917, decode.acc_seg: 95.0890, loss: 0.1996, grad_norm: 1.2278
+2025-11-27 15:26:51,890 - mmseg - INFO - Iter [9150/10000]	lr: 8.510e-07, eta: 0:06:24, time: 0.451, data_time: 0.013, memory: 19944, decode.loss_ce: 0.0984, decode.loss_dice: 0.0690, decode.acc_seg: 95.2476, loss: 0.1674, grad_norm: 1.3236
+2025-11-27 15:27:14,560 - mmseg - INFO - Iter [9200/10000]	lr: 8.010e-07, eta: 0:06:02, time: 0.453, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1140, decode.loss_dice: 0.0923, decode.acc_seg: 94.9403, loss: 0.2062, grad_norm: 1.8579
+2025-11-27 15:27:37,424 - mmseg - INFO - Iter [9250/10000]	lr: 7.510e-07, eta: 0:05:39, time: 0.457, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1089, decode.loss_dice: 0.0968, decode.acc_seg: 94.6748, loss: 0.2057, grad_norm: 2.9881
+2025-11-27 15:28:00,633 - mmseg - INFO - Iter [9300/10000]	lr: 7.010e-07, eta: 0:05:16, time: 0.464, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1002, decode.loss_dice: 0.0956, decode.acc_seg: 95.1059, loss: 0.1958, grad_norm: 3.1679
+2025-11-27 15:28:23,083 - mmseg - INFO - Iter [9350/10000]	lr: 6.510e-07, eta: 0:04:54, time: 0.449, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1104, decode.loss_dice: 0.1053, decode.acc_seg: 94.9773, loss: 0.2157, grad_norm: 1.9243
+2025-11-27 15:28:46,267 - mmseg - INFO - Iter [9400/10000]	lr: 6.010e-07, eta: 0:04:31, time: 0.464, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1147, decode.loss_dice: 0.1034, decode.acc_seg: 94.5242, loss: 0.2180, grad_norm: 1.1353
+2025-11-27 15:29:06,968 - mmseg - INFO - Iter [9450/10000]	lr: 5.510e-07, eta: 0:04:08, time: 0.414, data_time: 0.011, memory: 19944, decode.loss_ce: 0.1007, decode.loss_dice: 0.0903, decode.acc_seg: 95.2889, loss: 0.1910, grad_norm: 1.2475
+2025-11-27 15:29:27,687 - mmseg - INFO - Iter [9500/10000]	lr: 5.010e-07, eta: 0:03:46, time: 0.414, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1047, decode.loss_dice: 0.0854, decode.acc_seg: 95.2990, loss: 0.1901, grad_norm: 1.8566
+2025-11-27 15:29:51,251 - mmseg - INFO - Iter [9550/10000]	lr: 4.510e-07, eta: 0:03:23, time: 0.471, data_time: 0.055, memory: 19944, decode.loss_ce: 0.0989, decode.loss_dice: 0.1025, decode.acc_seg: 95.3397, loss: 0.2014, grad_norm: 1.8661
+2025-11-27 15:30:13,348 - mmseg - INFO - Iter [9600/10000]	lr: 4.010e-07, eta: 0:03:00, time: 0.442, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1056, decode.loss_dice: 0.0868, decode.acc_seg: 95.2195, loss: 0.1924, grad_norm: 1.3147
+2025-11-27 15:30:35,586 - mmseg - INFO - Iter [9650/10000]	lr: 3.510e-07, eta: 0:02:38, time: 0.445, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1135, decode.loss_dice: 0.1005, decode.acc_seg: 94.8529, loss: 0.2140, grad_norm: 1.2109
+2025-11-27 15:30:57,593 - mmseg - INFO - Iter [9700/10000]	lr: 3.010e-07, eta: 0:02:15, time: 0.440, data_time: 0.012, memory: 19944, decode.loss_ce: 0.0991, decode.loss_dice: 0.0953, decode.acc_seg: 95.2524, loss: 0.1944, grad_norm: 1.2561
+2025-11-27 15:31:20,409 - mmseg - INFO - Iter [9750/10000]	lr: 2.510e-07, eta: 0:01:53, time: 0.456, data_time: 0.014, memory: 19944, decode.loss_ce: 0.1184, decode.loss_dice: 0.1058, decode.acc_seg: 95.0341, loss: 0.2242, grad_norm: 1.6475
+2025-11-27 15:31:42,476 - mmseg - INFO - Iter [9800/10000]	lr: 2.010e-07, eta: 0:01:30, time: 0.441, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1026, decode.loss_dice: 0.0852, decode.acc_seg: 95.3931, loss: 0.1878, grad_norm: 1.9543
+2025-11-27 15:32:03,726 - mmseg - INFO - Iter [9850/10000]	lr: 1.510e-07, eta: 0:01:07, time: 0.425, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1008, decode.loss_dice: 0.0863, decode.acc_seg: 95.3536, loss: 0.1870, grad_norm: 1.8524
+2025-11-27 15:32:25,249 - mmseg - INFO - Iter [9900/10000]	lr: 1.010e-07, eta: 0:00:45, time: 0.430, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1023, decode.loss_dice: 0.1057, decode.acc_seg: 95.1879, loss: 0.2080, grad_norm: 1.7777
+2025-11-27 15:32:46,854 - mmseg - INFO - Iter [9950/10000]	lr: 5.100e-08, eta: 0:00:22, time: 0.432, data_time: 0.012, memory: 19944, decode.loss_ce: 0.1083, decode.loss_dice: 0.1240, decode.acc_seg: 94.9429, loss: 0.2322, grad_norm: 1.7948
+2025-11-27 15:33:09,065 - mmseg - INFO - Saving checkpoint at 10000 iterations
+2025-11-27 15:33:10,497 - mmseg - INFO - Exp name: segman_b_mastr_mixed_82.py
+2025-11-27 15:33:10,498 - mmseg - INFO - Iter [10000/10000]	lr: 1.000e-09, eta: 0:00:00, time: 0.473, data_time: 0.013, memory: 19944, decode.loss_ce: 0.1087, decode.loss_dice: 0.1027, decode.acc_seg: 95.0440, loss: 0.2114, grad_norm: 1.6711

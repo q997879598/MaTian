@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,"><title>雾航感知系统 · System1228</title>
+<style>@@ui_261228.css@@</style>
+</head>
+<body>
+<header><div class="bound head">
+  <div class="brand">
+    <svg viewBox="0 0 50 50" width="46" height="46" fill="none" aria-hidden="true"><path d="M25 3 5 41l20-11 20 11z" fill="#53e5d4"/><path d="M25 3v27l20 11z" fill="#1798aa"/><path d="m11 44 14-7 14 7" stroke="#65e8db" stroke-width="3" stroke-linecap="round"/></svg>
+    <div>雾航感知系统<small>MARITIME VISION</small></div>
+  </div>
+  <nav><button class="active" id="home"><i data-i="grid"></i>态势总览</button><button id="library"><i data-i="library"></i>场景库</button><button id="records"><i data-i="chart"></i>评估记录</button></nav>
+  <div class="tools"><span class="status"><b></b><span id="mode">离线回放</span></span><button id="help" title="系统说明" aria-label="系统说明"><i data-i="help"></i></button><button id="config"><i data-i="settings"></i><span>参数设置</span></button></div>
+</div></header>
+<main class="bound">
+  <section class="bar">
+    <div class="switch"><button id="prev" title="上一张" aria-label="上一张"><i data-i="left"></i></button><button id="next" title="下一张" aria-label="下一张"><i data-i="right"></i></button></div>
+    <button id="choose"><span id="name">正在解析场景</span><i data-i="down"></i></button>
+    <span id="index"></span><span class="sep"></span><span id="model"></span>
+    <div class="actions"><button class="btn" id="import"><i data-i="upload"></i>导入影像</button><button class="btn primary" id="export"><i data-i="download"></i>导出结果</button></div>
+  </section>
+  <section class="boards">
+    <article class="panel vision" id="vision">
+      <div class="sectionHead"><h2><i data-i="camera"></i>语义分割</h2><div class="tabs" id="layers"><button data-layer="0">原图</button><button data-layer="1" class="on">叠加</button><button data-layer="2">掩膜</button></div>
+        <button class="icon" id="expand" title="放大查看" aria-label="放大查看"><i data-i="expand"></i></button>
+      </div>
+      <div class="imageView" id="frame">
+        <canvas id="photo" aria-label="当前分割结果"></canvas>
+        <div id="pins"></div>
+        <div class="imageMeta" id="meta"></div>
+        <div id="hint" hidden></div>
+      </div>
+      <footer><div id="legend"></div><button id="mark" title="人工指定水线接触点"><i data-i="plus"></i>加点</button><button id="tags" title="显示目标标记" aria-label="显示目标标记"><i data-i="eye"></i></button></footer>
+    </article>
+    <article class="panel bird">
+      <div class="sectionHead"><h2><i data-i="radar"></i>鸟瞰态势</h2><button class="chip" id="calibrate">示例参数</button><button id="fit" title="自适应量程" aria-label="自适应量程"><i data-i="fit"></i></button></div>
+      <div id="scope">
+        <svg id="radar" viewBox="0 0 540 436" role="img" aria-label="相机视野内目标的单目投影"></svg>
+        <div class="scale"><button id="in" aria-label="放大"><i data-i="plus"></i></button><button id="out" aria-label="缩小"><i data-i="minus"></i></button></div>
+        <div id="range"></div>
+      </div>
+      <footer id="zones"></footer>
+    </article>
+  </section>
+  <section id="notice" class="panel"></section>
+  <article class="panel list">
+    <div class="sectionHead"><h2><i data-i="target"></i>目标列表 <span id="count"></span></h2><div id="summary"></div><button id="clearPoints" hidden>恢复自动点位</button></div>
+    <div class="scroll"><table><thead><tr><th>目标</th><th>相对方位</th><th>估计距离</th><th>水线扰动区间</th><th>DCPA</th><th>TCPA</th><th>提示等级</th><th>操作</th></tr></thead><tbody id="targets"></tbody></table></div>
+    <div id="quality"></div>
+  </article>
+  <div class="fine"><span>科研验证原型 · 单目视觉投影，未接入雷达。请勿用于实船导航或避碰。</span><span>System1228 &nbsp; / &nbsp; 2026.12.28</span></div>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="dialogHead"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭"><i data-i="x"></i></button></div><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>const scenes=@@gallery@@;</script>
+<script>@@geometry_261228.js@@</script>
+<script>@@app_261228.js@@</script>
+</body></html>

@@ -1,0 +1,9 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+score train 1 33 4.212 s/frame
+score train 30 33 2.664 s/frame
+forward check 1250 {'anchor': {'Q': 86.65, 'tiny_F1': 47.06, 'tiny_Re': 66.67, 'WE_acc': 75.17}, 'coarse_ablation': {'Q': 82.81, 'tiny_F1': 38.3, 'tiny_Re': 75.0, 'WE_acc': 75.53}, 'interim_hybrid': {'Q': 86.45, 'tiny_F1': 41.18, 'tiny_Re': 58.33, 'WE_acc': 73.28}}
+archive verified 原分辨率海事分割_forwardcheck_e09572e27d4f_261129.zip

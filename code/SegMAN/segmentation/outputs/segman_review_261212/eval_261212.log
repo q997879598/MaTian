@@ -1,0 +1,25 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+train 1 71 1.0
+train 20 71 10.4
+train 40 71 17.7
+train 60 71 22.9
+train 71 71 24.8
+frozen candidate strict eligible []
+val 1 198 0.1
+val 20 198 1.8
+val 40 198 7.1
+val 60 198 11.4
+val 80 198 15.1
+val 100 198 18.1
+val 120 198 20.2
+val 140 198 23.6
+val 160 198 25.6
+val 180 198 28.3
+val 198 198 32.5
+单图复核头训练及验证完成。LaRS 198 张验证 Q 88.641 至 87.968，误报 149 至 166，漏检 74 至 75，水边界 78.18 至 78.77，推荐 reference，未提交隐藏测试
+对话备份_20261212.zip，81 个文件，SHA-256 3da4b955e38a11a9e10796cbd44cf7daf1fef110460c41f90be95a2b72c6ac3d
+verified backup single_review_ebd71f53fad02817_261212.zip
+complete 2026-12-12T13:19:35.695473+08:00

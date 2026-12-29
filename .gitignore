@@ -18,3 +18,21 @@ runs/
 code/SegMAN/pretrained/
 *.pth.tar
 code/SegMAN/segmentation/outputs/
+
+# 仅保留归档工具，禁止公开对话、个人材料和运行时凭据
+/PROJECT_MEMORY/*
+!/PROJECT_MEMORY/续写_20261128.py
+.env
+.env.*
+*.key
+*.pem
+.git-credentials
+.jupyter/
+**/jupyter_*_config.*
+*.partial
+*.part
+*.lock
+*.pid
+/results_261229/
+/experiments_261229/
+.venv/

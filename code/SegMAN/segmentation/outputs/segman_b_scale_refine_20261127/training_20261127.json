@@ -1,0 +1,7 @@
+{
+  "pixel_samples": 1318275,
+  "region_samples": 8083,
+  "positive_regions": 6526,
+  "steps": 1400,
+  "trainable_params": 1520
+}

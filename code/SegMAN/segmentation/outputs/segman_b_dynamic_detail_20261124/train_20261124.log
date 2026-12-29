@@ -1,0 +1,36 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+fit, calibration pool, real fog positive, paired fog: 2274 331 173 1067
+load checkpoint from local path: outputs/segman_b_region_fusion_20261120/SegMAN_B_region_20261120.pth
+The model and loaded state dict do not match exactly
+
+missing keys in source state_dict: dynamic_cutoff, dynamic_head.detail.0.weight, dynamic_head.detail.1.weight, dynamic_head.detail.1.bias, dynamic_head.context.0.weight, dynamic_head.context.1.weight, dynamic_head.context.1.bias, dynamic_head.image.0.weight, dynamic_head.image.1.weight, dynamic_head.image.1.bias, dynamic_head.mask.0.0.weight, dynamic_head.mask.0.1.weight, dynamic_head.mask.0.1.bias, dynamic_head.mask.1.weight, dynamic_head.mask.1.bias
+
+start 2026-11-24 12:06:09.826891 steps 1200 batch 4
+2026-11-24T12:06:10 step=1/1200 loss=0.53307 pospix=24405 sec/step=1.016 ETA 2026-11-24T12:26:28
+2026-11-24T12:06:11 step=10/1200 loss=0.51754 pospix=9978 sec/step=0.186 ETA 2026-11-24T12:09:52
+2026-11-24T12:06:15 step=50/1200 loss=0.50357 pospix=114057 sec/step=0.111 ETA 2026-11-24T12:08:22
+2026-11-24T12:06:19 step=100/1200 loss=0.34578 pospix=31780 sec/step=0.101 ETA 2026-11-24T12:08:11
+2026-11-24T12:06:24 step=150/1200 loss=0.44288 pospix=101791 sec/step=0.098 ETA 2026-11-24T12:08:07
+2026-11-24T12:06:29 step=200/1200 loss=0.29624 pospix=29959 sec/step=0.097 ETA 2026-11-24T12:08:05
+2026-11-24T12:06:33 step=250/1200 loss=0.38588 pospix=33068 sec/step=0.096 ETA 2026-11-24T12:08:05
+2026-11-24T12:06:38 step=300/1200 loss=0.35568 pospix=913 sec/step=0.095 ETA 2026-11-24T12:08:04
+2026-11-24T12:06:43 step=350/1200 loss=0.36219 pospix=218 sec/step=0.095 ETA 2026-11-24T12:08:04
+2026-11-24T12:06:47 step=400/1200 loss=0.40699 pospix=1829 sec/step=0.095 ETA 2026-11-24T12:08:03
+2026-11-24T12:06:52 step=450/1200 loss=0.40359 pospix=6845 sec/step=0.095 ETA 2026-11-24T12:08:03
+2026-11-24T12:06:57 step=500/1200 loss=0.38682 pospix=32782 sec/step=0.095 ETA 2026-11-24T12:08:03
+2026-11-24T12:07:01 step=550/1200 loss=0.34979 pospix=62763 sec/step=0.095 ETA 2026-11-24T12:08:03
+2026-11-24T12:07:06 step=600/1200 loss=0.35494 pospix=3363 sec/step=0.094 ETA 2026-11-24T12:08:03
+2026-11-24T12:07:11 step=650/1200 loss=0.38282 pospix=2024 sec/step=0.094 ETA 2026-11-24T12:08:03
+2026-11-24T12:07:15 step=700/1200 loss=0.30703 pospix=29718 sec/step=0.094 ETA 2026-11-24T12:08:02
+2026-11-24T12:07:20 step=750/1200 loss=0.34975 pospix=1205 sec/step=0.094 ETA 2026-11-24T12:08:02
+2026-11-24T12:07:25 step=800/1200 loss=0.41453 pospix=3927 sec/step=0.094 ETA 2026-11-24T12:08:02
+2026-11-24T12:07:29 step=850/1200 loss=0.34441 pospix=15064 sec/step=0.094 ETA 2026-11-24T12:08:02
+2026-11-24T12:07:34 step=900/1200 loss=0.32736 pospix=14797 sec/step=0.094 ETA 2026-11-24T12:08:02
+2026-11-24T12:07:38 step=950/1200 loss=0.34943 pospix=25793 sec/step=0.094 ETA 2026-11-24T12:08:02
+2026-11-24T12:07:43 step=1000/1200 loss=0.37640 pospix=9902 sec/step=0.094 ETA 2026-11-24T12:08:02
+2026-11-24T12:07:48 step=1050/1200 loss=0.32176 pospix=26652 sec/step=0.094 ETA 2026-11-24T12:08:02
+2026-11-24T12:07:52 step=1100/1200 loss=0.34616 pospix=105632 sec/step=0.094 ETA 2026-11-24T12:08:02
+2026-11-24T12:07:57 step=1150/1200 loss=0.32453 pospix=10322 sec/step=0.094 ETA 2026-11-24T12:08:02
+2026-11-24T12:08:01 step=1200/1200 loss=0.32808 pospix=15495 sec/step=0.093 ETA 2026-11-24T12:08:01
+training complete 2026-11-24 12:08:02.307441

@@ -1,0 +1,26 @@
+{
+  "model": "native",
+  "source_masks": "outputs/segman_native_detail_261129/myimages_native_261129/masks",
+  "photos": 28,
+  "external_photos": 13,
+  "opacity": 0.28,
+  "colors": [
+    [
+      247,
+      195,
+      37
+    ],
+    [
+      41,
+      167,
+      224
+    ],
+    [
+      90,
+      75,
+      164
+    ]
+  ],
+  "format": "full-resolution RGB JPG over EXIF-oriented source",
+  "zip_bytes": 38910938
+}

@@ -1,0 +1,22 @@
+{
+  "outputs/segman_dino_recall_261129/dinov2_vitb14_261129.pth": {
+    "path": "/root/autodl-tmp/MaTian/PROJECT_MEMORY/模型快照_261129/dinov2_vitb14_261129_0b8b82f85de9_261129.pth",
+    "sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73"
+  },
+  "outputs/segman_dino_recall_261129/expert_261129.pth": {
+    "path": "/root/autodl-tmp/MaTian/PROJECT_MEMORY/模型快照_261129/expert_261129_92b5f469fa83_261129.pth",
+    "sha256": "92b5f469fa8333dcda6077381b8fe595dda59c380e3734b36213a4c3d9b30532"
+  },
+  "outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth": {
+    "path": "/root/autodl-tmp/MaTian/PROJECT_MEMORY/模型快照_261129/best_pixel_maritime_20261128_3009d152ae5f_261129.pth",
+    "sha256": "3009d152ae5fae68ac9632329ec9f24f95cc6e01d3a09f59ddf52e787fbfa404"
+  },
+  "outputs/segman_native_detail_261129/dinov2_vitl14_261129.pth": {
+    "path": "/root/autodl-tmp/MaTian/PROJECT_MEMORY/模型快照_261129/dinov2_vitl14_261129_d5383ea8f487_261129.pth",
+    "sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428"
+  },
+  "outputs/segman_native_detail_261129/best_native_261129.pth": {
+    "path": "/root/autodl-tmp/MaTian/PROJECT_MEMORY/模型快照_261129/best_native_261129_7ce77dc50290_261129.pth",
+    "sha256": "7ce77dc5029094b66eb5074e4ea1749e922aee6a627371c06eee0075cb674d57"
+  }
+}

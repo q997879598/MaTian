@@ -1,0 +1,20 @@
+{
+  "qualitative_only": true,
+  "screen": "No original file hash or thumbnail match was found under the declared screening thresholds.",
+  "photos": [
+    "2007ffe9157fe5ee0ed9d9c7471f752d.jpg",
+    "407064c73cde5f7a53f43f6251eaa3fb.jpg",
+    "812eb3cb8a442937c61e89bd9e3438c9.jpg",
+    "9bb54c25-d7dc-4446-9bbe-cb2028f14715.png",
+    "IMG_20250323_174047.jpg",
+    "IMG_20250915_093351.jpg",
+    "IMG_20250915_121607.jpg",
+    "IMG_20250915_121609.jpg",
+    "IMG_20250915_121614.jpg",
+    "IMG_20250915_121632.jpg",
+    "a561a5c5-1543-492f-9ed8-1c9e473ff8e7.png",
+    "b3b45e2c-c808-49c7-ada2-c132660c9b94.png",
+    "bbb2a3d3-f7de-4eba-9a39-101f5e9b2010.png"
+  ],
+  "pdf": "outputs/segman_native_detail_261129/实景对照_anchor_261129.pdf"
+}

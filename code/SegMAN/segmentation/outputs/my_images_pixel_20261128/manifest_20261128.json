@@ -1,0 +1,388 @@
+{
+  "source": "data/my_images",
+  "config": "local_configs/segman/base/segman_b_pixel_maritime_20261128.py",
+  "checkpoint": "outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth",
+  "palette": {
+    "obstacle": [
+      247,
+      195,
+      37
+    ],
+    "water": [
+      41,
+      167,
+      224
+    ],
+    "sky": [
+      90,
+      75,
+      164
+    ]
+  },
+  "images": [
+    {
+      "source": "0001_clear.jpg",
+      "width": 512,
+      "height": 384,
+      "class_pixels": [
+        27389,
+        77082,
+        92137
+      ],
+      "mask": "mask/0001_clear.jpg_20261128.png",
+      "overlay": "overlay/0001_clear.jpg_20261128.jpg",
+      "compare": "compare/0001_clear.jpg_20261128.jpg"
+    },
+    {
+      "source": "0001_fog.jpg",
+      "width": 512,
+      "height": 384,
+      "class_pixels": [
+        27084,
+        76909,
+        92615
+      ],
+      "mask": "mask/0001_fog.jpg_20261128.png",
+      "overlay": "overlay/0001_fog.jpg_20261128.jpg",
+      "compare": "compare/0001_fog.jpg_20261128.jpg"
+    },
+    {
+      "source": "0002_clear.jpg",
+      "width": 512,
+      "height": 384,
+      "class_pixels": [
+        24154,
+        75693,
+        96761
+      ],
+      "mask": "mask/0002_clear.jpg_20261128.png",
+      "overlay": "overlay/0002_clear.jpg_20261128.jpg",
+      "compare": "compare/0002_clear.jpg_20261128.jpg"
+    },
+    {
+      "source": "0002_fog.jpg",
+      "width": 512,
+      "height": 384,
+      "class_pixels": [
+        25183,
+        75629,
+        95796
+      ],
+      "mask": "mask/0002_fog.jpg_20261128.png",
+      "overlay": "overlay/0002_fog.jpg_20261128.jpg",
+      "compare": "compare/0002_fog.jpg_20261128.jpg"
+    },
+    {
+      "source": "0003_clear.jpg",
+      "width": 512,
+      "height": 384,
+      "class_pixels": [
+        12064,
+        77833,
+        106711
+      ],
+      "mask": "mask/0003_clear.jpg_20261128.png",
+      "overlay": "overlay/0003_clear.jpg_20261128.jpg",
+      "compare": "compare/0003_clear.jpg_20261128.jpg"
+    },
+    {
+      "source": "0003_fog.jpg",
+      "width": 512,
+      "height": 384,
+      "class_pixels": [
+        10928,
+        78026,
+        107654
+      ],
+      "mask": "mask/0003_fog.jpg_20261128.png",
+      "overlay": "overlay/0003_fog.jpg_20261128.jpg",
+      "compare": "compare/0003_fog.jpg_20261128.jpg"
+    },
+    {
+      "source": "0004_clear.jpg",
+      "width": 512,
+      "height": 384,
+      "class_pixels": [
+        7018,
+        79934,
+        109656
+      ],
+      "mask": "mask/0004_clear.jpg_20261128.png",
+      "overlay": "overlay/0004_clear.jpg_20261128.jpg",
+      "compare": "compare/0004_clear.jpg_20261128.jpg"
+    },
+    {
+      "source": "0004_fog.jpg",
+      "width": 512,
+      "height": 384,
+      "class_pixels": [
+        6886,
+        79784,
+        109938
+      ],
+      "mask": "mask/0004_fog.jpg_20261128.png",
+      "overlay": "overlay/0004_fog.jpg_20261128.jpg",
+      "compare": "compare/0004_fog.jpg_20261128.jpg"
+    },
+    {
+      "source": "2007ffe9157fe5ee0ed9d9c7471f752d.jpg",
+      "width": 4080,
+      "height": 3072,
+      "class_pixels": [
+        423176,
+        4943634,
+        7166950
+      ],
+      "mask": "mask/2007ffe9157fe5ee0ed9d9c7471f752d.jpg_20261128.png",
+      "overlay": "overlay/2007ffe9157fe5ee0ed9d9c7471f752d.jpg_20261128.jpg",
+      "compare": "compare/2007ffe9157fe5ee0ed9d9c7471f752d.jpg_20261128.jpg"
+    },
+    {
+      "source": "407064c73cde5f7a53f43f6251eaa3fb.jpg",
+      "width": 4080,
+      "height": 3072,
+      "class_pixels": [
+        347779,
+        5325993,
+        6859988
+      ],
+      "mask": "mask/407064c73cde5f7a53f43f6251eaa3fb.jpg_20261128.png",
+      "overlay": "overlay/407064c73cde5f7a53f43f6251eaa3fb.jpg_20261128.jpg",
+      "compare": "compare/407064c73cde5f7a53f43f6251eaa3fb.jpg_20261128.jpg"
+    },
+    {
+      "source": "812eb3cb8a442937c61e89bd9e3438c9.jpg",
+      "width": 4080,
+      "height": 3072,
+      "class_pixels": [
+        211991,
+        5667381,
+        6654388
+      ],
+      "mask": "mask/812eb3cb8a442937c61e89bd9e3438c9.jpg_20261128.png",
+      "overlay": "overlay/812eb3cb8a442937c61e89bd9e3438c9.jpg_20261128.jpg",
+      "compare": "compare/812eb3cb8a442937c61e89bd9e3438c9.jpg_20261128.jpg"
+    },
+    {
+      "source": "9bb54c25-d7dc-4446-9bbe-cb2028f14715.png",
+      "width": 1447,
+      "height": 811,
+      "class_pixels": [
+        10284,
+        598200,
+        565033
+      ],
+      "mask": "mask/9bb54c25-d7dc-4446-9bbe-cb2028f14715.png_20261128.png",
+      "overlay": "overlay/9bb54c25-d7dc-4446-9bbe-cb2028f14715.png_20261128.jpg",
+      "compare": "compare/9bb54c25-d7dc-4446-9bbe-cb2028f14715.png_20261128.jpg"
+    },
+    {
+      "source": "IMG_20250323_174047.jpg",
+      "width": 4080,
+      "height": 3072,
+      "class_pixels": [
+        2503453,
+        4709531,
+        5320776
+      ],
+      "mask": "mask/IMG_20250323_174047.jpg_20261128.png",
+      "overlay": "overlay/IMG_20250323_174047.jpg_20261128.jpg",
+      "compare": "compare/IMG_20250323_174047.jpg_20261128.jpg"
+    },
+    {
+      "source": "IMG_20250915_093351.jpg",
+      "width": 4080,
+      "height": 3072,
+      "class_pixels": [
+        6169556,
+        4455496,
+        1908708
+      ],
+      "mask": "mask/IMG_20250915_093351.jpg_20261128.png",
+      "overlay": "overlay/IMG_20250915_093351.jpg_20261128.jpg",
+      "compare": "compare/IMG_20250915_093351.jpg_20261128.jpg"
+    },
+    {
+      "source": "IMG_20250915_121607.jpg",
+      "width": 4080,
+      "height": 3072,
+      "class_pixels": [
+        2690210,
+        3847211,
+        5996339
+      ],
+      "mask": "mask/IMG_20250915_121607.jpg_20261128.png",
+      "overlay": "overlay/IMG_20250915_121607.jpg_20261128.jpg",
+      "compare": "compare/IMG_20250915_121607.jpg_20261128.jpg"
+    },
+    {
+      "source": "IMG_20250915_121609.jpg",
+      "width": 4080,
+      "height": 3072,
+      "class_pixels": [
+        2913711,
+        3662569,
+        5957480
+      ],
+      "mask": "mask/IMG_20250915_121609.jpg_20261128.png",
+      "overlay": "overlay/IMG_20250915_121609.jpg_20261128.jpg",
+      "compare": "compare/IMG_20250915_121609.jpg_20261128.jpg"
+    },
+    {
+      "source": "IMG_20250915_121614.jpg",
+      "width": 4080,
+      "height": 3072,
+      "class_pixels": [
+        1328003,
+        7413997,
+        3791760
+      ],
+      "mask": "mask/IMG_20250915_121614.jpg_20261128.png",
+      "overlay": "overlay/IMG_20250915_121614.jpg_20261128.jpg",
+      "compare": "compare/IMG_20250915_121614.jpg_20261128.jpg"
+    },
+    {
+      "source": "IMG_20250915_121632.jpg",
+      "width": 4080,
+      "height": 3072,
+      "class_pixels": [
+        3050539,
+        3863285,
+        5619936
+      ],
+      "mask": "mask/IMG_20250915_121632.jpg_20261128.png",
+      "overlay": "overlay/IMG_20250915_121632.jpg_20261128.jpg",
+      "compare": "compare/IMG_20250915_121632.jpg_20261128.jpg"
+    },
+    {
+      "source": "a561a5c5-1543-492f-9ed8-1c9e473ff8e7.png",
+      "width": 1247,
+      "height": 693,
+      "class_pixels": [
+        98868,
+        315813,
+        449490
+      ],
+      "mask": "mask/a561a5c5-1543-492f-9ed8-1c9e473ff8e7.png_20261128.png",
+      "overlay": "overlay/a561a5c5-1543-492f-9ed8-1c9e473ff8e7.png_20261128.jpg",
+      "compare": "compare/a561a5c5-1543-492f-9ed8-1c9e473ff8e7.png_20261128.jpg"
+    },
+    {
+      "source": "b3b45e2c-c808-49c7-ada2-c132660c9b94.png",
+      "width": 947,
+      "height": 615,
+      "class_pixels": [
+        9545,
+        288062,
+        284798
+      ],
+      "mask": "mask/b3b45e2c-c808-49c7-ada2-c132660c9b94.png_20261128.png",
+      "overlay": "overlay/b3b45e2c-c808-49c7-ada2-c132660c9b94.png_20261128.jpg",
+      "compare": "compare/b3b45e2c-c808-49c7-ada2-c132660c9b94.png_20261128.jpg"
+    },
+    {
+      "source": "bbb2a3d3-f7de-4eba-9a39-101f5e9b2010.png",
+      "width": 1715,
+      "height": 807,
+      "class_pixels": [
+        58239,
+        407950,
+        917816
+      ],
+      "mask": "mask/bbb2a3d3-f7de-4eba-9a39-101f5e9b2010.png_20261128.png",
+      "overlay": "overlay/bbb2a3d3-f7de-4eba-9a39-101f5e9b2010.png_20261128.jpg",
+      "compare": "compare/bbb2a3d3-f7de-4eba-9a39-101f5e9b2010.png_20261128.jpg"
+    },
+    {
+      "source": "old_0472_clear.jpg",
+      "width": 512,
+      "height": 384,
+      "class_pixels": [
+        10722,
+        82082,
+        103804
+      ],
+      "mask": "mask/old_0472_clear.jpg_20261128.png",
+      "overlay": "overlay/old_0472_clear.jpg_20261128.jpg",
+      "compare": "compare/old_0472_clear.jpg_20261128.jpg"
+    },
+    {
+      "source": "old_0472_fog.jpg",
+      "width": 512,
+      "height": 384,
+      "class_pixels": [
+        10586,
+        81917,
+        104105
+      ],
+      "mask": "mask/old_0472_fog.jpg_20261128.png",
+      "overlay": "overlay/old_0472_fog.jpg_20261128.jpg",
+      "compare": "compare/old_0472_fog.jpg_20261128.jpg"
+    },
+    {
+      "source": "old_0473_clear.jpg",
+      "width": 512,
+      "height": 384,
+      "class_pixels": [
+        8931,
+        82618,
+        105059
+      ],
+      "mask": "mask/old_0473_clear.jpg_20261128.png",
+      "overlay": "overlay/old_0473_clear.jpg_20261128.jpg",
+      "compare": "compare/old_0473_clear.jpg_20261128.jpg"
+    },
+    {
+      "source": "old_0473_fog.jpg",
+      "width": 512,
+      "height": 384,
+      "class_pixels": [
+        9542,
+        82419,
+        104647
+      ],
+      "mask": "mask/old_0473_fog.jpg_20261128.png",
+      "overlay": "overlay/old_0473_fog.jpg_20261128.jpg",
+      "compare": "compare/old_0473_fog.jpg_20261128.jpg"
+    },
+    {
+      "source": "old_0474_clear.jpg",
+      "width": 512,
+      "height": 384,
+      "class_pixels": [
+        7192,
+        81775,
+        107641
+      ],
+      "mask": "mask/old_0474_clear.jpg_20261128.png",
+      "overlay": "overlay/old_0474_clear.jpg_20261128.jpg",
+      "compare": "compare/old_0474_clear.jpg_20261128.jpg"
+    },
+    {
+      "source": "old_0474_fog.jpg",
+      "width": 512,
+      "height": 384,
+      "class_pixels": [
+        6936,
+        81777,
+        107895
+      ],
+      "mask": "mask/old_0474_fog.jpg_20261128.png",
+      "overlay": "overlay/old_0474_fog.jpg_20261128.jpg",
+      "compare": "compare/old_0474_fog.jpg_20261128.jpg"
+    },
+    {
+      "source": "old_0475_clear.jpg",
+      "width": 512,
+      "height": 384,
+      "class_pixels": [
+        5805,
+        81546,
+        109257
+      ],
+      "mask": "mask/old_0475_clear.jpg_20261128.png",
+      "overlay": "overlay/old_0475_clear.jpg_20261128.jpg",
+      "compare": "compare/old_0475_clear.jpg_20261128.jpg"
+    }
+  ]
+}

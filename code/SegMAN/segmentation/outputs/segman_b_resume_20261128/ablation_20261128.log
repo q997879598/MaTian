@@ -1,0 +1,8 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_scale_refine_20261127/best_scale_refine_20261127.pth
+ablation 40 198
+ablation 80 198
+ablation 120 198
+ablation 160 198
+ablations complete [('mean_four', 74.674), ('pixel_only', 79.431), ('region_only', 74.355), ('full', 72.811)] {'all': {'TP': 0, 'FN': 0, 'FP': 0, 'mIoU': 4.840473508238574e-06, 'F1': 0.0, 'Q': 3.63320246776766e-06, 'WE_acc': 0.00036813605719032694}, 'fog': {'TP': 0, 'FN': 0, 'FP': 0, 'mIoU': -1.7674204656259462e-05, 'F1': 0.0, 'Q': -1.3221924092476911e-05, 'WE_acc': -0.0005528588330321327}}

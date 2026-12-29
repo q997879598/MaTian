@@ -1,0 +1,21 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+{"stage": "train", "count": 1, "total": 90, "seconds_per_frame": 2.175036773085594, "stage_eta": "2026-11-29T00:38:50+08:00"}
+{"stage": "train", "count": 5, "total": 90, "seconds_per_frame": 1.4009108275175095, "stage_eta": "2026-11-29T00:37:41+08:00"}
+{"stage": "train", "count": 25, "total": 90, "seconds_per_frame": 1.0222061836719514, "stage_eta": "2026-11-29T00:37:07+08:00"}
+{"stage": "train", "count": 50, "total": 90, "seconds_per_frame": 0.9486422251164913, "stage_eta": "2026-11-29T00:37:00+08:00"}
+{"stage": "train", "count": 75, "total": 90, "seconds_per_frame": 0.8982243696848552, "stage_eta": "2026-11-29T00:36:55+08:00"}
+{"stage": "val", "count": 1, "total": 198, "seconds_per_frame": 0.6568736359477043, "stage_eta": "2026-11-29T00:39:02+08:00"}
+{"stage": "val", "count": 5, "total": 198, "seconds_per_frame": 0.6483959212899209, "stage_eta": "2026-11-29T00:39:01+08:00"}
+{"stage": "val", "count": 25, "total": 198, "seconds_per_frame": 0.6678224042057991, "stage_eta": "2026-11-29T00:39:04+08:00"}
+{"stage": "val", "count": 50, "total": 198, "seconds_per_frame": 0.7401097716391086, "stage_eta": "2026-11-29T00:39:19+08:00"}
+{"stage": "val", "count": 75, "total": 198, "seconds_per_frame": 0.7582696967323621, "stage_eta": "2026-11-29T00:39:22+08:00"}
+{"stage": "val", "count": 100, "total": 198, "seconds_per_frame": 0.7673014117777348, "stage_eta": "2026-11-29T00:39:24+08:00"}
+{"stage": "val", "count": 125, "total": 198, "seconds_per_frame": 0.759808145403862, "stage_eta": "2026-11-29T00:39:23+08:00"}
+{"stage": "val", "count": 150, "total": 198, "seconds_per_frame": 0.7511712245146434, "stage_eta": "2026-11-29T00:39:21+08:00"}
+{"stage": "val", "count": 175, "total": 198, "seconds_per_frame": 0.7374397925393922, "stage_eta": "2026-11-29T00:39:18+08:00"}
+本轮完成，训练留出组确定融合方案 balanced。198 张验证 Q 84.85，Pr 87.11，Re 86.09，F1 86.60，mIoU 97.99。推荐 balanced。正式隐藏测试待另行提交。
+backup verified SegMAN_261129_finished_27464ddc9d46_261129.zip 13 scripts

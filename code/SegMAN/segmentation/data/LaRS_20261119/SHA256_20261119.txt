@@ -1,0 +1,2 @@
+3c934c2b1e9a4c901b2ed7dfec61c3262d69ee293985d3c067336595c643f25c  images_verified.zip
+fb89e9eac02ecc7aa69cc8a994c6d347e3dcb30ccda5504252fc1b29ea3c7928  annotations_verified.zip

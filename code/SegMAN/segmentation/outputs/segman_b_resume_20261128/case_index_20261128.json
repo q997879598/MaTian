@@ -1,0 +1,38 @@
+[
+  {
+    "image": "inhouse_seq_381_00123",
+    "reason": "Reduced false alarms",
+    "crop_xywh": [
+      972,
+      582,
+      185,
+      185
+    ],
+    "source_instance_index": null,
+    "change": "134 FP pixels to 0"
+  },
+  {
+    "image": "inhouse_seq_372_00182",
+    "reason": "Missed obstacle",
+    "crop_xywh": [
+      181,
+      581,
+      96,
+      96
+    ],
+    "source_instance_index": 10,
+    "change": "coverage 0.78 to 0.51"
+  },
+  {
+    "image": "smd_seq03_00200",
+    "reason": "Fog: recovered obstacle",
+    "crop_xywh": [
+      1391,
+      335,
+      96,
+      96
+    ],
+    "source_instance_index": 4,
+    "change": "coverage 0.18 to 0.88"
+  }
+]

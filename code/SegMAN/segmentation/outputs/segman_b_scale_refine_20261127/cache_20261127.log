@@ -1,0 +1,26 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+train split only {'fit': 794, 'calibration': 225}
+load checkpoint from local path: outputs/segman_b_joint_maritime_20261124/joint/best_20261124.pth
+fit 1 794
+fit 50 794
+fit 100 794
+fit 150 794
+fit 200 794
+fit 250 794
+fit 300 794
+fit 350 794
+fit 400 794
+fit 450 794
+fit 500 794
+fit 550 794
+fit 600 794
+fit 650 794
+fit 700 794
+fit 750 794
+calibration 1 225
+calibration 50 225
+calibration 100 225
+calibration 150 225
+calibration 200 225
+CACHE COMPLETE

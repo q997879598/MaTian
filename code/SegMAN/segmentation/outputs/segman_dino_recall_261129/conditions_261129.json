@@ -1,0 +1,152 @@
+{
+  "official_val_frames": 198,
+  "categories": {
+    "Boat/ship": {
+      "TP": 712,
+      "FN": 74
+    },
+    "Other": {
+      "FN": 25,
+      "TP": 48
+    },
+    "Paddle board": {
+      "TP": 23,
+      "FN": 7
+    },
+    "Buoy": {
+      "FN": 48,
+      "TP": 77
+    },
+    "Animal": {
+      "FN": 18,
+      "TP": 12
+    },
+    "Row boats": {
+      "TP": 29,
+      "FN": 5
+    },
+    "Float": {
+      "TP": 3
+    },
+    "Swimmer": {
+      "TP": 19,
+      "FN": 7
+    }
+  },
+  "conditions": {
+    "lighting/day_like": {
+      "frames": 184,
+      "TP": 860,
+      "FP": 206,
+      "FN": 166
+    },
+    "waves/moderate": {
+      "frames": 173,
+      "TP": 918,
+      "FP": 158,
+      "FN": 183
+    },
+    "reflections/none": {
+      "frames": 84,
+      "TP": 487,
+      "FP": 54,
+      "FN": 116
+    },
+    "scene_type/sea_like": {
+      "frames": 119,
+      "TP": 794,
+      "FP": 93,
+      "FN": 164
+    },
+    "reflections/moderate": {
+      "frames": 103,
+      "TP": 434,
+      "FP": 129,
+      "FN": 67
+    },
+    "scene_type/river_like": {
+      "frames": 79,
+      "TP": 129,
+      "FP": 134,
+      "FN": 20
+    },
+    "special/extra_bright": {
+      "frames": 6,
+      "TP": 21,
+      "FP": 4,
+      "FN": 3
+    },
+    "special/glitter": {
+      "frames": 16,
+      "TP": 44,
+      "FP": 23,
+      "FN": 22
+    },
+    "special/plants_debris": {
+      "frames": 6,
+      "TP": 2,
+      "FP": 8,
+      "FN": 1
+    },
+    "special/dirty_lens": {
+      "frames": 6,
+      "TP": 3,
+      "FP": 6,
+      "FN": 0
+    },
+    "waves/still": {
+      "frames": 23,
+      "TP": 3,
+      "FP": 54,
+      "FN": 1
+    },
+    "reflections/heavy": {
+      "frames": 10,
+      "TP": 2,
+      "FP": 38,
+      "FN": 1
+    },
+    "special/extra_dark": {
+      "frames": 26,
+      "TP": 55,
+      "FP": 32,
+      "FN": 18
+    },
+    "special/wakes": {
+      "frames": 18,
+      "TP": 113,
+      "FP": 7,
+      "FN": 23
+    },
+    "lighting/dusk_like": {
+      "frames": 9,
+      "TP": 36,
+      "FP": 19,
+      "FN": 17
+    },
+    "special/fog": {
+      "frames": 12,
+      "TP": 49,
+      "FP": 2,
+      "FN": 25
+    },
+    "lighting/night_like": {
+      "frames": 5,
+      "TP": 27,
+      "FP": 2,
+      "FN": 1
+    },
+    "waves/rough": {
+      "frames": 2,
+      "TP": 2,
+      "FP": 15,
+      "FN": 0
+    },
+    "reflections/None": {
+      "frames": 1,
+      "TP": 0,
+      "FP": 6,
+      "FN": 0
+    }
+  }
+}

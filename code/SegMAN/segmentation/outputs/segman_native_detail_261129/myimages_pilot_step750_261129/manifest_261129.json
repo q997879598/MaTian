@@ -1,0 +1,79 @@
+{
+  "mode": "pilot_step750",
+  "alpha": 0.55,
+  "images": [
+    {
+      "image": "0001_clear.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/0001_clear.jpg.png",
+      "comparison": "comparisons/0001_clear.jpg.png.jpg",
+      "class_pixels": [
+        26536,
+        76279,
+        93793
+      ]
+    },
+    {
+      "image": "0001_fog.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/0001_fog.jpg.png",
+      "comparison": "comparisons/0001_fog.jpg.png.jpg",
+      "class_pixels": [
+        24741,
+        76790,
+        95077
+      ]
+    },
+    {
+      "image": "0003_fog.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/0003_fog.jpg.png",
+      "comparison": "comparisons/0003_fog.jpg.png.jpg",
+      "class_pixels": [
+        10491,
+        78124,
+        107993
+      ]
+    },
+    {
+      "image": "IMG_20250323_174047.jpg",
+      "width": 4080,
+      "height": 3072,
+      "mask": "masks/IMG_20250323_174047.jpg.png",
+      "comparison": "comparisons/IMG_20250323_174047.jpg.png.jpg",
+      "class_pixels": [
+        2490950,
+        4714890,
+        5327920
+      ]
+    },
+    {
+      "image": "IMG_20250915_121607.jpg",
+      "width": 4080,
+      "height": 3072,
+      "mask": "masks/IMG_20250915_121607.jpg.png",
+      "comparison": "comparisons/IMG_20250915_121607.jpg.png.jpg",
+      "class_pixels": [
+        3248616,
+        3293106,
+        5992038
+      ]
+    },
+    {
+      "image": "old_0474_fog.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/old_0474_fog.jpg.png",
+      "comparison": "comparisons/old_0474_fog.jpg.png.jpg",
+      "class_pixels": [
+        7030,
+        81663,
+        107915
+      ]
+    }
+  ],
+  "labelled": false
+}

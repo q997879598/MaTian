@@ -1,0 +1,34 @@
+{
+  "fog": {
+    "n": 12,
+    "mIoU": 0.9349545591335033,
+    "obstacle_IoU": 0.8309644940766399,
+    "water_as_sky": 2.0152223048759102e-05,
+    "belt_accuracy": 0.8033755701426916,
+    "tiny_recall": 0.06976744186046512,
+    "tiny_hits": 3,
+    "tiny_total": 43,
+    "tiny_dynamic_recall": 0.18,
+    "tiny_dynamic_hits": 9,
+    "tiny_dynamic_total": 50,
+    "confusion": [
+      [
+        1262083,
+        87699,
+        109418
+      ],
+      [
+        33312,
+        13116337,
+        265
+      ],
+      [
+        26305,
+        18,
+        7893632
+      ]
+    ]
+  },
+  "modd2_edge_mae": 4.794286263047931,
+  "modd2_band_water_as_sky": 0.010776624154136308
+}

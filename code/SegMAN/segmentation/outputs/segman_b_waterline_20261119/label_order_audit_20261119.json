@@ -1,0 +1,16 @@
+{
+  "ADE_water_20261119": {
+    "images": 79,
+    "visible_water_sky_pixels": 5696100,
+    "min_disagreements": 0,
+    "both_classes_columns": 21257,
+    "exactly_ordered_columns": 21257
+  },
+  "MaSTr1325_MIX": {
+    "images": 280,
+    "visible_water_sky_pixels": 50068274,
+    "min_disagreements": 0,
+    "both_classes_columns": 143355,
+    "exactly_ordered_columns": 143355
+  }
+}

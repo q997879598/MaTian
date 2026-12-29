@@ -1,0 +1,11 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_dynamic_detail_20261124/trained_20261124.pth
+The model and loaded state dict do not match exactly
+
+missing keys in source state_dict: use_region_gate, gate_mean, gate_std, gate_weight, gate_bias, gate_cutoff
+
+proposal gate fit/calibration frames 165 51
+/root/autodl-tmp/MaTian/code/SegMAN/segmentation/mmseg/models/segmentors/dynamic_detail_20261124.py:99: RuntimeWarning: invalid value encountered in log1p
+  columns=[np.log1p(area*512*384/(w*h)),np.log(widths/heights),area/(widths*heights),
+extraction 5 165 sec/frame 1.7 ETA(fit data) 2026-11-24 12:16:02.279039

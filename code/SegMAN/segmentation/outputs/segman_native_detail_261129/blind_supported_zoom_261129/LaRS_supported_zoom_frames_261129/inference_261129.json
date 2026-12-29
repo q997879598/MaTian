@@ -1,0 +1,25 @@
+{
+  "method": "confirmed60",
+  "baseline": {
+    "variant": "coarse_ablation",
+    "checkpoint_step": 16000,
+    "weights": {
+      "outputs/segman_native_detail_261129/dinov2_vitl14_261129.pth": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428",
+      "outputs/segman_native_detail_261129/best_native_261129.pth": "7ce77dc5029094b66eb5074e4ea1749e922aee6a627371c06eee0075cb674d57",
+      "outputs/segman_dino_recall_261129/dinov2_vitb14_261129.pth": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+      "outputs/segman_dino_recall_261129/expert_261129.pth": "92b5f469fa8333dcda6077381b8fe595dda59c380e3734b36213a4c3d9b30532",
+      "outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth": "3009d152ae5fae68ac9632329ec9f24f95cc6e01d3a09f59ddf52e787fbfa404"
+    },
+    "validation_Q": 87.08457038250545,
+    "alpha": 0.35,
+    "coarse": true,
+    "refinement_strength": 0.0
+  },
+  "source_sha256": {
+    "water_zoom_261129.py": "cbced6b7477a98c4f736d5c06e7593d4bb324d6bdeb155343582276eb02be76e",
+    "supported_zoom_261129.py": "097600dcbb465d0cf5db3467744e473f792674f03ec858f71f9dfdd5ff3e0a52"
+  },
+  "validation_Q": 88.64147418821845,
+  "eligible": false,
+  "status": "experimental candidate; hidden score unknown"
+}

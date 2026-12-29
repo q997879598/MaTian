@@ -1,0 +1,15 @@
+pair stability anchor 7 99.00163922991071
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/preview_native_261129.py:91: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+  pal=Image.fromarray(mask,mode='P');pal.putpalette(PALETTE);pal.save(mp)
+pilot_step750 1 6 0001_clear.jpg
+pilot_step750 2 6 0001_fog.jpg
+pilot_step750 3 6 0003_fog.jpg
+pilot_step750 4 6 IMG_20250323_174047.jpg
+pilot_step750 5 6 IMG_20250915_121607.jpg
+pilot_step750 6 6 old_0474_fog.jpg
+gallery verified outputs/segman_native_detail_261129/myimages_pilot_step750_261129.zip 6

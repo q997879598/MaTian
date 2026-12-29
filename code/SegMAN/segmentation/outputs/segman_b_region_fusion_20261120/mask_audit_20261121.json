@@ -1,0 +1,74 @@
+[
+  {
+    "method": "offset",
+    "image": "yt028_01_00030.png",
+    "pixels": 921600,
+    "archive": 0,
+    "repeat": 0,
+    "direct": 0
+  },
+  {
+    "method": "offset",
+    "image": "inhouse_seq_273_00049.png",
+    "pixels": 2073600,
+    "archive": 1,
+    "repeat": 0,
+    "direct": 0
+  },
+  {
+    "method": "offset",
+    "image": "yt098_02_00039.png",
+    "pixels": 921600,
+    "archive": 1,
+    "repeat": 0,
+    "direct": 0
+  },
+  {
+    "method": "region",
+    "image": "yt028_01_00030.png",
+    "pixels": 921600,
+    "archive": 0,
+    "repeat": 0,
+    "direct": 0
+  },
+  {
+    "method": "region",
+    "image": "inhouse_seq_273_00049.png",
+    "pixels": 2073600,
+    "archive": 0,
+    "repeat": 0,
+    "direct": 0
+  },
+  {
+    "method": "region",
+    "image": "yt098_02_00039.png",
+    "pixels": 921600,
+    "archive": 0,
+    "repeat": 0,
+    "direct": 0
+  },
+  {
+    "method": "regionoffset",
+    "image": "yt028_01_00030.png",
+    "pixels": 921600,
+    "archive": 0,
+    "repeat": 0,
+    "direct": 0
+  },
+  {
+    "method": "regionoffset",
+    "image": "inhouse_seq_273_00049.png",
+    "pixels": 2073600,
+    "archive": 0,
+    "repeat": 0,
+    "direct": 0
+  },
+  {
+    "method": "regionoffset",
+    "image": "yt098_02_00039.png",
+    "pixels": 921600,
+    "archive": 0,
+    "repeat": 0,
+    "direct": 0
+  }
+]

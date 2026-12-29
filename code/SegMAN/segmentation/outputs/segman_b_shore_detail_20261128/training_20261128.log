@@ -1,0 +1,98 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth
+The model and loaded state dict do not match exactly
+
+missing keys in source state_dict: detail_strength, rgb_detail.0.weight, rgb_detail.1.weight, rgb_detail.1.bias, level_detail.0.0.weight, level_detail.0.1.weight, level_detail.0.1.bias, level_detail.1.0.weight, level_detail.1.1.weight, level_detail.1.1.bias, shore_detail.0.0.weight, shore_detail.0.1.weight, shore_detail.0.1.bias, shore_detail.1.0.weight, shore_detail.1.1.weight, shore_detail.1.1.bias, shore_detail.2.weight, shore_detail.2.bias
+
+load checkpoint from local path: outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth
+reference 71 frames 44.0 seconds Q 82.55131913814604
+TRAIN START 2026-11-28T11:41:46+08:00 start 0 target 8000 calibration 71 fit pool 2274 updated params [104548, 49132]
+update 1 loss 0.1949 gradient norm 0.464 at 2026-11-28T11:41:47+08:00
+update 20 loss 0.1805 gradient norm 0.609 at 2026-11-28T11:41:49+08:00
+update 100 loss 0.2782 gradient norm 0.455 at 2026-11-28T11:41:56+08:00
+SHUTDOWN PLAN {"timezone": "Asia/Shanghai", "measured_at": "2026-11-28T11:41:56+08:00", "warmup_step": 100, "seconds_per_train_step": 0.09531226325780154, "seconds_per_calibration_frame": 0.6194985280154457, "estimated_last_update": "2026-11-28T11:56:41+08:00", "estimated_validation_complete": "2026-11-28T12:00:08+08:00", "recommended_shutdown": "2026-11-28T12:25:00+08:00", "shutdown_epoch": 1795839900, "training_cutoff_epoch": 1795839180, "training_cutoff": "2026-11-28T12:13:00+08:00", "reserve_seconds": 720, "target_steps": 8000, "estimated_final_epoch": 1795838408.5358346}
+update 200 loss 0.1225 gradient norm 0.299 at 2026-11-28T11:42:06+08:00
+update 300 loss 0.0882 gradient norm 0.19 at 2026-11-28T11:42:16+08:00
+update 400 loss 0.2089 gradient norm 1.802 at 2026-11-28T11:42:26+08:00
+update 500 loss 0.143 gradient norm 0.968 at 2026-11-28T11:42:35+08:00
+update 600 loss 0.1719 gradient norm 0.45 at 2026-11-28T11:42:45+08:00
+update 700 loss 0.5893 gradient norm 1.065 at 2026-11-28T11:42:55+08:00
+update 800 loss 1.0982 gradient norm 3.481 at 2026-11-28T11:43:05+08:00
+update 900 loss 0.118 gradient norm 0.579 at 2026-11-28T11:43:14+08:00
+update 1000 loss 0.2602 gradient norm 0.458 at 2026-11-28T11:43:24+08:00
+update 1100 loss 2.7416 gradient norm 4.118 at 2026-11-28T11:43:34+08:00
+update 1200 loss 0.1017 gradient norm 0.126 at 2026-11-28T11:43:44+08:00
+update 1300 loss 0.2044 gradient norm 0.759 at 2026-11-28T11:43:53+08:00
+update 1400 loss 0.5262 gradient norm 2.305 at 2026-11-28T11:44:03+08:00
+update 1500 loss 0.5685 gradient norm 1.452 at 2026-11-28T11:44:13+08:00
+update 1600 loss 0.4502 gradient norm 1.23 at 2026-11-28T11:44:23+08:00
+update 1700 loss 0.4819 gradient norm 2.525 at 2026-11-28T11:44:32+08:00
+update 1800 loss 0.2999 gradient norm 1.278 at 2026-11-28T11:44:42+08:00
+update 1900 loss 0.1932 gradient norm 1.069 at 2026-11-28T11:44:52+08:00
+update 2000 loss 0.96 gradient norm 3.255 at 2026-11-28T11:45:01+08:00
+selection 2000 82.72530770154385 65.08787862894432 best 2000
+update 2100 loss 0.0831 gradient norm 0.563 at 2026-11-28T11:45:56+08:00
+update 2200 loss 0.0597 gradient norm 0.91 at 2026-11-28T11:46:06+08:00
+update 2300 loss 0.0554 gradient norm 0.164 at 2026-11-28T11:46:16+08:00
+update 2400 loss 0.4895 gradient norm 2.471 at 2026-11-28T11:46:26+08:00
+update 2500 loss 0.1081 gradient norm 0.457 at 2026-11-28T11:46:35+08:00
+update 2600 loss 0.2598 gradient norm 0.776 at 2026-11-28T11:46:45+08:00
+update 2700 loss 1.1642 gradient norm 3.358 at 2026-11-28T11:46:55+08:00
+update 2800 loss 0.1082 gradient norm 0.156 at 2026-11-28T11:47:05+08:00
+update 2900 loss 0.1076 gradient norm 0.324 at 2026-11-28T11:47:14+08:00
+update 3000 loss 0.2603 gradient norm 0.257 at 2026-11-28T11:47:24+08:00
+update 3100 loss 0.2597 gradient norm 0.71 at 2026-11-28T11:47:34+08:00
+update 3200 loss 0.0809 gradient norm 0.146 at 2026-11-28T11:47:43+08:00
+update 3300 loss 0.1019 gradient norm 0.538 at 2026-11-28T11:47:53+08:00
+update 3400 loss 0.1634 gradient norm 0.665 at 2026-11-28T11:48:03+08:00
+update 3500 loss 0.3491 gradient norm 0.994 at 2026-11-28T11:48:13+08:00
+update 3600 loss 0.3196 gradient norm 0.992 at 2026-11-28T11:48:23+08:00
+update 3700 loss 0.2928 gradient norm 1.059 at 2026-11-28T11:48:32+08:00
+update 3800 loss 0.1504 gradient norm 0.714 at 2026-11-28T11:48:42+08:00
+update 3900 loss 0.1893 gradient norm 0.651 at 2026-11-28T11:48:52+08:00
+update 4000 loss 0.0718 gradient norm 0.286 at 2026-11-28T11:49:01+08:00
+selection 4000 81.4703686606626 65.98364162854958 best 2000
+update 4100 loss 0.2472 gradient norm 1.073 at 2026-11-28T11:49:56+08:00
+update 4200 loss 0.2085 gradient norm 0.673 at 2026-11-28T11:50:05+08:00
+update 4300 loss 0.101 gradient norm 0.357 at 2026-11-28T11:50:15+08:00
+update 4400 loss 0.4383 gradient norm 1.016 at 2026-11-28T11:50:25+08:00
+update 4500 loss 0.3911 gradient norm 1.383 at 2026-11-28T11:50:35+08:00
+update 4600 loss 0.5243 gradient norm 2.847 at 2026-11-28T11:50:44+08:00
+update 4700 loss 0.1611 gradient norm 0.436 at 2026-11-28T11:50:54+08:00
+update 4800 loss 0.1338 gradient norm 0.559 at 2026-11-28T11:51:04+08:00
+update 4900 loss 0.1527 gradient norm 1.317 at 2026-11-28T11:51:14+08:00
+update 5000 loss 0.1562 gradient norm 0.56 at 2026-11-28T11:51:23+08:00
+update 5100 loss 0.2312 gradient norm 1.021 at 2026-11-28T11:51:33+08:00
+update 5200 loss 0.9533 gradient norm 3.021 at 2026-11-28T11:51:43+08:00
+update 5300 loss 0.1724 gradient norm 0.499 at 2026-11-28T11:51:53+08:00
+update 5400 loss 0.4415 gradient norm 2.044 at 2026-11-28T11:52:03+08:00
+update 5500 loss 0.1641 gradient norm 0.831 at 2026-11-28T11:52:13+08:00
+update 5600 loss 0.1472 gradient norm 0.523 at 2026-11-28T11:52:23+08:00
+update 5700 loss 0.1718 gradient norm 0.564 at 2026-11-28T11:52:32+08:00
+update 5800 loss 0.3241 gradient norm 1.225 at 2026-11-28T11:52:43+08:00
+update 5900 loss 0.0267 gradient norm 0.157 at 2026-11-28T11:52:52+08:00
+update 6000 loss 0.0994 gradient norm 0.428 at 2026-11-28T11:53:02+08:00
+selection 6000 81.39895354663494 64.70693781555288 best 2000
+update 6100 loss 0.3854 gradient norm 1.14 at 2026-11-28T11:53:57+08:00
+update 6200 loss 0.0837 gradient norm 0.334 at 2026-11-28T11:54:06+08:00
+update 6300 loss 0.1637 gradient norm 0.591 at 2026-11-28T11:54:16+08:00
+update 6400 loss 0.1272 gradient norm 0.341 at 2026-11-28T11:54:26+08:00
+update 6500 loss 0.087 gradient norm 0.448 at 2026-11-28T11:54:36+08:00
+update 6600 loss 0.1045 gradient norm 0.262 at 2026-11-28T11:54:46+08:00
+update 6700 loss 0.1272 gradient norm 0.55 at 2026-11-28T11:54:55+08:00
+update 6800 loss 0.4203 gradient norm 1.396 at 2026-11-28T11:55:05+08:00
+update 6900 loss 0.2088 gradient norm 0.736 at 2026-11-28T11:55:15+08:00
+update 7000 loss 0.3412 gradient norm 0.654 at 2026-11-28T11:55:25+08:00
+update 7100 loss 0.6277 gradient norm 2.463 at 2026-11-28T11:55:34+08:00
+update 7200 loss 0.1939 gradient norm 0.559 at 2026-11-28T11:55:44+08:00
+update 7300 loss 0.219 gradient norm 0.959 at 2026-11-28T11:55:54+08:00
+update 7400 loss 0.1452 gradient norm 0.437 at 2026-11-28T11:56:04+08:00
+update 7500 loss 0.052 gradient norm 0.203 at 2026-11-28T11:56:13+08:00
+update 7600 loss 0.1498 gradient norm 1.0 at 2026-11-28T11:56:24+08:00
+update 7700 loss 1.7136 gradient norm 5.71 at 2026-11-28T11:56:33+08:00
+update 7800 loss 0.178 gradient norm 2.52 at 2026-11-28T11:56:43+08:00
+update 7900 loss 0.1125 gradient norm 0.358 at 2026-11-28T11:56:52+08:00
+update 8000 loss 0.2798 gradient norm 0.434 at 2026-11-28T11:57:02+08:00
+selection 8000 81.05372952072699 64.8642829341276 best 2000
+COMPLETE 2026-11-28T11:59:45+08:00 Q 74.27660403264483 fog Q 75.21972566335296

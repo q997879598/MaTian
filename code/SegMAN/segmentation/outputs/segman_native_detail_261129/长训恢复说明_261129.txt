@@ -1,0 +1,18 @@
+毕业设计继续工作说明　2026 年 11 月 29 日
+当前最佳已验证模型是 SegMAN-B + DINOv2-B balanced。官方 LaRS 验证 Q 84.85、精确率 87.11、召回率 86.09、F1 86.60、mIoU 97.99；已有正式隐藏集分数 Q 65.3 对应更早的 #19569。最新正式提交状态以榜单为准。
+本轮用冻结 DINOv2-L/14 与原分辨率 RGB 细化水面、天空、静态和动态障碍物，重点实验为 ≤16 像素目标和真实雾场景。参考 WaterFormer 的 DINOv2 大模型与四类监督，以及 PointRend 的不确定位置与细节特征思路。按用户要求使用 261129 后缀。
+长训练 32,000 步、每批 3 张、560×840，训练独立的上下文与密集像素细化预测。拟合 2431 张，检查点选择用 33 张，融合系数用另外 71 张，按视频组互斥。官方验证共 198 张（12 张标注真雾）。每 250 步及各次检查点评估后保存优化器、EMA 和权重，首次在第 25 步保存。全程以 training_done、decision、complete 等文件为阶段标记。
+权重、原始数据与训练日志在持久数据盘。旧模型三个权重和新 DINOv2-L 基础权重有 SHA-256 核验的独立副本，位于 /root/autodl-tmp/MaTian/PROJECT_MEMORY/模型快照_261129/。新头训练完成后自动复制最佳权重。
+SegMAN 工作目录 /root/autodl-tmp/MaTian/code/SegMAN/segmentation/
+本轮实验目录 outputs/segman_native_detail_261129/
+训练进度 progress_native_261129.json；检查点评估 probes_261129.json；阶段和报错看 training_261129.log、pipeline_261129.log。训练与附带的评估、实拍和达标后的盲测导出分开计时。
+开机恢复命令（确认没有同名流水线时，在上述 SegMAN 工作目录和原 segman 环境执行）：
+PYTHONPATH=. MPLBACKEND=Agg OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 /root/miniconda3/envs/segman/bin/python -u tools/run_native_pipeline_261129.py
+该入口等待已有训练或恢复最近断点；完成后自动做全量验证、关闭细化头的消融、按尺寸与雾天分析、按视频的配对 bootstrap、相同图片上 RTX 3090 速度实测、实拍原尺寸掩膜及对比图。达到预先声明的改进条件才导出本轮 LaRS_native_RGB_261129.zip。不会自动提交 MaCVi。上次的盲测包由 tools/export_resumable_261129.py 逐图保存恢复，无须重训。
+实拍基线 28 张在 myimages_anchor_261129/；第 750 步的 6 张预览在 outputs/segman_native_detail_261129/myimages_pilot_step750_261129/myimages_pilot_step750_261129.pdf。实拍输入 data/my_images 没有人工真值，配对晴雾的一致率是稳定性数据。浓雾中细桅杆仍粘连，重点检查最终轮廓变化。
+论文来源：
+https://openaccess.thecvf.com/content/WACV2025W/MaCVi/papers/Kiefer_3rd_Workshop_on_Maritime_Computer_Vision_MaCVi_2025_Challenge_Results_WACVW_2025_paper.pdf
+https://openaccess.thecvf.com/content_CVPR_2020/html/Kirillov_PointRend_Image_Segmentation_As_Rendering_CVPR_2020_paper.html
+https://github.com/facebookresearch/dinov2
+复现实验时，tools/prepare_large_native_261129.py 可从 Meta 官方地址取得并核验相同 DINOv2-L/14 初始权重。13 张未命中训练参考的实景单独收录在实景对照_anchor_261129.pdf 和实验结束后的实景对照_native_261129.pdf。
+单张实拍推理：在项目工作目录和原 segman 环境中用 PYTHONPATH=. python tools/segment_photo_261129.py 输入.jpg 类别.png --overlay 叠加.png。类别 0 障碍物、1 水面、2 天空。默认使用已通过验证的版本；长训评估完成后自动读取选择结果。

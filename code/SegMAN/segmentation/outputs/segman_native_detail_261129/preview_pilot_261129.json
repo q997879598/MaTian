@@ -1,0 +1,7 @@
+{
+  "step": 750,
+  "images": 6,
+  "alpha": 0.55,
+  "zip": "outputs/segman_native_detail_261129/myimages_pilot_step750_261129.zip",
+  "pdf": "outputs/segman_native_detail_261129/myimages_pilot_step750_261129/myimages_pilot_step750_261129.pdf"
+}

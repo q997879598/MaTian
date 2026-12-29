@@ -1,0 +1,50 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth
+/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/preview_my_images_20261128.py:74: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+  indexed=Image.fromarray(mask.astype(np.uint8),'P')
+1 28 0001_clear.jpg
+2 28 0001_fog.jpg
+3 28 0002_clear.jpg
+4 28 0002_fog.jpg
+5 28 0003_clear.jpg
+6 28 0003_fog.jpg
+7 28 0004_clear.jpg
+8 28 0004_fog.jpg
+9 28 2007ffe9157fe5ee0ed9d9c7471f752d.jpg
+10 28 407064c73cde5f7a53f43f6251eaa3fb.jpg
+11 28 812eb3cb8a442937c61e89bd9e3438c9.jpg
+12 28 9bb54c25-d7dc-4446-9bbe-cb2028f14715.png
+13 28 IMG_20250323_174047.jpg
+14 28 IMG_20250915_093351.jpg
+15 28 IMG_20250915_121607.jpg
+16 28 IMG_20250915_121609.jpg
+17 28 IMG_20250915_121614.jpg
+18 28 IMG_20250915_121632.jpg
+19 28 a561a5c5-1543-492f-9ed8-1c9e473ff8e7.png
+/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/preview_my_images_20261128.py:74: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+  indexed=Image.fromarray(mask.astype(np.uint8),'P')
+20 28 b3b45e2c-c808-49c7-ada2-c132660c9b94.png
+/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/preview_my_images_20261128.py:74: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+  indexed=Image.fromarray(mask.astype(np.uint8),'P')
+21 28 bbb2a3d3-f7de-4eba-9a39-101f5e9b2010.png
+22 28 old_0472_clear.jpg
+23 28 old_0472_fog.jpg
+24 28 old_0473_clear.jpg
+25 28 old_0473_fog.jpg
+26 28 old_0474_clear.jpg
+27 28 old_0474_fog.jpg
+28 28 old_0475_clear.jpg
+Traceback (most recent call last):
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/preview_my_images_20261128.py", line 125, in <module>
+    if __name__=='__main__':main()
+  File "/root/miniconda3/envs/segman/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/preview_my_images_20261128.py", line 117, in main
+    for entry in [manifest,pdf,preview]+[OUT[r[k]] for r in records for k in ('mask','overlay','compare')]:
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/preview_my_images_20261128.py", line 117, in <listcomp>
+    for entry in [manifest,pdf,preview]+[OUT[r[k]] for r in records for k in ('mask','overlay','compare')]:
+TypeError: 'PosixPath' object is not subscriptable
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+COMPLETE 28 images, archive 23901571

@@ -1,0 +1,164 @@
+{
+  "submission": 19580,
+  "pdf": "outputs/segman_native_detail_261129/real_photos_19580_261202/SegMAN_19580_my_images_261202.pdf",
+  "sha256": "076f786920d12c0ccc0f9919d1a083c8a2fb6910fc4d4d2f28d75e1d0ac0c458",
+  "bytes": 9848749,
+  "photos": 28,
+  "pages": [
+    {
+      "page": 1,
+      "section": "实景照片",
+      "files": [
+        "IMG_20250323_174047.jpg"
+      ]
+    },
+    {
+      "page": 2,
+      "section": "实景照片",
+      "files": [
+        "IMG_20250915_093351.jpg"
+      ]
+    },
+    {
+      "page": 3,
+      "section": "实景照片",
+      "files": [
+        "IMG_20250915_121607.jpg"
+      ]
+    },
+    {
+      "page": 4,
+      "section": "实景照片",
+      "files": [
+        "IMG_20250915_121609.jpg"
+      ]
+    },
+    {
+      "page": 5,
+      "section": "实景照片",
+      "files": [
+        "IMG_20250915_121614.jpg"
+      ]
+    },
+    {
+      "page": 6,
+      "section": "实景照片",
+      "files": [
+        "IMG_20250915_121632.jpg"
+      ]
+    },
+    {
+      "page": 7,
+      "section": "实景照片",
+      "files": [
+        "2007ffe9157fe5ee0ed9d9c7471f752d.jpg"
+      ]
+    },
+    {
+      "page": 8,
+      "section": "实景照片",
+      "files": [
+        "407064c73cde5f7a53f43f6251eaa3fb.jpg"
+      ]
+    },
+    {
+      "page": 9,
+      "section": "实景照片",
+      "files": [
+        "812eb3cb8a442937c61e89bd9e3438c9.jpg"
+      ]
+    },
+    {
+      "page": 10,
+      "section": "实景照片",
+      "files": [
+        "9bb54c25-d7dc-4446-9bbe-cb2028f14715.png"
+      ]
+    },
+    {
+      "page": 11,
+      "section": "实景照片",
+      "files": [
+        "a561a5c5-1543-492f-9ed8-1c9e473ff8e7.png"
+      ]
+    },
+    {
+      "page": 12,
+      "section": "实景照片",
+      "files": [
+        "b3b45e2c-c808-49c7-ada2-c132660c9b94.png"
+      ]
+    },
+    {
+      "page": 13,
+      "section": "实景照片",
+      "files": [
+        "bbb2a3d3-f7de-4eba-9a39-101f5e9b2010.png"
+      ]
+    },
+    {
+      "page": 14,
+      "section": "MaSTr 场景对照",
+      "files": [
+        "0001_clear.jpg",
+        "0001_fog.jpg"
+      ]
+    },
+    {
+      "page": 15,
+      "section": "MaSTr 场景对照",
+      "files": [
+        "0002_clear.jpg",
+        "0002_fog.jpg"
+      ]
+    },
+    {
+      "page": 16,
+      "section": "MaSTr 场景对照",
+      "files": [
+        "0003_clear.jpg",
+        "0003_fog.jpg"
+      ]
+    },
+    {
+      "page": 17,
+      "section": "MaSTr 场景对照",
+      "files": [
+        "0004_clear.jpg",
+        "0004_fog.jpg"
+      ]
+    },
+    {
+      "page": 18,
+      "section": "MaSTr 场景对照",
+      "files": [
+        "old_0472_clear.jpg",
+        "old_0472_fog.jpg"
+      ]
+    },
+    {
+      "page": 19,
+      "section": "MaSTr 场景对照",
+      "files": [
+        "old_0473_clear.jpg",
+        "old_0473_fog.jpg"
+      ]
+    },
+    {
+      "page": 20,
+      "section": "MaSTr 场景对照",
+      "files": [
+        "old_0474_clear.jpg",
+        "old_0474_fog.jpg"
+      ]
+    },
+    {
+      "page": 21,
+      "section": "MaSTr 场景对照",
+      "files": [
+        "old_0475_clear.jpg"
+      ]
+    }
+  ],
+  "opacity": 0.28
+}

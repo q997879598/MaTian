@@ -1,0 +1,21 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+blind inference 1 1203
+blind inference 10 1203
+blind inference 100 1203
+blind inference 200 1203
+blind inference 300 1203
+blind inference 400 1203
+blind inference 500 1203
+blind inference 600 1203
+blind inference 700 1203
+blind inference 800 1203
+blind inference 900 1203
+blind inference 1000 1203
+blind inference 1100 1203
+blind inference 1200 1203
+ready outputs/segman_dino_recall_261129/LaRS_test_RGB_261129.zip
+backup verified SegMAN_261129_ready_resume_cf586c462abd_261129.zip 29 scripts

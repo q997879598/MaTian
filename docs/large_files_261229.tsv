@@ -1,0 +1,60 @@
+path	bytes	delivery
+code/SegMAN/pretrained/SegMAN_Encoder_b.pth.tar	722168031	SegMAN 预训练文件
+code/SegMAN/segmentation/data/LaRS_20261119/images_verified.zip	1013227874	数据归档
+code/SegMAN/segmentation/data/MaTianTrain_20261120.zip	613988064	数据归档
+code/SegMAN/segmentation/outputs/segman_b_appearance_refine_20261127/best_appearance_refine_20261127.pth	208281193	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_context_refine_20261128/best_context_refine_20261128.pth	208355278	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_dynamic_detail_20261124/SegMAN_B_dynamic_detail_20261124.pth	207865750	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_dynamic_detail_20261124/SegMAN_B_dynamic_regions_20261124.pth	207869175	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_dynamic_detail_20261124/trained_20261124.pth	207816230	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_joint_maritime_20261124/control/best_20261124.pth	207652689	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_joint_maritime_20261124/control/latest_20261124.pth	622807459	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_joint_maritime_20261124/joint/best_20261124.pth	208150355	GitHub Release
+code/SegMAN/segmentation/outputs/segman_b_joint_maritime_20261124/joint/latest_20261124.pth	624303035	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_lars_base_20261119/best_mIoU_iter_16000.pth	622888909	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_lars_base_20261119/iter_16000.pth	622888909	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_lars_improved_20261119/best_mIoU_iter_16000.pth	622954145	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_lars_improved_20261119/iter_16000.pth	622954145	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_matian_20261120/MaTianTrain_SegMAN_B_20261120.pth	207705000	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_matian_20261120/best_mIoU_iter_1800.pth	622954209	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_matian_20261120/iter_1800.pth	622954209	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_matian_control_20261120/best_mIoU_iter_1200.pth	622889165	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_matian_control_20261120/iter_1800.pth	622889165	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_obstacle_fusion_20261120/SegMAN_B_fusion_20261120.pth	207718590	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_paired_fog_20261118/best_fog_mIoU_iter_28100.pth	622953825	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_paired_fog_20261118/iter_30000.pth	622953825	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth	208135154	GitHub Release
+code/SegMAN/segmentation/outputs/segman_b_region_fusion_20261120/SegMAN_B_region_20261120.pth	207721806	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_scale_refine_20261127/best_scale_refine_20261127.pth	208205990	GitHub Release
+code/SegMAN/segmentation/outputs/segman_b_scale_refine_20261127/fitted_scale_refine_20261127.pth	208208382	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_shore_detail_20261128/best_shore_detail_20261128.pth	208426931	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_shore_detail_20261128/latest_shore_detail_20261128.pth	209695196	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_waterline_20261119/best_fog_mIoU_iter_400.pth	622955041	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_waterline_20261119/iter_400.pth	207658076	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_waterline_control_20261119/best_fog_mIoU_iter_400.pth	622955105	历史检查点
+code/SegMAN/segmentation/outputs/segman_b_waterline_control_20261119/iter_400.pth	207658076	历史检查点
+code/SegMAN/segmentation/outputs/segman_dino_recall_261129/dinov2_vitb14_261129.pth	346378731	DINOv2 官方下载
+code/SegMAN/segmentation/outputs/segman_dino_recall_261129/resume_261129.pth	176205482	历史检查点
+code/SegMAN/segmentation/outputs/segman_maritime_b/best_mIoU_iter_50000.pth	532644954	历史检查点
+code/SegMAN/segmentation/outputs/segman_maritime_v2/best_mIoU_iter_30000.pth	541315336	历史检查点
+code/SegMAN/segmentation/outputs/segman_maritime_v3/best_mIoU_iter_4000.pth	539618813	历史检查点
+code/SegMAN/segmentation/outputs/segman_maritime_v3/best_mIoU_iter_56000.pth	539634365	历史检查点
+code/SegMAN/segmentation/outputs/segman_maritime_v3/iter_60000.pth	539634365	历史检查点
+code/SegMAN/segmentation/outputs/segman_mastr/best_mIoU_iter_36000.pth	622889741	历史检查点
+code/SegMAN/segmentation/outputs/segman_mastr/iter_44000.pth	622889741	历史检查点
+code/SegMAN/segmentation/outputs/segman_mastr_innovated_final/best_mIoU_innovated_final.pth	623739239	历史检查点
+code/SegMAN/segmentation/outputs/segman_mastr_mixed_final/best_weighted_final.pth	623747815	历史检查点
+code/SegMAN/segmentation/outputs/segman_mastr_universal_robust/best_robust_final.pth	623748711	历史检查点
+code/SegMAN/segmentation/outputs/segman_native_detail_261129/dinov2_vitl14_261129.pth	1217586395	DINOv2 官方下载
+code/SegMAN/segmentation/outputs/v4_final_xiaoguohaiekeyi-20260421/best_mIoU_iter_44000.pth	559860282	历史检查点
+code/SegMAN/segmentation/outputs/v4_final_xiaoguohaiekeyi-20260421/iter_60000.pth	559860282	历史检查点
+code/SegMAN/segmentation/outputs/v5_betterThanV4_20260429/best_mIoU_iter_52000.pth	545497678	历史检查点
+code/SegMAN/segmentation/outputs/v5_betterThanV4_20260429/iter_58000.pth	545497678	历史检查点
+code/SegMAN/segmentation/outputs/v6_final/best_mIoU_iter_44000.pth	544296067	历史检查点
+code/SegMAN/segmentation/outputs/v6_final/iter_58000.pth	544296067	历史检查点
+code/SegMAN/segmentation/work_dirs/segman_b_mastr_realism/best_mIoU_iter_72000.pth	632275790	历史检查点
+code/SegMAN/segmentation/work_dirs/segman_b_mastr_realism/iter_80000.pth	632275790	历史检查点
+code/SegMAN/segmentation/work_dirs/segman_b_mastr_robust/best_mIoU_iter_48000.pth	618240183	历史检查点
+code/SegMAN/segmentation/work_dirs/segman_b_mastr_robust/iter_60000.pth	618240183	历史检查点
+code/SegMAN/segmentation/work_dirs/segman_b_mastr_ultimate/best_mIoU_iter_16000.pth	557856430	历史检查点
+code/SegMAN/segmentation/work_dirs/segman_b_mastr_ultimate/iter_20000.pth	557856430	历史检查点

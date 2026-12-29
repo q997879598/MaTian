@@ -1,0 +1,25 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+appearance training frames 150 794
+appearance training frames 300 794
+appearance training frames 450 794
+appearance training frames 600 794
+appearance training frames 750 794
+load checkpoint from local path: outputs/segman_b_scale_refine_20261127/best_scale_refine_20261127.pth
+The model and loaded state dict do not match exactly
+
+missing keys in source state_dict: appearance_weight, appearance.0.weight, appearance.0.bias, appearance.1.weight, appearance.1.bias, appearance.4.weight, appearance.4.bias, appearance.5.weight, appearance.5.bias, appearance.8.weight, appearance.8.bias, appearance.9.weight, appearance.9.bias, appearance.13.weight, appearance.13.bias, appearance.16.weight, appearance.16.bias
+
+appearance step 1 loss 0.6786321997642517
+appearance step 500 loss 0.07954998314380646
+appearance step 1000 loss 0.036095790565013885
+appearance calibration 50 225
+appearance calibration 100 225
+appearance calibration 150 225
+appearance calibration 200 225
+appearance choice blend_recall [('base', 82.88, 88.5), ('blend', 83.29, 89.29), ('blend_balanced', 83.4, 88.7), ('blend_precision', 83.2, 88.29), ('blend_recall', 83.52, 88.7), ('visual_precision', 82.85, 89.09)]
+load checkpoint from local path: outputs/segman_b_appearance_refine_20261127/best_appearance_refine_20261127.pth
+validation 50 198
+validation 100 198
+validation 150 198
+validation complete {"all": {"IoU_obstacle": 94.83422477718152, "IoU_water": 98.17730019264307, "IoU_sky": 97.97862934049033, "mIoU": 96.9967181034383, "WE_acc": 70.42597391314271, "WE_IoU": 47.779162368260764, "TP": 985, "FN": 122, "FP": 502, "FPr": 0.15572169624586382, "Pr": 66.24075319435104, "Re": 88.97922312556459, "F1": 75.94448727833463, "Q": 73.6636602404678}, "fog": {"IoU_obstacle": 84.51631371775166, "IoU_water": 99.29761825552946, "IoU_sky": 98.17402794968763, "mIoU": 93.99598664098959, "WE_acc": 70.49447694025807, "WE_IoU": 47.36006312570893, "TP": 54, "FN": 20, "FP": 11, "FPr": 0.033948037710806456, "Pr": 83.07692307692308, "Re": 72.97297297297297, "F1": 77.6978417266187, "Q": 73.03285292968975}, "fps": 1.7607105141711215, "params": 51915234, "frames": 198, "fog_frames": 12}

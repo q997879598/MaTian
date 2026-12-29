@@ -1,0 +1,17 @@
+{
+  "threshold": "dHash Hamming <= 5 AND MAE across 64x48 RGB <= 5 on 0..255; a screening heuristic",
+  "train_vs_val": {
+    "query_frames": 198,
+    "reference_frames": 2605,
+    "candidate_pairs": 0,
+    "query_frames_with_match": 0,
+    "closest": []
+  },
+  "expert_fit_vs_cal": {
+    "query_frames": 90,
+    "reference_frames": 2431,
+    "candidate_pairs": 0,
+    "query_frames_with_match": 0,
+    "closest": []
+  }
+}

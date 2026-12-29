@@ -1,0 +1,402 @@
+{
+  "photos": 28,
+  "references": 4745,
+  "exact_original_matches": 0,
+  "possible_shared_composition": 15,
+  "method": "Aspect log ratio <= .055, grayscale dHash Hamming <= 8 and (64x48 color MAE <= 5 or grayscale correlation >= .98). Candidates require visual review.",
+  "rows": [
+    {
+      "file": "0001_clear.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": [
+        {
+          "record": "lars_mastr_0001_00009",
+          "variant": "original",
+          "hamming": 1,
+          "mae": 1.101,
+          "gray_correlation": 0.99961
+        }
+      ]
+    },
+    {
+      "file": "0001_fog.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": [
+        {
+          "record": "lars_mastr_0001_00009",
+          "variant": "paired_fog",
+          "hamming": 0,
+          "mae": 0.0,
+          "gray_correlation": 1.0
+        }
+      ]
+    },
+    {
+      "file": "0002_clear.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": [
+        {
+          "record": "lars_mastr_0002_00009",
+          "variant": "original",
+          "hamming": 1,
+          "mae": 1.18,
+          "gray_correlation": 0.99948
+        }
+      ]
+    },
+    {
+      "file": "0002_fog.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": [
+        {
+          "record": "lars_mastr_0002_00009",
+          "variant": "paired_fog",
+          "hamming": 0,
+          "mae": 0.0,
+          "gray_correlation": 1.0
+        },
+        {
+          "record": "lars_mastr_old_0540_00009",
+          "variant": "paired_fog",
+          "hamming": 4,
+          "mae": 3.432,
+          "gray_correlation": 0.96021
+        },
+        {
+          "record": "lars_mastr_old_0526_00009",
+          "variant": "paired_fog",
+          "hamming": 6,
+          "mae": 3.885,
+          "gray_correlation": 0.96129
+        }
+      ]
+    },
+    {
+      "file": "0003_clear.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": [
+        {
+          "record": "lars_mastr_0003_00009",
+          "variant": "original",
+          "hamming": 0,
+          "mae": 0.956,
+          "gray_correlation": 0.99956
+        }
+      ]
+    },
+    {
+      "file": "0003_fog.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": [
+        {
+          "record": "lars_mastr_0003_00009",
+          "variant": "paired_fog",
+          "hamming": 0,
+          "mae": 0.0,
+          "gray_correlation": 1.0
+        },
+        {
+          "record": "lars_mastr_old_0519_00009",
+          "variant": "paired_fog",
+          "hamming": 8,
+          "mae": 2.964,
+          "gray_correlation": 0.95449
+        }
+      ]
+    },
+    {
+      "file": "0004_clear.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": [
+        {
+          "record": "lars_mastr_0004_00009",
+          "variant": "original",
+          "hamming": 1,
+          "mae": 1.241,
+          "gray_correlation": 0.99877
+        }
+      ]
+    },
+    {
+      "file": "0004_fog.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": [
+        {
+          "record": "lars_mastr_0004_00009",
+          "variant": "paired_fog",
+          "hamming": 0,
+          "mae": 0.0,
+          "gray_correlation": 1.0
+        },
+        {
+          "record": "lars_mastr_old_0474_00009",
+          "variant": "paired_fog",
+          "hamming": 6,
+          "mae": 1.652,
+          "gray_correlation": 0.99077
+        },
+        {
+          "record": "lars_mastr_old_0521_00009",
+          "variant": "paired_fog",
+          "hamming": 6,
+          "mae": 1.932,
+          "gray_correlation": 0.98736
+        },
+        {
+          "record": "lars_mastr_0679_00009",
+          "variant": "paired_fog",
+          "hamming": 5,
+          "mae": 2.777,
+          "gray_correlation": 0.9776
+        },
+        {
+          "record": "lars_mastr_0005_00009",
+          "variant": "paired_fog",
+          "hamming": 5,
+          "mae": 2.841,
+          "gray_correlation": 0.98168
+        }
+      ]
+    },
+    {
+      "file": "2007ffe9157fe5ee0ed9d9c7471f752d.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": []
+    },
+    {
+      "file": "407064c73cde5f7a53f43f6251eaa3fb.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": []
+    },
+    {
+      "file": "812eb3cb8a442937c61e89bd9e3438c9.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": []
+    },
+    {
+      "file": "9bb54c25-d7dc-4446-9bbe-cb2028f14715.png",
+      "exact_original_sha256": [],
+      "appearance_candidates": []
+    },
+    {
+      "file": "IMG_20250323_174047.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": []
+    },
+    {
+      "file": "IMG_20250915_093351.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": []
+    },
+    {
+      "file": "IMG_20250915_121607.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": []
+    },
+    {
+      "file": "IMG_20250915_121609.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": []
+    },
+    {
+      "file": "IMG_20250915_121614.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": []
+    },
+    {
+      "file": "IMG_20250915_121632.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": []
+    },
+    {
+      "file": "a561a5c5-1543-492f-9ed8-1c9e473ff8e7.png",
+      "exact_original_sha256": [],
+      "appearance_candidates": []
+    },
+    {
+      "file": "b3b45e2c-c808-49c7-ada2-c132660c9b94.png",
+      "exact_original_sha256": [],
+      "appearance_candidates": []
+    },
+    {
+      "file": "bbb2a3d3-f7de-4eba-9a39-101f5e9b2010.png",
+      "exact_original_sha256": [],
+      "appearance_candidates": []
+    },
+    {
+      "file": "old_0472_clear.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": [
+        {
+          "record": "lars_mastr_old_0472_00009",
+          "variant": "original",
+          "hamming": 1,
+          "mae": 0.857,
+          "gray_correlation": 0.99964
+        }
+      ]
+    },
+    {
+      "file": "old_0472_fog.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": [
+        {
+          "record": "lars_mastr_old_0472_00009",
+          "variant": "paired_fog",
+          "hamming": 0,
+          "mae": 0.0,
+          "gray_correlation": 1.0
+        },
+        {
+          "record": "lars_mastr_old_0193_00009",
+          "variant": "paired_fog",
+          "hamming": 8,
+          "mae": 3.642,
+          "gray_correlation": 0.9474
+        },
+        {
+          "record": "lars_mastr_old_0535_00009",
+          "variant": "paired_fog",
+          "hamming": 8,
+          "mae": 3.957,
+          "gray_correlation": 0.95333
+        },
+        {
+          "record": "lars_mastr_0015_00009",
+          "variant": "paired_fog",
+          "hamming": 7,
+          "mae": 4.051,
+          "gray_correlation": 0.9391
+        },
+        {
+          "record": "lars_mastr_0043_00009",
+          "variant": "paired_fog",
+          "hamming": 6,
+          "mae": 13.279,
+          "gray_correlation": 0.9831
+        }
+      ]
+    },
+    {
+      "file": "old_0473_clear.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": [
+        {
+          "record": "lars_mastr_old_0473_00009",
+          "variant": "original",
+          "hamming": 3,
+          "mae": 0.938,
+          "gray_correlation": 0.99953
+        }
+      ]
+    },
+    {
+      "file": "old_0473_fog.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": [
+        {
+          "record": "lars_mastr_old_0473_00009",
+          "variant": "paired_fog",
+          "hamming": 0,
+          "mae": 0.0,
+          "gray_correlation": 1.0
+        },
+        {
+          "record": "lars_mastr_0005_00009",
+          "variant": "paired_fog",
+          "hamming": 7,
+          "mae": 3.073,
+          "gray_correlation": 0.981
+        },
+        {
+          "record": "lars_mastr_0679_00009",
+          "variant": "paired_fog",
+          "hamming": 7,
+          "mae": 3.37,
+          "gray_correlation": 0.97493
+        },
+        {
+          "record": "lars_mastr_old_0474_00009",
+          "variant": "paired_fog",
+          "hamming": 8,
+          "mae": 3.384,
+          "gray_correlation": 0.9776
+        },
+        {
+          "record": "lars_mastr_old_0520_00009",
+          "variant": "paired_fog",
+          "hamming": 7,
+          "mae": 3.425,
+          "gray_correlation": 0.97773
+        }
+      ]
+    },
+    {
+      "file": "old_0474_clear.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": [
+        {
+          "record": "lars_mastr_old_0474_00009",
+          "variant": "original",
+          "hamming": 2,
+          "mae": 0.917,
+          "gray_correlation": 0.99955
+        }
+      ]
+    },
+    {
+      "file": "old_0474_fog.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": [
+        {
+          "record": "lars_mastr_old_0474_00009",
+          "variant": "paired_fog",
+          "hamming": 0,
+          "mae": 0.0,
+          "gray_correlation": 1.0
+        },
+        {
+          "record": "lars_mastr_0004_00009",
+          "variant": "paired_fog",
+          "hamming": 6,
+          "mae": 1.652,
+          "gray_correlation": 0.99077
+        },
+        {
+          "record": "lars_mastr_old_0521_00009",
+          "variant": "paired_fog",
+          "hamming": 8,
+          "mae": 2.227,
+          "gray_correlation": 0.98656
+        },
+        {
+          "record": "lars_mastr_0679_00009",
+          "variant": "paired_fog",
+          "hamming": 7,
+          "mae": 3.011,
+          "gray_correlation": 0.97323
+        },
+        {
+          "record": "lars_mastr_old_0473_00009",
+          "variant": "paired_fog",
+          "hamming": 8,
+          "mae": 3.384,
+          "gray_correlation": 0.9776
+        }
+      ]
+    },
+    {
+      "file": "old_0475_clear.jpg",
+      "exact_original_sha256": [],
+      "appearance_candidates": [
+        {
+          "record": "lars_mastr_old_0475_00009",
+          "variant": "original",
+          "hamming": 0,
+          "mae": 0.891,
+          "gray_correlation": 0.99952
+        }
+      ]
+    }
+  ]
+}

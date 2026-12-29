@@ -1,0 +1,709 @@
+2026-01-31 11:34:47,652 - mmseg - INFO - Multi-processing start method is `None`
+2026-01-31 11:34:47,653 - mmseg - INFO - OpenCV num_threads is `20
+2026-01-31 11:34:47,653 - mmseg - INFO - OMP num threads is 20
+2026-01-31 11:34:47,653 - mmseg - INFO - MKL num threads is 20
+2026-01-31 11:34:47,743 - mmseg - INFO - Environment info:
+------------------------------------------------------------
+sys.platform: linux
+Python: 3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]
+CUDA available: True
+GPU 0: NVIDIA GeForce RTX 3090
+CUDA_HOME: /usr/local/cuda
+NVCC: Cuda compilation tools, release 12.1, V12.1.105
+GCC: gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
+PyTorch: 2.1.2+cu121
+PyTorch compiling details: PyTorch built with:
+  - GCC 9.3
+  - C++ Version: 201703
+  - Intel(R) oneAPI Math Kernel Library Version 2022.2-Product Build 20220804 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.1.1 (Git Hash 64f6bcbcbab628e96f33a62c3e975f8535a7bde4)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX2
+  - CUDA Runtime 12.1
+  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90
+  - CuDNN 8.9.2
+  - Magma 2.6.1
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=12.1, CUDNN_VERSION=8.9.2, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=0 -fabi-version=11 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DUSE_FBGEMM -DUSE_QNNPACK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-unused-parameter -Wno-unused-function -Wno-unused-result -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wno-psabi -Wno-error=pedantic -Wno-error=old-style-cast -Wno-invalid-partial-specialization -Wno-unused-private-field -Wno-aligned-allocation-unavailable -Wno-missing-braces -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Werror=cast-function-type -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_DISABLE_GPU_ASSERTS=ON, TORCH_VERSION=2.1.2, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, 
+
+TorchVision: 0.16.2+cu121
+OpenCV: 4.11.0
+MMCV: 1.7.2
+MMCV Compiler: GCC 9.3
+MMCV CUDA Compiler: 12.1
+MMSegmentation: 0.30.0+ac60643
+------------------------------------------------------------
+
+2026-01-31 11:34:47,743 - mmseg - INFO - Distributed training: False
+2026-01-31 11:34:48,086 - mmseg - INFO - Config:
+log_config = dict(
+    interval=50, hooks=[dict(type='TextLoggerHook', by_epoch=False)])
+dist_params = dict(backend='nccl')
+log_level = 'INFO'
+load_from = None
+resume_from = None
+workflow = [('train', 1)]
+cudnn_benchmark = True
+optimizer = dict(
+    type='AdamW',
+    lr=6e-05,
+    betas=(0.9, 0.999),
+    weight_decay=0.01,
+    paramwise_cfg=dict(
+        custom_keys=dict(
+            pos_block=dict(decay_mult=0.0),
+            norm=dict(decay_mult=0.0),
+            backbone=dict(lr_mult=0.1),
+            head=dict(lr_mult=10.0))))
+optimizer_config = dict()
+lr_config = dict(
+    policy='poly',
+    warmup='linear',
+    warmup_iters=1500,
+    warmup_ratio=1e-06,
+    power=1.0,
+    min_lr=0.0,
+    by_epoch=False)
+runner = dict(type='IterBasedRunner', max_iters=6000)
+checkpoint_config = dict(by_epoch=False, interval=2000, max_keep_ckpts=5)
+evaluation = dict(interval=2000, metric='mIoU', save_best='mIoU')
+norm_cfg = dict(type='SyncBN', requires_grad=True)
+model = dict(
+    type='EncoderDecoder',
+    backbone=dict(
+        type='SegMANEncoder_b',
+        pretrained=
+        '/root/autodl-tmp/SegMAN/pretrained/SegMAN_Encoder_b.pth.tar',
+        style='pytorch'),
+    decode_head=dict(
+        type='SegMANMaritimeDecoderV3',
+        in_channels=[96, 160, 364, 560],
+        in_index=[0, 1, 2, 3],
+        channels=180,
+        feat_proj_dim=320,
+        dropout_ratio=0.1,
+        num_classes=3,
+        norm_cfg=dict(type='SyncBN', requires_grad=True),
+        align_corners=False,
+        ignore_index=255,
+        sampler=dict(type='OHEMPixelSampler', thresh=0.7, min_kept=100000),
+        loss_decode=[
+            dict(
+                type='CrossEntropyLoss',
+                use_sigmoid=False,
+                loss_weight=1.0,
+                class_weight=[3.0, 1.0, 1.0]),
+            dict(
+                type='LovaszLoss',
+                loss_type='multi_class',
+                loss_weight=1.0,
+                reduction='none',
+                per_image=True),
+            dict(type='MaritimeLogicLossV3', loss_weight=0.2)
+        ]),
+    train_cfg=dict(),
+    test_cfg=dict(mode='whole'))
+dataset_type = 'MaSTr1325Dataset'
+data_root = '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_MIX'
+img_norm_cfg = dict(
+    mean=[123.675, 116.28, 103.53], std=[58.395, 57.12, 57.375], to_rgb=True)
+crop_size = (512, 512)
+train_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(type='LoadAnnotations'),
+    dict(type='Resize', img_scale=(1325, 954), ratio_range=(0.7, 1.2)),
+    dict(type='RandomCrop', crop_size=(512, 512), cat_max_ratio=0.75),
+    dict(type='RandomFlip', prob=0.5),
+    dict(
+        type='PhotoMetricDistortion',
+        brightness_delta=32,
+        contrast_range=(0.8, 1.2)),
+    dict(
+        type='Normalize',
+        mean=[123.675, 116.28, 103.53],
+        std=[58.395, 57.12, 57.375],
+        to_rgb=True),
+    dict(type='Pad', size=(512, 512), pad_val=0, seg_pad_val=255),
+    dict(type='DefaultFormatBundle'),
+    dict(type='Collect', keys=['img', 'gt_semantic_seg'])
+]
+test_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(
+        type='MultiScaleFlipAug',
+        img_scale=(1325, 954),
+        flip=False,
+        transforms=[
+            dict(type='Resize', keep_ratio=True),
+            dict(type='RandomFlip'),
+            dict(
+                type='Normalize',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(type='Pad', size_divisor=32),
+            dict(type='ImageToTensor', keys=['img']),
+            dict(type='Collect', keys=['img'])
+        ])
+]
+data = dict(
+    samples_per_gpu=4,
+    workers_per_gpu=4,
+    train=dict(
+        type='MaSTr1325Dataset',
+        data_root='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_MIX',
+        img_dir='images',
+        ann_dir='masks',
+        split='train.txt',
+        img_suffix='.jpg',
+        seg_map_suffix='.png',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(type='LoadAnnotations'),
+            dict(type='Resize', img_scale=(1325, 954), ratio_range=(0.7, 1.2)),
+            dict(type='RandomCrop', crop_size=(512, 512), cat_max_ratio=0.75),
+            dict(type='RandomFlip', prob=0.5),
+            dict(
+                type='PhotoMetricDistortion',
+                brightness_delta=32,
+                contrast_range=(0.8, 1.2)),
+            dict(
+                type='Normalize',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(type='Pad', size=(512, 512), pad_val=0, seg_pad_val=255),
+            dict(type='DefaultFormatBundle'),
+            dict(type='Collect', keys=['img', 'gt_semantic_seg'])
+        ]),
+    val=dict(
+        type='MaSTr1325Dataset',
+        data_root='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_MIX',
+        img_dir='images',
+        ann_dir='masks',
+        split='val.txt',
+        img_suffix='.jpg',
+        seg_map_suffix='.png',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(
+                type='MultiScaleFlipAug',
+                img_scale=(1325, 954),
+                flip=False,
+                transforms=[
+                    dict(type='Resize', keep_ratio=True),
+                    dict(type='RandomFlip'),
+                    dict(
+                        type='Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(type='Pad', size_divisor=32),
+                    dict(type='ImageToTensor', keys=['img']),
+                    dict(type='Collect', keys=['img'])
+                ])
+        ]),
+    test=dict(
+        type='MaSTr1325Dataset',
+        data_root='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_MIX',
+        img_dir='images',
+        ann_dir='masks',
+        split='val.txt',
+        img_suffix='.jpg',
+        seg_map_suffix='.png',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(
+                type='MultiScaleFlipAug',
+                img_scale=(1325, 954),
+                flip=False,
+                transforms=[
+                    dict(type='Resize', keep_ratio=True),
+                    dict(type='RandomFlip'),
+                    dict(
+                        type='Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(type='Pad', size_divisor=32),
+                    dict(type='ImageToTensor', keys=['img']),
+                    dict(type='Collect', keys=['img'])
+                ])
+        ]))
+find_unused_parameters = False
+work_dir = 'outputs/segman_maritime_v3'
+gpu_ids = [0]
+auto_resume = False
+
+2026-01-31 11:34:48,087 - mmseg - INFO - Set random seed to 2024428423, deterministic: False
+2026-01-31 11:34:49,679 - mmseg - INFO - loaded pretrained weights using state_dict_ema from /root/autodl-tmp/SegMAN/pretrained/SegMAN_Encoder_b.pth.tar
+2026-01-31 11:34:49,873 - mmseg - INFO - EncoderDecoder(
+  (backbone): SegMANEncoder(
+    (patch_embed): Sequential(
+      (0): Conv2d(3, 48, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+      (1): BatchNorm2d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): GELU(approximate='none')
+      (3): Conv2d(48, 48, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (4): BatchNorm2d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (5): GELU(approximate='none')
+      (6): Conv2d(48, 96, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+      (7): BatchNorm2d(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (8): GELU(approximate='none')
+      (9): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (10): BatchNorm2d(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (layers): ModuleList(
+      (0): BasicLayer(
+        (rope): RoPE()
+        (blocks): ModuleList(
+          (0-3): 4 x Block(
+            (cpe1): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+            (norm1): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(96, 96, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=96)
+              (proj): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+                (1): BatchNorm2d(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 4x21x21])
+            )
+            (cpe2): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+            (norm2): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(96, 384, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=384)
+              (fc2): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): Identity()
+            (layer_scale1): LayerScale(96, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(96, init_value=1e-06, bias=True)
+          )
+        )
+      )
+      (1): Sequential(
+        (0): Conv2d(96, 160, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (1): BatchNorm2d(160, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+      (2): BasicLayer(
+        (rope): RoPE()
+        (blocks): ModuleList(
+          (0-3): 4 x Block(
+            (cpe1): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+            (norm1): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(160, 480, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(160, 160, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=160)
+              (proj): Conv2d(160, 160, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+                (1): BatchNorm2d(160, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 8x17x17])
+            )
+            (cpe2): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+            (norm2): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(160, 640, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(640, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=640)
+              (fc2): Conv2d(640, 160, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): Identity()
+            (layer_scale1): LayerScale(160, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(160, init_value=1e-06, bias=True)
+          )
+        )
+      )
+      (3): Sequential(
+        (0): Conv2d(160, 364, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+      (4): BasicLayer(
+        (rope): RoPE()
+        (blocks): ModuleList(
+          (0-17): 18 x Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): Identity()
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+        )
+      )
+      (5): Sequential(
+        (0): Conv2d(364, 560, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (1): BatchNorm2d(560, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+      (6): BasicLayer(
+        (rope): RoPE()
+        (blocks): ModuleList(
+          (0-3): 4 x Block(
+            (cpe1): Conv2d(560, 560, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=560)
+            (norm1): LayerNorm2d((560,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(560, 1680, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(560, 560, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=560)
+              (proj): Conv2d(560, 560, kernel_size=(1, 1), stride=(1, 1))
+              (rpb): ParameterList(
+                  (0): Parameter containing: [torch.float32 of size 20x13x13]
+                  (1): Parameter containing: [torch.float32 of size 20x49x49]
+              )
+            )
+            (cpe2): Conv2d(560, 560, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=560)
+            (norm2): LayerNorm2d((560,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(560, 1680, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1680, 1680, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1680)
+              (fc2): Conv2d(1680, 560, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): Identity()
+            (layer_scale1): LayerScale(560, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(560, init_value=1e-06, bias=True)
+          )
+        )
+      )
+      (7): Identity()
+    )
+  )
+  (decode_head): SegMANMaritimeDecoderV3(
+    input_transform=multiple_select, ignore_index=255, align_corners=False
+    (loss_decode): ModuleList(
+      (0): CrossEntropyLoss(avg_non_ignore=False)
+      (1): LovaszLoss()
+      (2): MaritimeLogicLossV3()
+    )
+    (conv_seg): Conv2d(180, 3, kernel_size=(1, 1), stride=(1, 1))
+    (dropout): Dropout2d(p=0.1, inplace=False)
+    (linear_c4): MLP(
+      (proj): Linear(in_features=560, out_features=320, bias=True)
+    )
+    (linear_c3): MLP(
+      (proj): Linear(in_features=364, out_features=320, bias=True)
+    )
+    (linear_c2): MLP(
+      (proj): Linear(in_features=160, out_features=320, bias=True)
+    )
+    (linear_fuse): ConvModule(
+      (conv): Conv2d(960, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+    (main_vssm): VSSMBlock(
+      (norm1): LayerNorm2d((180,), eps=1e-06, elementwise_affine=True)
+      (cpe1): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180)
+      (token_mixer): VSSM()
+      (norm2): LayerNorm2d((180,), eps=1e-06, elementwise_affine=True)
+      (cpe2): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=180)
+      (mlp): FFN(
+        (fc1): Conv2d(180, 720, kernel_size=(1, 1), stride=(1, 1))
+        (act_layer): GELU(approximate='none')
+        (dwconv): Conv2d(720, 720, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=720)
+        (fc2): Conv2d(720, 180, kernel_size=(1, 1), stride=(1, 1))
+        (drop): Identity()
+      )
+      (drop_path): Identity()
+      (layer_scale1): Identity()
+      (layer_scale2): Identity()
+    )
+    (vertical_ctx): VerticalContextModule(
+      (v_conv): Sequential(
+        (0): Conv2d(180, 180, kernel_size=(11, 1), stride=(1, 1), padding=(5, 0), groups=180)
+        (1): BatchNorm2d(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (2): ReLU(inplace=True)
+        (3): Conv2d(180, 180, kernel_size=(7, 1), stride=(1, 1), padding=(3, 0), groups=180)
+        (4): BatchNorm2d(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (5): Sigmoid()
+      )
+    )
+    (edge_refiner): HighFrequencyEdgeGuide(
+      (align): ConvModule(
+        (conv): Conv2d(96, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (edge_conv): Sequential(
+        (0): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        (1): BatchNorm2d(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (2): Sigmoid()
+      )
+    )
+    (final_conv): ConvModule(
+      (conv): Conv2d(180, 180, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+  )
+  init_cfg={'type': 'Normal', 'std': 0.01, 'override': {'name': 'conv_seg'}}
+)
+2026-01-31 11:34:49,885 - mmseg - INFO - Loaded 2090 images
+2026-01-31 11:34:50,703 - mmseg - INFO - Loaded 560 images
+2026-01-31 11:34:50,703 - mmseg - INFO - Start running, host: root@autodl-container-32304ab2ca-3034803e, work_dir: /root/autodl-tmp/SegMAN/segmentation/outputs/segman_maritime_v3
+2026-01-31 11:34:50,704 - mmseg - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) PolyLrUpdaterHook                  
+(NORMAL      ) CheckpointHook                     
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) PolyLrUpdaterHook                  
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) PolyLrUpdaterHook                  
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+ -------------------- 
+after_train_iter:
+(ABOVE_NORMAL) OptimizerHook                      
+(NORMAL      ) CheckpointHook                     
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) CheckpointHook                     
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_val_epoch:
+(LOW         ) IterTimerHook                      
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_val_iter:
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_val_epoch:
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+after_run:
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+2026-01-31 11:34:50,704 - mmseg - INFO - workflow: [('train', 1)], max: 6000 iters
+2026-01-31 11:34:50,704 - mmseg - INFO - Checkpoints will be saved to /root/autodl-tmp/SegMAN/segmentation/outputs/segman_maritime_v3 by HardDiskBackend.
+2026-01-31 11:35:21,427 - mmseg - INFO - Iter [50/6000]	lr: 1.944e-07, eta: 1:00:33, time: 0.611, data_time: 0.016, memory: 17551, decode.loss_ce: 1.3342, decode.loss_lovasz: 0.6602, decode.loss_maritime_logic_v3: 0.0001, decode.acc_seg: 35.7133, loss: 1.9946
+2026-01-31 11:35:49,267 - mmseg - INFO - Iter [100/6000]	lr: 3.895e-07, eta: 0:57:24, time: 0.557, data_time: 0.012, memory: 17551, decode.loss_ce: 1.1550, decode.loss_lovasz: 0.6113, decode.loss_maritime_logic_v3: 0.0002, decode.acc_seg: 64.3580, loss: 1.7665
+2026-01-31 11:36:16,613 - mmseg - INFO - Iter [150/6000]	lr: 5.812e-07, eta: 0:55:43, time: 0.547, data_time: 0.012, memory: 17551, decode.loss_ce: 0.8798, decode.loss_lovasz: 0.5157, decode.loss_maritime_logic_v3: 0.0002, decode.acc_seg: 80.7043, loss: 1.3957
+2026-01-31 11:36:43,805 - mmseg - INFO - Iter [200/6000]	lr: 7.696e-07, eta: 0:54:34, time: 0.544, data_time: 0.011, memory: 17551, decode.loss_ce: 0.5609, decode.loss_lovasz: 0.4309, decode.loss_maritime_logic_v3: 0.0002, decode.acc_seg: 86.8064, loss: 0.9920
+2026-01-31 11:37:11,005 - mmseg - INFO - Iter [250/6000]	lr: 9.547e-07, eta: 0:53:42, time: 0.544, data_time: 0.011, memory: 17551, decode.loss_ce: 0.3417, decode.loss_lovasz: 0.3467, decode.loss_maritime_logic_v3: 0.0002, decode.acc_seg: 92.0768, loss: 0.6885
+2026-01-31 11:37:38,411 - mmseg - INFO - Iter [300/6000]	lr: 1.136e-06, eta: 0:53:02, time: 0.548, data_time: 0.012, memory: 17551, decode.loss_ce: 0.2913, decode.loss_lovasz: 0.2960, decode.loss_maritime_logic_v3: 0.0002, decode.acc_seg: 93.3041, loss: 0.5875
+2026-01-31 11:38:05,901 - mmseg - INFO - Iter [350/6000]	lr: 1.315e-06, eta: 0:52:27, time: 0.550, data_time: 0.012, memory: 17551, decode.loss_ce: 0.2383, decode.loss_lovasz: 0.2481, decode.loss_maritime_logic_v3: 0.0002, decode.acc_seg: 94.9531, loss: 0.4866
+2026-01-31 11:38:33,334 - mmseg - INFO - Iter [400/6000]	lr: 1.490e-06, eta: 0:51:54, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.2330, decode.loss_lovasz: 0.2139, decode.loss_maritime_logic_v3: 0.0002, decode.acc_seg: 94.8105, loss: 0.4471
+2026-01-31 11:39:00,707 - mmseg - INFO - Iter [450/6000]	lr: 1.662e-06, eta: 0:51:20, time: 0.547, data_time: 0.012, memory: 17551, decode.loss_ce: 0.1717, decode.loss_lovasz: 0.1822, decode.loss_maritime_logic_v3: 0.0001, decode.acc_seg: 96.5429, loss: 0.3541
+2026-01-31 11:39:28,142 - mmseg - INFO - Iter [500/6000]	lr: 1.830e-06, eta: 0:50:49, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.1690, decode.loss_lovasz: 0.1686, decode.loss_maritime_logic_v3: 0.0001, decode.acc_seg: 96.5039, loss: 0.3378
+2026-01-31 11:39:57,808 - mmseg - INFO - Iter [550/6000]	lr: 1.995e-06, eta: 0:50:41, time: 0.593, data_time: 0.054, memory: 17551, decode.loss_ce: 0.2010, decode.loss_lovasz: 0.1620, decode.loss_maritime_logic_v3: 0.0001, decode.acc_seg: 95.5960, loss: 0.3630
+2026-01-31 11:40:24,874 - mmseg - INFO - Iter [600/6000]	lr: 2.157e-06, eta: 0:50:05, time: 0.541, data_time: 0.012, memory: 17551, decode.loss_ce: 0.1402, decode.loss_lovasz: 0.1425, decode.loss_maritime_logic_v3: 0.0001, decode.acc_seg: 96.7355, loss: 0.2828
+2026-01-31 11:40:52,198 - mmseg - INFO - Iter [650/6000]	lr: 2.315e-06, eta: 0:49:33, time: 0.546, data_time: 0.012, memory: 17551, decode.loss_ce: 0.1524, decode.loss_lovasz: 0.1329, decode.loss_maritime_logic_v3: 0.0001, decode.acc_seg: 96.6046, loss: 0.2854
+2026-01-31 11:41:19,405 - mmseg - INFO - Iter [700/6000]	lr: 2.470e-06, eta: 0:49:01, time: 0.544, data_time: 0.012, memory: 17551, decode.loss_ce: 0.1202, decode.loss_lovasz: 0.1241, decode.loss_maritime_logic_v3: 0.0001, decode.acc_seg: 97.3041, loss: 0.2443
+2026-01-31 11:41:46,836 - mmseg - INFO - Iter [750/6000]	lr: 2.622e-06, eta: 0:48:31, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.1234, decode.loss_lovasz: 0.1133, decode.loss_maritime_logic_v3: 0.0001, decode.acc_seg: 97.3550, loss: 0.2367
+2026-01-31 11:42:14,089 - mmseg - INFO - Iter [800/6000]	lr: 2.770e-06, eta: 0:48:00, time: 0.545, data_time: 0.012, memory: 17551, decode.loss_ce: 0.1394, decode.loss_lovasz: 0.1269, decode.loss_maritime_logic_v3: 0.0001, decode.acc_seg: 97.0084, loss: 0.2664
+2026-01-31 11:42:41,459 - mmseg - INFO - Iter [850/6000]	lr: 2.915e-06, eta: 0:47:31, time: 0.547, data_time: 0.012, memory: 17551, decode.loss_ce: 0.1602, decode.loss_lovasz: 0.1290, decode.loss_maritime_logic_v3: 0.0001, decode.acc_seg: 96.7260, loss: 0.2893
+2026-01-31 11:43:08,964 - mmseg - INFO - Iter [900/6000]	lr: 3.057e-06, eta: 0:47:02, time: 0.550, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0924, decode.loss_lovasz: 0.1002, decode.loss_maritime_logic_v3: 0.0001, decode.acc_seg: 97.9916, loss: 0.1927
+2026-01-31 11:43:36,545 - mmseg - INFO - Iter [950/6000]	lr: 3.196e-06, eta: 0:46:34, time: 0.552, data_time: 0.012, memory: 17551, decode.loss_ce: 0.1018, decode.loss_lovasz: 0.0960, decode.loss_maritime_logic_v3: 0.0001, decode.acc_seg: 97.8362, loss: 0.1979
+2026-01-31 11:44:03,976 - mmseg - INFO - Exp name: segman_maritime_b_v3.py
+2026-01-31 11:44:03,977 - mmseg - INFO - Iter [1000/6000]	lr: 3.331e-06, eta: 0:46:05, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0806, decode.loss_lovasz: 0.0940, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.1873, loss: 0.1747
+2026-01-31 11:44:33,609 - mmseg - INFO - Iter [1050/6000]	lr: 3.462e-06, eta: 0:45:47, time: 0.593, data_time: 0.055, memory: 17551, decode.loss_ce: 0.1098, decode.loss_lovasz: 0.0940, decode.loss_maritime_logic_v3: 0.0001, decode.acc_seg: 97.8693, loss: 0.2038
+2026-01-31 11:45:01,091 - mmseg - INFO - Iter [1100/6000]	lr: 3.591e-06, eta: 0:45:18, time: 0.550, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0995, decode.loss_lovasz: 0.0922, decode.loss_maritime_logic_v3: 0.0001, decode.acc_seg: 97.6367, loss: 0.1918
+2026-01-31 11:45:28,479 - mmseg - INFO - Iter [1150/6000]	lr: 3.716e-06, eta: 0:44:48, time: 0.548, data_time: 0.012, memory: 17551, decode.loss_ce: 0.1351, decode.loss_lovasz: 0.1070, decode.loss_maritime_logic_v3: 0.0001, decode.acc_seg: 97.4294, loss: 0.2422
+2026-01-31 11:45:56,008 - mmseg - INFO - Iter [1200/6000]	lr: 3.838e-06, eta: 0:44:20, time: 0.551, data_time: 0.012, memory: 17551, decode.loss_ce: 0.1036, decode.loss_lovasz: 0.0934, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 97.8897, loss: 0.1970
+2026-01-31 11:46:23,602 - mmseg - INFO - Iter [1250/6000]	lr: 3.956e-06, eta: 0:43:52, time: 0.552, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0859, decode.loss_lovasz: 0.0809, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.1956, loss: 0.1668
+2026-01-31 11:46:51,123 - mmseg - INFO - Iter [1300/6000]	lr: 4.071e-06, eta: 0:43:23, time: 0.550, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0962, decode.loss_lovasz: 0.0866, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.3003, loss: 0.1828
+2026-01-31 11:47:18,776 - mmseg - INFO - Iter [1350/6000]	lr: 4.183e-06, eta: 0:42:55, time: 0.553, data_time: 0.013, memory: 17551, decode.loss_ce: 0.1045, decode.loss_lovasz: 0.0907, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 97.6482, loss: 0.1952
+2026-01-31 11:47:46,317 - mmseg - INFO - Iter [1400/6000]	lr: 4.291e-06, eta: 0:42:27, time: 0.551, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0685, decode.loss_lovasz: 0.0743, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.5718, loss: 0.1428
+2026-01-31 11:48:13,964 - mmseg - INFO - Iter [1450/6000]	lr: 4.396e-06, eta: 0:41:59, time: 0.553, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0820, decode.loss_lovasz: 0.0787, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.3749, loss: 0.1607
+2026-01-31 11:48:41,382 - mmseg - INFO - Iter [1500/6000]	lr: 4.498e-06, eta: 0:41:31, time: 0.548, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0903, decode.loss_lovasz: 0.0797, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 97.8487, loss: 0.1701
+2026-01-31 11:49:08,669 - mmseg - INFO - Iter [1550/6000]	lr: 4.451e-06, eta: 0:41:02, time: 0.546, data_time: 0.012, memory: 17551, decode.loss_ce: 0.1100, decode.loss_lovasz: 0.0847, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 97.8855, loss: 0.1947
+2026-01-31 11:49:38,428 - mmseg - INFO - Iter [1600/6000]	lr: 4.401e-06, eta: 0:40:40, time: 0.595, data_time: 0.055, memory: 17551, decode.loss_ce: 0.0881, decode.loss_lovasz: 0.0722, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.3061, loss: 0.1604
+2026-01-31 11:50:06,060 - mmseg - INFO - Iter [1650/6000]	lr: 4.351e-06, eta: 0:40:12, time: 0.553, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0767, decode.loss_lovasz: 0.0739, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.3426, loss: 0.1506
+2026-01-31 11:50:33,660 - mmseg - INFO - Iter [1700/6000]	lr: 4.301e-06, eta: 0:39:44, time: 0.552, data_time: 0.013, memory: 17551, decode.loss_ce: 0.1093, decode.loss_lovasz: 0.0842, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 97.7659, loss: 0.1935
+2026-01-31 11:51:01,172 - mmseg - INFO - Iter [1750/6000]	lr: 4.251e-06, eta: 0:39:16, time: 0.550, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0677, decode.loss_lovasz: 0.0685, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.6145, loss: 0.1362
+2026-01-31 11:51:28,790 - mmseg - INFO - Iter [1800/6000]	lr: 4.201e-06, eta: 0:38:48, time: 0.552, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0768, decode.loss_lovasz: 0.0748, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.5347, loss: 0.1516
+2026-01-31 11:51:56,506 - mmseg - INFO - Iter [1850/6000]	lr: 4.151e-06, eta: 0:38:20, time: 0.554, data_time: 0.013, memory: 17551, decode.loss_ce: 0.0758, decode.loss_lovasz: 0.0726, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.2629, loss: 0.1485
+2026-01-31 11:52:23,932 - mmseg - INFO - Iter [1900/6000]	lr: 4.101e-06, eta: 0:37:52, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0764, decode.loss_lovasz: 0.0692, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.3675, loss: 0.1456
+2026-01-31 11:52:51,339 - mmseg - INFO - Iter [1950/6000]	lr: 4.051e-06, eta: 0:37:23, time: 0.548, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0721, decode.loss_lovasz: 0.0845, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.4349, loss: 0.1566
+2026-01-31 11:53:18,798 - mmseg - INFO - Saving checkpoint at 2000 iterations
+2026-01-31 11:53:20,228 - mmseg - INFO - Exp name: segman_maritime_b_v3.py
+2026-01-31 11:53:20,228 - mmseg - INFO - Iter [2000/6000]	lr: 4.001e-06, eta: 0:36:58, time: 0.578, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0666, decode.loss_lovasz: 0.0708, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.6612, loss: 0.1375
+2026-01-31 11:54:48,648 - mmseg - INFO - per class results:
+2026-01-31 11:54:48,649 - mmseg - INFO - 
++----------+-------+-------+
+|  Class   |  IoU  |  Acc  |
++----------+-------+-------+
+| Obstacle | 92.81 |  98.3 |
+|  Water   | 98.82 | 99.19 |
+|   Sky    | 99.56 | 99.65 |
++----------+-------+-------+
+2026-01-31 11:54:48,650 - mmseg - INFO - Summary:
+2026-01-31 11:54:48,650 - mmseg - INFO - 
++-------+-------+-------+
+|  aAcc |  mIoU |  mAcc |
++-------+-------+-------+
+| 99.36 | 97.06 | 99.05 |
++-------+-------+-------+
+2026-01-31 11:54:49,900 - mmseg - INFO - Now best checkpoint is saved as best_mIoU_iter_2000.pth.
+2026-01-31 11:54:49,900 - mmseg - INFO - Best mIoU is 0.9706 at 2000 iter.
+2026-01-31 11:54:49,901 - mmseg - INFO - Exp name: segman_maritime_b_v3.py
+2026-01-31 11:54:49,901 - mmseg - INFO - Iter(val) [560]	aAcc: 0.9936, mIoU: 0.9706, mAcc: 0.9905, IoU.Obstacle: 0.9281, IoU.Water: 0.9882, IoU.Sky: 0.9956, Acc.Obstacle: 0.9830, Acc.Water: 0.9919, Acc.Sky: 0.9965
+2026-01-31 11:55:17,618 - mmseg - INFO - Iter [2050/6000]	lr: 3.951e-06, eta: 0:39:23, time: 2.348, data_time: 1.805, memory: 17551, decode.loss_ce: 0.1053, decode.loss_lovasz: 0.0734, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.0492, loss: 0.1788
+2026-01-31 11:55:47,105 - mmseg - INFO - Iter [2100/6000]	lr: 3.901e-06, eta: 0:38:52, time: 0.590, data_time: 0.054, memory: 17551, decode.loss_ce: 0.0750, decode.loss_lovasz: 0.0744, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.4379, loss: 0.1494
+2026-01-31 11:56:14,301 - mmseg - INFO - Iter [2150/6000]	lr: 3.851e-06, eta: 0:38:18, time: 0.544, data_time: 0.011, memory: 17551, decode.loss_ce: 0.0695, decode.loss_lovasz: 0.0742, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.5429, loss: 0.1437
+2026-01-31 11:56:41,763 - mmseg - INFO - Iter [2200/6000]	lr: 3.801e-06, eta: 0:37:44, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0671, decode.loss_lovasz: 0.0702, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.5445, loss: 0.1373
+2026-01-31 11:57:09,110 - mmseg - INFO - Iter [2250/6000]	lr: 3.751e-06, eta: 0:37:10, time: 0.547, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0781, decode.loss_lovasz: 0.0669, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.3289, loss: 0.1450
+2026-01-31 11:57:36,534 - mmseg - INFO - Iter [2300/6000]	lr: 3.701e-06, eta: 0:36:36, time: 0.548, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0599, decode.loss_lovasz: 0.0589, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.7067, loss: 0.1188
+2026-01-31 11:58:03,975 - mmseg - INFO - Iter [2350/6000]	lr: 3.651e-06, eta: 0:36:03, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0537, decode.loss_lovasz: 0.0512, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.9541, loss: 0.1050
+2026-01-31 11:58:31,449 - mmseg - INFO - Iter [2400/6000]	lr: 3.601e-06, eta: 0:35:30, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0552, decode.loss_lovasz: 0.0568, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.9423, loss: 0.1121
+2026-01-31 11:58:58,919 - mmseg - INFO - Iter [2450/6000]	lr: 3.551e-06, eta: 0:34:58, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0536, decode.loss_lovasz: 0.0563, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.8598, loss: 0.1099
+2026-01-31 11:59:26,555 - mmseg - INFO - Iter [2500/6000]	lr: 3.501e-06, eta: 0:34:25, time: 0.553, data_time: 0.013, memory: 17551, decode.loss_ce: 0.0396, decode.loss_lovasz: 0.0489, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.2313, loss: 0.0885
+2026-01-31 11:59:54,002 - mmseg - INFO - Iter [2550/6000]	lr: 3.451e-06, eta: 0:33:53, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0517, decode.loss_lovasz: 0.0554, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.9847, loss: 0.1072
+2026-01-31 12:00:21,466 - mmseg - INFO - Iter [2600/6000]	lr: 3.401e-06, eta: 0:33:21, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0496, decode.loss_lovasz: 0.0499, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.9605, loss: 0.0994
+2026-01-31 12:00:50,879 - mmseg - INFO - Iter [2650/6000]	lr: 3.351e-06, eta: 0:32:52, time: 0.588, data_time: 0.054, memory: 17551, decode.loss_ce: 0.0541, decode.loss_lovasz: 0.0573, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.6667, loss: 0.1115
+2026-01-31 12:01:18,446 - mmseg - INFO - Iter [2700/6000]	lr: 3.301e-06, eta: 0:32:20, time: 0.551, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0648, decode.loss_lovasz: 0.0544, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.6802, loss: 0.1193
+2026-01-31 12:01:45,809 - mmseg - INFO - Iter [2750/6000]	lr: 3.251e-06, eta: 0:31:48, time: 0.547, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0485, decode.loss_lovasz: 0.0560, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.1084, loss: 0.1045
+2026-01-31 12:02:13,301 - mmseg - INFO - Iter [2800/6000]	lr: 3.201e-06, eta: 0:31:16, time: 0.550, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0493, decode.loss_lovasz: 0.0528, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.1348, loss: 0.1020
+2026-01-31 12:02:40,785 - mmseg - INFO - Iter [2850/6000]	lr: 3.151e-06, eta: 0:30:45, time: 0.550, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0511, decode.loss_lovasz: 0.0543, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.8927, loss: 0.1054
+2026-01-31 12:03:08,172 - mmseg - INFO - Iter [2900/6000]	lr: 3.101e-06, eta: 0:30:14, time: 0.548, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0605, decode.loss_lovasz: 0.0608, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.7109, loss: 0.1214
+2026-01-31 12:03:35,493 - mmseg - INFO - Iter [2950/6000]	lr: 3.051e-06, eta: 0:29:43, time: 0.546, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0467, decode.loss_lovasz: 0.0482, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.0952, loss: 0.0949
+2026-01-31 12:04:03,137 - mmseg - INFO - Exp name: segman_maritime_b_v3.py
+2026-01-31 12:04:03,137 - mmseg - INFO - Iter [3000/6000]	lr: 3.001e-06, eta: 0:29:12, time: 0.553, data_time: 0.013, memory: 17551, decode.loss_ce: 0.0571, decode.loss_lovasz: 0.0543, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.8855, loss: 0.1114
+2026-01-31 12:04:30,662 - mmseg - INFO - Iter [3050/6000]	lr: 2.951e-06, eta: 0:28:41, time: 0.551, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0428, decode.loss_lovasz: 0.0390, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.0658, loss: 0.0818
+2026-01-31 12:04:58,190 - mmseg - INFO - Iter [3100/6000]	lr: 2.901e-06, eta: 0:28:10, time: 0.551, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0382, decode.loss_lovasz: 0.0502, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.1960, loss: 0.0883
+2026-01-31 12:05:28,032 - mmseg - INFO - Iter [3150/6000]	lr: 2.851e-06, eta: 0:27:42, time: 0.597, data_time: 0.055, memory: 17551, decode.loss_ce: 0.0508, decode.loss_lovasz: 0.0540, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.0330, loss: 0.1048
+2026-01-31 12:05:55,576 - mmseg - INFO - Iter [3200/6000]	lr: 2.801e-06, eta: 0:27:11, time: 0.551, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0602, decode.loss_lovasz: 0.0549, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.6830, loss: 0.1151
+2026-01-31 12:06:23,172 - mmseg - INFO - Iter [3250/6000]	lr: 2.751e-06, eta: 0:26:41, time: 0.552, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0476, decode.loss_lovasz: 0.0527, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.1251, loss: 0.1003
+2026-01-31 12:06:50,760 - mmseg - INFO - Iter [3300/6000]	lr: 2.701e-06, eta: 0:26:10, time: 0.552, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0603, decode.loss_lovasz: 0.0519, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.9525, loss: 0.1122
+2026-01-31 12:07:18,265 - mmseg - INFO - Iter [3350/6000]	lr: 2.651e-06, eta: 0:25:40, time: 0.550, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0467, decode.loss_lovasz: 0.0471, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.9188, loss: 0.0938
+2026-01-31 12:07:45,752 - mmseg - INFO - Iter [3400/6000]	lr: 2.601e-06, eta: 0:25:10, time: 0.550, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0442, decode.loss_lovasz: 0.0521, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.1810, loss: 0.0963
+2026-01-31 12:08:13,408 - mmseg - INFO - Iter [3450/6000]	lr: 2.551e-06, eta: 0:24:40, time: 0.553, data_time: 0.013, memory: 17551, decode.loss_ce: 0.0453, decode.loss_lovasz: 0.0516, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.0953, loss: 0.0969
+2026-01-31 12:08:41,087 - mmseg - INFO - Iter [3500/6000]	lr: 2.501e-06, eta: 0:24:10, time: 0.554, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0438, decode.loss_lovasz: 0.0453, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.1177, loss: 0.0891
+2026-01-31 12:09:08,592 - mmseg - INFO - Iter [3550/6000]	lr: 2.451e-06, eta: 0:23:40, time: 0.550, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0503, decode.loss_lovasz: 0.0475, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.8524, loss: 0.0979
+2026-01-31 12:09:35,844 - mmseg - INFO - Iter [3600/6000]	lr: 2.401e-06, eta: 0:23:09, time: 0.545, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0524, decode.loss_lovasz: 0.0524, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.9921, loss: 0.1048
+2026-01-31 12:10:03,160 - mmseg - INFO - Iter [3650/6000]	lr: 2.351e-06, eta: 0:22:39, time: 0.546, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0489, decode.loss_lovasz: 0.0540, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.1280, loss: 0.1029
+2026-01-31 12:10:32,946 - mmseg - INFO - Iter [3700/6000]	lr: 2.301e-06, eta: 0:22:11, time: 0.596, data_time: 0.054, memory: 17551, decode.loss_ce: 0.0429, decode.loss_lovasz: 0.0464, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.1058, loss: 0.0894
+2026-01-31 12:11:00,330 - mmseg - INFO - Iter [3750/6000]	lr: 2.251e-06, eta: 0:21:41, time: 0.548, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0444, decode.loss_lovasz: 0.0466, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.0635, loss: 0.0910
+2026-01-31 12:11:27,779 - mmseg - INFO - Iter [3800/6000]	lr: 2.201e-06, eta: 0:21:11, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0368, decode.loss_lovasz: 0.0385, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.2264, loss: 0.0752
+2026-01-31 12:11:54,922 - mmseg - INFO - Iter [3850/6000]	lr: 2.151e-06, eta: 0:20:41, time: 0.543, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0387, decode.loss_lovasz: 0.0412, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.3132, loss: 0.0799
+2026-01-31 12:12:22,367 - mmseg - INFO - Iter [3900/6000]	lr: 2.101e-06, eta: 0:20:12, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0419, decode.loss_lovasz: 0.0459, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.2363, loss: 0.0877
+2026-01-31 12:12:49,763 - mmseg - INFO - Iter [3950/6000]	lr: 2.051e-06, eta: 0:19:42, time: 0.548, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0473, decode.loss_lovasz: 0.0476, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.0438, loss: 0.0949
+2026-01-31 12:13:17,244 - mmseg - INFO - Saving checkpoint at 4000 iterations
+2026-01-31 12:13:18,503 - mmseg - INFO - Exp name: segman_maritime_b_v3.py
+2026-01-31 12:13:18,504 - mmseg - INFO - Iter [4000/6000]	lr: 2.001e-06, eta: 0:19:13, time: 0.575, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0529, decode.loss_lovasz: 0.0574, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.9464, loss: 0.1103
+2026-01-31 12:14:45,482 - mmseg - INFO - per class results:
+2026-01-31 12:14:45,483 - mmseg - INFO - 
++----------+-------+-------+
+|  Class   |  IoU  |  Acc  |
++----------+-------+-------+
+| Obstacle | 94.68 | 98.91 |
+|  Water   | 99.17 | 99.38 |
+|   Sky    | 99.65 | 99.74 |
++----------+-------+-------+
+2026-01-31 12:14:45,483 - mmseg - INFO - Summary:
+2026-01-31 12:14:45,484 - mmseg - INFO - 
++-------+-------+-------+
+|  aAcc |  mIoU |  mAcc |
++-------+-------+-------+
+| 99.53 | 97.83 | 99.34 |
++-------+-------+-------+
+2026-01-31 12:14:45,556 - mmseg - INFO - The previous best checkpoint /root/autodl-tmp/SegMAN/segmentation/outputs/segman_maritime_v3/best_mIoU_iter_2000.pth was removed
+2026-01-31 12:14:47,152 - mmseg - INFO - Now best checkpoint is saved as best_mIoU_iter_4000.pth.
+2026-01-31 12:14:47,153 - mmseg - INFO - Best mIoU is 0.9783 at 4000 iter.
+2026-01-31 12:14:47,154 - mmseg - INFO - Exp name: segman_maritime_b_v3.py
+2026-01-31 12:14:47,154 - mmseg - INFO - Iter(val) [560]	aAcc: 0.9953, mIoU: 0.9783, mAcc: 0.9934, IoU.Obstacle: 0.9468, IoU.Water: 0.9917, IoU.Sky: 0.9965, Acc.Obstacle: 0.9891, Acc.Water: 0.9938, Acc.Sky: 0.9974
+2026-01-31 12:15:14,689 - mmseg - INFO - Iter [4050/6000]	lr: 1.951e-06, eta: 0:19:26, time: 2.324, data_time: 1.785, memory: 17551, decode.loss_ce: 0.0607, decode.loss_lovasz: 0.0512, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.0553, loss: 0.1119
+2026-01-31 12:15:42,257 - mmseg - INFO - Iter [4100/6000]	lr: 1.901e-06, eta: 0:18:55, time: 0.551, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0474, decode.loss_lovasz: 0.0572, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.9923, loss: 0.1045
+2026-01-31 12:16:09,778 - mmseg - INFO - Iter [4150/6000]	lr: 1.851e-06, eta: 0:18:25, time: 0.550, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0410, decode.loss_lovasz: 0.0471, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.0885, loss: 0.0881
+2026-01-31 12:16:39,203 - mmseg - INFO - Iter [4200/6000]	lr: 1.801e-06, eta: 0:17:54, time: 0.588, data_time: 0.055, memory: 17551, decode.loss_ce: 0.0451, decode.loss_lovasz: 0.0432, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.0568, loss: 0.0883
+2026-01-31 12:17:06,676 - mmseg - INFO - Iter [4250/6000]	lr: 1.751e-06, eta: 0:17:24, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0341, decode.loss_lovasz: 0.0440, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.2700, loss: 0.0780
+2026-01-31 12:17:33,926 - mmseg - INFO - Iter [4300/6000]	lr: 1.701e-06, eta: 0:16:53, time: 0.545, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0304, decode.loss_lovasz: 0.0281, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.3968, loss: 0.0585
+2026-01-31 12:18:01,389 - mmseg - INFO - Iter [4350/6000]	lr: 1.651e-06, eta: 0:16:22, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0399, decode.loss_lovasz: 0.0452, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.2549, loss: 0.0851
+2026-01-31 12:18:28,808 - mmseg - INFO - Iter [4400/6000]	lr: 1.601e-06, eta: 0:15:51, time: 0.548, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0537, decode.loss_lovasz: 0.0486, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.7806, loss: 0.1022
+2026-01-31 12:18:56,237 - mmseg - INFO - Iter [4450/6000]	lr: 1.551e-06, eta: 0:15:21, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0342, decode.loss_lovasz: 0.0424, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.3063, loss: 0.0766
+2026-01-31 12:19:23,571 - mmseg - INFO - Iter [4500/6000]	lr: 1.501e-06, eta: 0:14:50, time: 0.547, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0479, decode.loss_lovasz: 0.0440, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.1509, loss: 0.0919
+2026-01-31 12:19:50,956 - mmseg - INFO - Iter [4550/6000]	lr: 1.451e-06, eta: 0:14:20, time: 0.548, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0392, decode.loss_lovasz: 0.0483, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.9874, loss: 0.0875
+2026-01-31 12:20:18,404 - mmseg - INFO - Iter [4600/6000]	lr: 1.401e-06, eta: 0:13:50, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0360, decode.loss_lovasz: 0.0384, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.3806, loss: 0.0744
+2026-01-31 12:20:45,780 - mmseg - INFO - Iter [4650/6000]	lr: 1.351e-06, eta: 0:13:19, time: 0.548, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0381, decode.loss_lovasz: 0.0403, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.2298, loss: 0.0784
+2026-01-31 12:21:15,416 - mmseg - INFO - Iter [4700/6000]	lr: 1.301e-06, eta: 0:12:50, time: 0.593, data_time: 0.054, memory: 17551, decode.loss_ce: 0.0515, decode.loss_lovasz: 0.0446, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.9184, loss: 0.0961
+2026-01-31 12:21:42,858 - mmseg - INFO - Iter [4750/6000]	lr: 1.251e-06, eta: 0:12:19, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0402, decode.loss_lovasz: 0.0455, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.2111, loss: 0.0858
+2026-01-31 12:22:10,303 - mmseg - INFO - Iter [4800/6000]	lr: 1.201e-06, eta: 0:11:49, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0403, decode.loss_lovasz: 0.0518, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.0513, loss: 0.0921
+2026-01-31 12:22:37,871 - mmseg - INFO - Iter [4850/6000]	lr: 1.151e-06, eta: 0:11:19, time: 0.551, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0330, decode.loss_lovasz: 0.0411, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.3769, loss: 0.0741
+2026-01-31 12:23:05,710 - mmseg - INFO - Iter [4900/6000]	lr: 1.101e-06, eta: 0:10:49, time: 0.557, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0389, decode.loss_lovasz: 0.0456, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.2372, loss: 0.0845
+2026-01-31 12:23:33,353 - mmseg - INFO - Iter [4950/6000]	lr: 1.051e-06, eta: 0:10:19, time: 0.553, data_time: 0.013, memory: 17551, decode.loss_ce: 0.0315, decode.loss_lovasz: 0.0392, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.3891, loss: 0.0708
+2026-01-31 12:24:01,003 - mmseg - INFO - Exp name: segman_maritime_b_v3.py
+2026-01-31 12:24:01,004 - mmseg - INFO - Iter [5000/6000]	lr: 1.001e-06, eta: 0:09:50, time: 0.553, data_time: 0.013, memory: 17551, decode.loss_ce: 0.0341, decode.loss_lovasz: 0.0323, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.1776, loss: 0.0664
+2026-01-31 12:24:28,537 - mmseg - INFO - Iter [5050/6000]	lr: 9.510e-07, eta: 0:09:20, time: 0.551, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0677, decode.loss_lovasz: 0.0511, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.6635, loss: 0.1188
+2026-01-31 12:24:56,039 - mmseg - INFO - Iter [5100/6000]	lr: 9.010e-07, eta: 0:08:50, time: 0.550, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0384, decode.loss_lovasz: 0.0446, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.1570, loss: 0.0830
+2026-01-31 12:25:23,387 - mmseg - INFO - Iter [5150/6000]	lr: 8.510e-07, eta: 0:08:20, time: 0.547, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0371, decode.loss_lovasz: 0.0390, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.2666, loss: 0.0761
+2026-01-31 12:25:50,771 - mmseg - INFO - Iter [5200/6000]	lr: 8.010e-07, eta: 0:07:50, time: 0.548, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0325, decode.loss_lovasz: 0.0396, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.3575, loss: 0.0721
+2026-01-31 12:26:20,354 - mmseg - INFO - Iter [5250/6000]	lr: 7.510e-07, eta: 0:07:21, time: 0.592, data_time: 0.054, memory: 17551, decode.loss_ce: 0.0326, decode.loss_lovasz: 0.0421, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.2937, loss: 0.0747
+2026-01-31 12:26:48,276 - mmseg - INFO - Iter [5300/6000]	lr: 7.010e-07, eta: 0:06:51, time: 0.558, data_time: 0.013, memory: 17551, decode.loss_ce: 0.0335, decode.loss_lovasz: 0.0439, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.3465, loss: 0.0775
+2026-01-31 12:27:15,916 - mmseg - INFO - Iter [5350/6000]	lr: 6.510e-07, eta: 0:06:22, time: 0.553, data_time: 0.013, memory: 17551, decode.loss_ce: 0.0454, decode.loss_lovasz: 0.0466, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 98.9543, loss: 0.0920
+2026-01-31 12:27:43,254 - mmseg - INFO - Iter [5400/6000]	lr: 6.010e-07, eta: 0:05:52, time: 0.547, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0409, decode.loss_lovasz: 0.0505, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.1037, loss: 0.0915
+2026-01-31 12:28:10,567 - mmseg - INFO - Iter [5450/6000]	lr: 5.510e-07, eta: 0:05:22, time: 0.546, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0325, decode.loss_lovasz: 0.0422, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.3497, loss: 0.0747
+2026-01-31 12:28:38,079 - mmseg - INFO - Iter [5500/6000]	lr: 5.010e-07, eta: 0:04:53, time: 0.550, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0427, decode.loss_lovasz: 0.0434, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.1472, loss: 0.0861
+2026-01-31 12:29:05,459 - mmseg - INFO - Iter [5550/6000]	lr: 4.510e-07, eta: 0:04:23, time: 0.548, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0376, decode.loss_lovasz: 0.0406, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.1372, loss: 0.0782
+2026-01-31 12:29:33,212 - mmseg - INFO - Iter [5600/6000]	lr: 4.010e-07, eta: 0:03:54, time: 0.555, data_time: 0.013, memory: 17551, decode.loss_ce: 0.0349, decode.loss_lovasz: 0.0345, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.3847, loss: 0.0694
+2026-01-31 12:30:00,660 - mmseg - INFO - Iter [5650/6000]	lr: 3.510e-07, eta: 0:03:25, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0313, decode.loss_lovasz: 0.0327, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.3442, loss: 0.0640
+2026-01-31 12:30:28,175 - mmseg - INFO - Iter [5700/6000]	lr: 3.010e-07, eta: 0:02:55, time: 0.550, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0342, decode.loss_lovasz: 0.0364, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.2225, loss: 0.0706
+2026-01-31 12:30:57,571 - mmseg - INFO - Iter [5750/6000]	lr: 2.510e-07, eta: 0:02:26, time: 0.588, data_time: 0.055, memory: 17551, decode.loss_ce: 0.0380, decode.loss_lovasz: 0.0410, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.1955, loss: 0.0790
+2026-01-31 12:31:24,903 - mmseg - INFO - Iter [5800/6000]	lr: 2.010e-07, eta: 0:01:57, time: 0.547, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0380, decode.loss_lovasz: 0.0523, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.1948, loss: 0.0903
+2026-01-31 12:31:52,357 - mmseg - INFO - Iter [5850/6000]	lr: 1.510e-07, eta: 0:01:27, time: 0.549, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0360, decode.loss_lovasz: 0.0365, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.2808, loss: 0.0725
+2026-01-31 12:32:19,947 - mmseg - INFO - Iter [5900/6000]	lr: 1.010e-07, eta: 0:00:58, time: 0.552, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0411, decode.loss_lovasz: 0.0346, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.2060, loss: 0.0757
+2026-01-31 12:32:47,546 - mmseg - INFO - Iter [5950/6000]	lr: 5.100e-08, eta: 0:00:29, time: 0.552, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0346, decode.loss_lovasz: 0.0451, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.3242, loss: 0.0797
+2026-01-31 12:33:14,875 - mmseg - INFO - Saving checkpoint at 6000 iterations
+2026-01-31 12:33:16,333 - mmseg - INFO - Exp name: segman_maritime_b_v3.py
+2026-01-31 12:33:16,333 - mmseg - INFO - Iter [6000/6000]	lr: 1.000e-09, eta: 0:00:00, time: 0.576, data_time: 0.012, memory: 17551, decode.loss_ce: 0.0324, decode.loss_lovasz: 0.0417, decode.loss_maritime_logic_v3: 0.0000, decode.acc_seg: 99.3537, loss: 0.0741
+2026-01-31 12:34:43,163 - mmseg - INFO - per class results:
+2026-01-31 12:34:43,164 - mmseg - INFO - 
++----------+-------+-------+
+|  Class   |  IoU  |  Acc  |
++----------+-------+-------+
+| Obstacle | 94.45 | 98.98 |
+|  Water   | 99.11 | 99.28 |
+|   Sky    | 99.66 | 99.77 |
++----------+-------+-------+
+2026-01-31 12:34:43,164 - mmseg - INFO - Summary:
+2026-01-31 12:34:43,165 - mmseg - INFO - 
++-------+-------+-------+
+|  aAcc |  mIoU |  mAcc |
++-------+-------+-------+
+| 99.51 | 97.74 | 99.34 |
++-------+-------+-------+
+2026-01-31 12:34:43,166 - mmseg - INFO - Exp name: segman_maritime_b_v3.py
+2026-01-31 12:34:43,166 - mmseg - INFO - Iter(val) [560]	aAcc: 0.9951, mIoU: 0.9774, mAcc: 0.9934, IoU.Obstacle: 0.9445, IoU.Water: 0.9911, IoU.Sky: 0.9966, Acc.Obstacle: 0.9898, Acc.Water: 0.9928, Acc.Sky: 0.9977

@@ -1,0 +1,629 @@
+{
+  "frames": [
+    {
+      "image_name": "inhouse_seq_117_00155",
+      "segment_data": []
+    },
+    {
+      "image_name": "inhouse_seq_155_00089",
+      "segment_data": [
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 0.9516886015294234,
+          "area": 30469,
+          "diagonal": 278.7758956581433
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.2032299741602068,
+          "area": 7740,
+          "diagonal": 352.6825768307814
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.0638569604086845,
+          "area": 2349,
+          "diagonal": 199.6121238802894
+        }
+      ]
+    },
+    {
+      "image_name": "inhouse_seq_155_00313",
+      "segment_data": [
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.3040201005025125,
+          "area": 796,
+          "diagonal": 60.108235708594876
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.0567437800087298,
+          "area": 2291,
+          "diagonal": 166.70932787339765
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 0.9217926186291739,
+          "area": 1138,
+          "diagonal": 123.76186811776881
+        }
+      ]
+    },
+    {
+      "image_name": "inhouse_seq_191_00149",
+      "segment_data": [
+        {
+          "type": "TP",
+          "category_id": 16,
+          "coverage": 1.4364754098360655,
+          "area": 488,
+          "diagonal": 39.824615503479755
+        },
+        {
+          "type": "TP",
+          "category_id": 16,
+          "coverage": 1.5823389021479715,
+          "area": 419,
+          "diagonal": 38.8329756778952
+        },
+        {
+          "type": "TP",
+          "category_id": 16,
+          "coverage": 1.4010416666666667,
+          "area": 192,
+          "diagonal": 24.596747752497688
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.3448275862068966,
+          "area": 87,
+          "diagonal": 15.264337522473747
+        },
+        {
+          "type": "TP",
+          "category_id": 14,
+          "coverage": 1.400921658986175,
+          "area": 217,
+          "diagonal": 26.419689627245813
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.0267062314540059,
+          "area": 337,
+          "diagonal": 38.48376280978771
+        }
+      ]
+    },
+    {
+      "image_name": "inhouse_seq_191_00399",
+      "segment_data": [
+        {
+          "type": "TP",
+          "category_id": 16,
+          "coverage": 1.444043321299639,
+          "area": 277,
+          "diagonal": 30.886890422961002
+        },
+        {
+          "type": "TP",
+          "category_id": 16,
+          "coverage": 1.3225806451612903,
+          "area": 217,
+          "diagonal": 24.698178070456937
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.0,
+          "area": 72,
+          "diagonal": 14.422205101855956
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.02030456852791878,
+          "area": 197,
+          "diagonal": 24.698178070456937
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.6188340807174888,
+          "area": 223,
+          "diagonal": 22.67156809750927
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.5255102040816326,
+          "area": 196,
+          "diagonal": 25.059928172283335
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.0,
+          "area": 116,
+          "diagonal": 19.697715603592208
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.0,
+          "area": 74,
+          "diagonal": 13.892443989449804
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.0,
+          "area": 54,
+          "diagonal": 12.529964086141668
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.0,
+          "area": 27,
+          "diagonal": 7.810249675906654
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.0,
+          "area": 50,
+          "diagonal": 11.661903789690601
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.0,
+          "area": 16,
+          "diagonal": 6.708203932499369
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.0,
+          "area": 26,
+          "diagonal": 7.810249675906654
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.0,
+          "area": 27,
+          "diagonal": 8.06225774829855
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.0,
+          "area": 32,
+          "diagonal": 8.602325267042627
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.0,
+          "area": 15,
+          "diagonal": 5.830951894845301
+        },
+        {
+          "type": "TP",
+          "category_id": 16,
+          "coverage": 1.0717703349282297,
+          "area": 209,
+          "diagonal": 26.076809620810597
+        },
+        {
+          "type": "TP",
+          "category_id": 14,
+          "coverage": 1.375,
+          "area": 320,
+          "diagonal": 36.40054944640259
+        },
+        {
+          "type": "TP",
+          "category_id": 19,
+          "coverage": 1.100238663484487,
+          "area": 419,
+          "diagonal": 33.61547262794322
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.2843137254901962,
+          "area": 306,
+          "diagonal": 40.80441152620633
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.2996845425867507,
+          "area": 317,
+          "diagonal": 33.60059523282288
+        },
+        {
+          "type": "FP",
+          "category_id": null,
+          "area": 488,
+          "diagonal": 51.86520991955976
+        }
+      ]
+    },
+    {
+      "image_name": "inhouse_seq_191_00569",
+      "segment_data": [
+        {
+          "type": "TP",
+          "category_id": 16,
+          "coverage": 0.783068783068783,
+          "area": 189,
+          "diagonal": 26.40075756488817
+        },
+        {
+          "type": "TP",
+          "category_id": 16,
+          "coverage": 1.185430463576159,
+          "area": 151,
+          "diagonal": 21.95449840010015
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.22077922077922077,
+          "area": 77,
+          "diagonal": 14.7648230602334
+        },
+        {
+          "type": "TP",
+          "category_id": 16,
+          "coverage": 0.75177304964539,
+          "area": 141,
+          "diagonal": 21.095023109728988
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.0,
+          "area": 57,
+          "diagonal": 12.806248474865697
+        },
+        {
+          "type": "FN",
+          "category_id": 14,
+          "coverage": 0.0,
+          "area": 33,
+          "diagonal": 9.433981132056603
+        },
+        {
+          "type": "FN",
+          "category_id": 14,
+          "coverage": 0.0,
+          "area": 26,
+          "diagonal": 8.06225774829855
+        },
+        {
+          "type": "FN",
+          "category_id": 14,
+          "coverage": 0.0,
+          "area": 24,
+          "diagonal": 7.0710678118654755
+        },
+        {
+          "type": "FN",
+          "category_id": 14,
+          "coverage": 0.0,
+          "area": 31,
+          "diagonal": 8.48528137423857
+        },
+        {
+          "type": "FN",
+          "category_id": 14,
+          "coverage": 0.0,
+          "area": 25,
+          "diagonal": 8.602325267042627
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.0,
+          "area": 46,
+          "diagonal": 11.661903789690601
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 0.9702233250620348,
+          "area": 403,
+          "diagonal": 32.2490309931942
+        },
+        {
+          "type": "TP",
+          "category_id": 14,
+          "coverage": 1.387878787878788,
+          "area": 330,
+          "diagonal": 36.6742416417845
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.3057851239669422,
+          "area": 363,
+          "diagonal": 36.40054944640259
+        },
+        {
+          "type": "TP",
+          "category_id": 19,
+          "coverage": 1.3013698630136987,
+          "area": 511,
+          "diagonal": 38.48376280978771
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.5714285714285714,
+          "area": 28,
+          "diagonal": 8.94427190999916
+        },
+        {
+          "type": "FN",
+          "category_id": 16,
+          "coverage": 0.0,
+          "area": 34,
+          "diagonal": 9.433981132056603
+        }
+      ]
+    },
+    {
+      "image_name": "inhouse_seq_314_00144",
+      "segment_data": [
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.2077464788732395,
+          "area": 852,
+          "diagonal": 70.22819946431775
+        }
+      ]
+    },
+    {
+      "image_name": "smd_seq01_00050",
+      "segment_data": [
+        {
+          "type": "TP",
+          "category_id": 14,
+          "coverage": 0.9745720664847433,
+          "area": 8062,
+          "diagonal": 181.95878654244757
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.3209990749306197,
+          "area": 1081,
+          "diagonal": 60.108235708594876
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.131336405529954,
+          "area": 3038,
+          "diagonal": 153.05554547287727
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.0642453111044954,
+          "area": 16795,
+          "diagonal": 363.78565117387467
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.0705618292768464,
+          "area": 28514,
+          "diagonal": 432.51473963322917
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.1037206401995427,
+          "area": 4811,
+          "diagonal": 123.0447073221762
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.0804516584333097,
+          "area": 1417,
+          "diagonal": 79.20227269466452
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.0736037877972668,
+          "area": 9293,
+          "diagonal": 211.20606051910536
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.6140350877192982,
+          "area": 57,
+          "diagonal": 16.15549442140351
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 0.9065420560747663,
+          "area": 214,
+          "diagonal": 32.31098884280702
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 0.9429618001046572,
+          "area": 5733,
+          "diagonal": 214.94650497274898
+        },
+        {
+          "type": "FP",
+          "category_id": null,
+          "area": 77,
+          "diagonal": 15.811388300841896
+        }
+      ]
+    },
+    {
+      "image_name": "smd_seq03_00050",
+      "segment_data": [
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.0226211956278612,
+          "area": 67061,
+          "diagonal": 885.9853271922735
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.0968017057569297,
+          "area": 2345,
+          "diagonal": 128.16005617976296
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.0105337491908433,
+          "area": 16993,
+          "diagonal": 318.62831010442244
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.0784982935153584,
+          "area": 4395,
+          "diagonal": 209.25821369781403
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.0035523978685612,
+          "area": 563,
+          "diagonal": 52.80151512977634
+        },
+        {
+          "type": "FN",
+          "category_id": 11,
+          "coverage": 0.3246268656716418,
+          "area": 268,
+          "diagonal": 58.69412236331676
+        }
+      ]
+    },
+    {
+      "image_name": "smd_seq03_00200",
+      "segment_data": [
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.0241907413853115,
+          "area": 68952,
+          "diagonal": 884.7711568535674
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.0199149828218717,
+          "area": 17173,
+          "diagonal": 318.2153358969363
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 0.9853826311263972,
+          "area": 2326,
+          "diagonal": 128.4445405612866
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.0230958230958231,
+          "area": 4070,
+          "diagonal": 209.4612135933524
+        },
+        {
+          "type": "FN",
+          "category_id": 11,
+          "coverage": 0.17763157894736842,
+          "area": 152,
+          "diagonal": 28.160255680657446
+        },
+        {
+          "type": "TP",
+          "category_id": 11,
+          "coverage": 1.1657142857142857,
+          "area": 350,
+          "diagonal": 40.496913462633174
+        }
+      ]
+    },
+    {
+      "image_name": "yt108_00_00034",
+      "segment_data": [
+        {
+          "type": "FP",
+          "category_id": null,
+          "area": 282,
+          "diagonal": 151.0529708413575
+        },
+        {
+          "type": "FP",
+          "category_id": null,
+          "area": 669,
+          "diagonal": 69.63476143421474
+        },
+        {
+          "type": "FP",
+          "category_id": null,
+          "area": 182,
+          "diagonal": 25.495097567963924
+        }
+      ]
+    },
+    {
+      "image_name": "yt108_00_00205",
+      "segment_data": [
+        {
+          "type": "FP",
+          "category_id": null,
+          "area": 1,
+          "diagonal": 1.4142135623730951
+        },
+        {
+          "type": "FP",
+          "category_id": null,
+          "area": 2984,
+          "diagonal": 389.08225351460067
+        },
+        {
+          "type": "FP",
+          "category_id": null,
+          "area": 1,
+          "diagonal": 1.4142135623730951
+        }
+      ]
+    }
+  ]
+}

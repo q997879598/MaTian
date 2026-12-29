@@ -1,0 +1,343 @@
+{
+  "mode": "anchor",
+  "alpha": 0.0,
+  "images": [
+    {
+      "image": "0001_clear.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/0001_clear.jpg.png",
+      "comparison": "comparisons/0001_clear.jpg.png.jpg",
+      "class_pixels": [
+        27875,
+        76193,
+        92540
+      ]
+    },
+    {
+      "image": "0001_fog.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/0001_fog.jpg.png",
+      "comparison": "comparisons/0001_fog.jpg.png.jpg",
+      "class_pixels": [
+        26850,
+        76345,
+        93413
+      ]
+    },
+    {
+      "image": "0002_clear.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/0002_clear.jpg.png",
+      "comparison": "comparisons/0002_clear.jpg.png.jpg",
+      "class_pixels": [
+        24342,
+        75263,
+        97003
+      ]
+    },
+    {
+      "image": "0002_fog.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/0002_fog.jpg.png",
+      "comparison": "comparisons/0002_fog.jpg.png.jpg",
+      "class_pixels": [
+        23881,
+        75446,
+        97281
+      ]
+    },
+    {
+      "image": "0003_clear.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/0003_clear.jpg.png",
+      "comparison": "comparisons/0003_clear.jpg.png.jpg",
+      "class_pixels": [
+        12548,
+        77712,
+        106348
+      ]
+    },
+    {
+      "image": "0003_fog.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/0003_fog.jpg.png",
+      "comparison": "comparisons/0003_fog.jpg.png.jpg",
+      "class_pixels": [
+        11019,
+        77949,
+        107640
+      ]
+    },
+    {
+      "image": "0004_clear.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/0004_clear.jpg.png",
+      "comparison": "comparisons/0004_clear.jpg.png.jpg",
+      "class_pixels": [
+        7502,
+        79683,
+        109423
+      ]
+    },
+    {
+      "image": "0004_fog.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/0004_fog.jpg.png",
+      "comparison": "comparisons/0004_fog.jpg.png.jpg",
+      "class_pixels": [
+        7305,
+        79613,
+        109690
+      ]
+    },
+    {
+      "image": "2007ffe9157fe5ee0ed9d9c7471f752d.jpg",
+      "width": 4080,
+      "height": 3072,
+      "mask": "masks/2007ffe9157fe5ee0ed9d9c7471f752d.jpg.png",
+      "comparison": "comparisons/2007ffe9157fe5ee0ed9d9c7471f752d.jpg.png.jpg",
+      "class_pixels": [
+        520681,
+        4989117,
+        7023962
+      ]
+    },
+    {
+      "image": "407064c73cde5f7a53f43f6251eaa3fb.jpg",
+      "width": 4080,
+      "height": 3072,
+      "mask": "masks/407064c73cde5f7a53f43f6251eaa3fb.jpg.png",
+      "comparison": "comparisons/407064c73cde5f7a53f43f6251eaa3fb.jpg.png.jpg",
+      "class_pixels": [
+        430883,
+        5274660,
+        6828217
+      ]
+    },
+    {
+      "image": "812eb3cb8a442937c61e89bd9e3438c9.jpg",
+      "width": 4080,
+      "height": 3072,
+      "mask": "masks/812eb3cb8a442937c61e89bd9e3438c9.jpg.png",
+      "comparison": "comparisons/812eb3cb8a442937c61e89bd9e3438c9.jpg.png.jpg",
+      "class_pixels": [
+        236376,
+        5704687,
+        6592697
+      ]
+    },
+    {
+      "image": "9bb54c25-d7dc-4446-9bbe-cb2028f14715.png",
+      "width": 1447,
+      "height": 811,
+      "mask": "masks/9bb54c25-d7dc-4446-9bbe-cb2028f14715.png.png",
+      "comparison": "comparisons/9bb54c25-d7dc-4446-9bbe-cb2028f14715.png.png.jpg",
+      "class_pixels": [
+        5295,
+        619747,
+        548475
+      ]
+    },
+    {
+      "image": "IMG_20250323_174047.jpg",
+      "width": 4080,
+      "height": 3072,
+      "mask": "masks/IMG_20250323_174047.jpg.png",
+      "comparison": "comparisons/IMG_20250323_174047.jpg.png.jpg",
+      "class_pixels": [
+        2500627,
+        4708691,
+        5324442
+      ]
+    },
+    {
+      "image": "IMG_20250915_093351.jpg",
+      "width": 4080,
+      "height": 3072,
+      "mask": "masks/IMG_20250915_093351.jpg.png",
+      "comparison": "comparisons/IMG_20250915_093351.jpg.png.jpg",
+      "class_pixels": [
+        6489893,
+        4151863,
+        1892004
+      ]
+    },
+    {
+      "image": "IMG_20250915_121607.jpg",
+      "width": 4080,
+      "height": 3072,
+      "mask": "masks/IMG_20250915_121607.jpg.png",
+      "comparison": "comparisons/IMG_20250915_121607.jpg.png.jpg",
+      "class_pixels": [
+        3241275,
+        3306415,
+        5986070
+      ]
+    },
+    {
+      "image": "IMG_20250915_121609.jpg",
+      "width": 4080,
+      "height": 3072,
+      "mask": "masks/IMG_20250915_121609.jpg.png",
+      "comparison": "comparisons/IMG_20250915_121609.jpg.png.jpg",
+      "class_pixels": [
+        3377701,
+        3221026,
+        5935033
+      ]
+    },
+    {
+      "image": "IMG_20250915_121614.jpg",
+      "width": 4080,
+      "height": 3072,
+      "mask": "masks/IMG_20250915_121614.jpg.png",
+      "comparison": "comparisons/IMG_20250915_121614.jpg.png.jpg",
+      "class_pixels": [
+        1399137,
+        7344020,
+        3790603
+      ]
+    },
+    {
+      "image": "IMG_20250915_121632.jpg",
+      "width": 4080,
+      "height": 3072,
+      "mask": "masks/IMG_20250915_121632.jpg.png",
+      "comparison": "comparisons/IMG_20250915_121632.jpg.png.jpg",
+      "class_pixels": [
+        3148102,
+        3790655,
+        5595003
+      ]
+    },
+    {
+      "image": "a561a5c5-1543-492f-9ed8-1c9e473ff8e7.png",
+      "width": 1247,
+      "height": 693,
+      "mask": "masks/a561a5c5-1543-492f-9ed8-1c9e473ff8e7.png.png",
+      "comparison": "comparisons/a561a5c5-1543-492f-9ed8-1c9e473ff8e7.png.png.jpg",
+      "class_pixels": [
+        102633,
+        306109,
+        455429
+      ]
+    },
+    {
+      "image": "b3b45e2c-c808-49c7-ada2-c132660c9b94.png",
+      "width": 947,
+      "height": 615,
+      "mask": "masks/b3b45e2c-c808-49c7-ada2-c132660c9b94.png.png",
+      "comparison": "comparisons/b3b45e2c-c808-49c7-ada2-c132660c9b94.png.png.jpg",
+      "class_pixels": [
+        10591,
+        289590,
+        282224
+      ]
+    },
+    {
+      "image": "bbb2a3d3-f7de-4eba-9a39-101f5e9b2010.png",
+      "width": 1715,
+      "height": 807,
+      "mask": "masks/bbb2a3d3-f7de-4eba-9a39-101f5e9b2010.png.png",
+      "comparison": "comparisons/bbb2a3d3-f7de-4eba-9a39-101f5e9b2010.png.png.jpg",
+      "class_pixels": [
+        64335,
+        422166,
+        897504
+      ]
+    },
+    {
+      "image": "old_0472_clear.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/old_0472_clear.jpg.png",
+      "comparison": "comparisons/old_0472_clear.jpg.png.jpg",
+      "class_pixels": [
+        11757,
+        81604,
+        103247
+      ]
+    },
+    {
+      "image": "old_0472_fog.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/old_0472_fog.jpg.png",
+      "comparison": "comparisons/old_0472_fog.jpg.png.jpg",
+      "class_pixels": [
+        10954,
+        81580,
+        104074
+      ]
+    },
+    {
+      "image": "old_0473_clear.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/old_0473_clear.jpg.png",
+      "comparison": "comparisons/old_0473_clear.jpg.png.jpg",
+      "class_pixels": [
+        10067,
+        82177,
+        104364
+      ]
+    },
+    {
+      "image": "old_0473_fog.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/old_0473_fog.jpg.png",
+      "comparison": "comparisons/old_0473_fog.jpg.png.jpg",
+      "class_pixels": [
+        9703,
+        82209,
+        104696
+      ]
+    },
+    {
+      "image": "old_0474_clear.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/old_0474_clear.jpg.png",
+      "comparison": "comparisons/old_0474_clear.jpg.png.jpg",
+      "class_pixels": [
+        8075,
+        81362,
+        107171
+      ]
+    },
+    {
+      "image": "old_0474_fog.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/old_0474_fog.jpg.png",
+      "comparison": "comparisons/old_0474_fog.jpg.png.jpg",
+      "class_pixels": [
+        7320,
+        81518,
+        107770
+      ]
+    },
+    {
+      "image": "old_0475_clear.jpg",
+      "width": 512,
+      "height": 384,
+      "mask": "masks/old_0475_clear.jpg.png",
+      "comparison": "comparisons/old_0475_clear.jpg.png.jpg",
+      "class_pixels": [
+        6504,
+        80891,
+        109213
+      ]
+    }
+  ],
+  "labelled": false
+}

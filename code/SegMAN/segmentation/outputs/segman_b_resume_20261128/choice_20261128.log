@@ -1,0 +1,24 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth
+context validation 50 198
+context validation 100 198
+context validation 150 198
+context complete {"all": {"IoU_obstacle": 94.94071606923538, "IoU_water": 98.20350515478061, "IoU_sky": 98.20211300669081, "mIoU": 97.11544474356894, "WE_acc": 69.34321214171618, "WE_IoU": 44.70133326604362, "TP": 923, "FN": 184, "FP": 227, "FPr": 0.0522206068374593, "Pr": 80.26086956521739, "Re": 83.37850045167117, "F1": 81.78998670801948, "Q": 79.43070934719904}, "fog": {"IoU_obstacle": 84.66131582389897, "IoU_water": 99.25847318348448, "IoU_sky": 98.34016918499067, "mIoU": 94.08665273079139, "WE_acc": 67.22542266057785, "WE_IoU": 39.15551358896461, "TP": 49, "FN": 25, "FP": 2, "FPr": 0.0009572692889567158, "Pr": 96.07843137254902, "Re": 66.21621621621621, "F1": 78.39999999999999, "Q": 73.76393574094044}, "fps": 1.963460026059624, "params": 51898880, "frames": 198, "fog_frames": 12}
+pixel ablation independently verified {'all': {'TP': 0, 'FP': 0, 'FN': 0, 'Q': 1.138835445146924e-05, 'F1': 0.0, 'WE_acc': 0.00014725442287044643, 'mIoU': 1.392389815180195e-05}, 'fog': {'TP': 0, 'FP': 0, 'FN': 0, 'Q': 1.1793560517503465e-05, 'F1': 0.0, 'WE_acc': -0.002211435332100109, 'mIoU': 1.5042806779774764e-05}}
+selection: validation Q pixel training calibration appearance
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth
+test inference 150 1203
+test inference 300 1203
+test inference 450 1203
+test inference 600 1203
+test inference 750 1203
+test inference 900 1203
+test inference 1050 1203
+test inference 1200 1203
+export verified outputs/segman_b_pixel_maritime_20261128/LaRS_test_RGB_20261128.zip 1203 1505e447bdbd6cf018d87552ebdee7e0fb2bc067ea9eca9bdd9a32e03a0437f6
+FINAL COMPLETE pixel 1505e447bdbd6cf018d87552ebdee7e0fb2bc067ea9eca9bdd9a32e03a0437f6

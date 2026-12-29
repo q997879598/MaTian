@@ -1,0 +1,76 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+saved 5 verified weight files
+start 2026-11-29T15:46:41+08:00 eval_native_261129.py
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+score train 1 71 2.697 s/frame
+score train 30 71 1.307 s/frame
+score train 60 71 1.223 s/frame
+score val 1 198 0.927 s/frame
+score val 30 198 0.976 s/frame
+score val 60 198 1.057 s/frame
+score val 90 198 1.082 s/frame
+score val 120 198 1.058 s/frame
+score val 150 198 1.054 s/frame
+score val 180 198 1.037 s/frame
+native results {"Q": 1.9617940935694662, "Pr": 3.114046542315563, "Re": 0.6323396567299113, "F1": 1.8415062371674367, "mIoU": 0.17790003541301758, "WE_acc": 2.0320742221193058, "tiny_F1": 2.3684210526315823, "tiny_Re": -0.5050505050505052} promote False
+archive verified 原分辨率海事分割_evaluated_8e051be37a7c_261129.zip
+start 2026-11-29T15:51:46+08:00 preview_native_261129.py
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/preview_native_261129.py:93: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+  pal=Image.fromarray(mask,mode='P');pal.putpalette(PALETTE);pal.save(mp)
+native 1 28 0001_clear.jpg
+native 2 28 0001_fog.jpg
+native 3 28 0002_clear.jpg
+native 4 28 0002_fog.jpg
+native 5 28 0003_clear.jpg
+native 6 28 0003_fog.jpg
+native 7 28 0004_clear.jpg
+native 8 28 0004_fog.jpg
+native 9 28 2007ffe9157fe5ee0ed9d9c7471f752d.jpg
+native 10 28 407064c73cde5f7a53f43f6251eaa3fb.jpg
+native 11 28 812eb3cb8a442937c61e89bd9e3438c9.jpg
+native 12 28 9bb54c25-d7dc-4446-9bbe-cb2028f14715.png
+native 13 28 IMG_20250323_174047.jpg
+native 14 28 IMG_20250915_093351.jpg
+native 15 28 IMG_20250915_121607.jpg
+native 16 28 IMG_20250915_121609.jpg
+native 17 28 IMG_20250915_121614.jpg
+native 18 28 IMG_20250915_121632.jpg
+native 19 28 a561a5c5-1543-492f-9ed8-1c9e473ff8e7.png
+native 20 28 b3b45e2c-c808-49c7-ada2-c132660c9b94.png
+native 21 28 bbb2a3d3-f7de-4eba-9a39-101f5e9b2010.png
+native 22 28 old_0472_clear.jpg
+native 23 28 old_0472_fog.jpg
+native 24 28 old_0473_clear.jpg
+native 25 28 old_0473_fog.jpg
+native 26 28 old_0474_clear.jpg
+native 27 28 old_0474_fog.jpg
+native 28 28 old_0475_clear.jpg
+gallery verified outputs/segman_native_detail_261129/myimages_native_261129.zip 28
+start 2026-11-29T15:52:34+08:00 paired_photos_261129.py native
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+unmatched photo gallery native 13 outputs/segman_native_detail_261129/实景对照_native_261129.pdf
+pair stability native 7 99.00367373511905
+start 2026-11-29T15:52:41+08:00 benchmark_native_261129.py
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+load checkpoint from local path: outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth
+matched inference benchmark NVIDIA GeForce RTX 3090 {'batch': 1, 'warmup': 5, 'timed_frames': 24, 'fps': 1.4921571919583971, 'median_ms': 578.3374384045601, 'p95_ms': 1201.6959894448519, 'peak_allocated_MiB': 2127.92626953125} {'batch': 1, 'warmup': 5, 'timed_frames': 24, 'fps': 1.2469292657696125, 'median_ms': 795.4261973500252, 'p95_ms': 874.0712970495223, 'peak_allocated_MiB': 3295.66162109375}
+archive verified 原分辨率海事分割_complete_843a5726154f_261129.zip

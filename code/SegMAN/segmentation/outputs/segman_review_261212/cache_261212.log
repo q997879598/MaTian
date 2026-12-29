@@ -1,0 +1,58 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/cache_review_261212.py", line 16, in <module>
+    from supported_zoom_261129 import supports
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/supported_zoom_261129.py", line 7, in <module>
+    from water_zoom_261129 import WaterZoom
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/water_zoom_261129.py", line 8, in <module>
+    from native_inference_261129 import NativeEnsemble, view
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/native_inference_261129.py", line 10, in <module>
+    from predict_maritime_261129 import MaritimeInference
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/predict_maritime_261129.py", line 12, in <module>
+    from mmseg.apis import init_segmentor
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/mmseg/apis/__init__.py", line 2, in <module>
+    from .inference import inference_segmentor, init_segmentor, show_result_pyplot
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/mmseg/apis/inference.py", line 2, in <module>
+    import matplotlib.pyplot as plt
+  File "/root/miniconda3/envs/segman/lib/python3.10/site-packages/matplotlib/__init__.py", line 1270, in <module>
+    rcParams['backend'] = os.environ.get('MPLBACKEND')
+  File "/root/miniconda3/envs/segman/lib/python3.10/site-packages/matplotlib/__init__.py", line 738, in __setitem__
+    raise ValueError(f"Key {key}: {ve}") from None
+ValueError: Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+weights and reference source verified
+load checkpoint from local path: outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+train 1 71 elapsed 2.3
+train 10 71 elapsed 13.8
+train 20 71 elapsed 26.4
+train 30 71 elapsed 39.5
+train 40 71 elapsed 52.6
+train 50 71 elapsed 64.8
+train 60 71 elapsed 76.7
+train 70 71 elapsed 88.7
+train 71 71 elapsed 89.9
+val 1 198 elapsed 1.2
+val 10 198 elapsed 12.0
+val 20 198 elapsed 24.4
+val 30 198 elapsed 37.0
+val 40 198 elapsed 49.8
+val 50 198 elapsed 62.3
+val 60 198 elapsed 74.9
+val 70 198 elapsed 87.5
+val 80 198 elapsed 100.4
+val 90 198 elapsed 113.5
+val 100 198 elapsed 126.2
+val 110 198 elapsed 147.4
+val 120 198 elapsed 170.6
+val 130 198 elapsed 193.4
+val 140 198 elapsed 216.0
+val 150 198 elapsed 238.9
+val 160 198 elapsed 261.6
+val 170 198 elapsed 284.5
+val 180 198 elapsed 307.4
+val 190 198 elapsed 330.8
+val 198 198 elapsed 349.8

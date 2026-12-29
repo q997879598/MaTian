@@ -1,0 +1,4 @@
+# Frozen source fingerprints must also match in a Windows checkout.
+code/SegMAN/segmentation/tools/water_zoom_261129.py text eol=lf
+code/SegMAN/segmentation/tools/supported_zoom_261129.py text eol=lf
+*.sh text eol=lf

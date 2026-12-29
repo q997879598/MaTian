@@ -1,0 +1,20 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_waterline_20261119/iter_400.pth
+multiscale True ade_water {'images': 79, 'small_recall': None, 'water_speckles': None, 'confusion_gt_rows': [[4484869, 484937, 124633], [371337, 2160035, 110120], [61340, 12294, 2980974]], 'mIoU': 0.8019554943224794, 'obstacle_IoU': 0.8114302287124062, 'water_as_sky': 0.04168856085878738, 'boundary_accuracy': 0.6234030744224308}
+multiscale True mastr_fog {'images': 280, 'small_recall': 0.13898916967509026, 'water_speckles': 3.3285714285714287, 'confusion_gt_rows': [[3984161, 44508, 21193], [22383, 22513384, 8240], [33577, 5144, 27485546]], 'mIoU': 0.9881140588759624, 'obstacle_IoU': 0.9703686618660039, 'water_as_sky': 0.00036550733860222807, 'boundary_accuracy': 0.8777272021548994}
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/segman/lib/python3.10/site-packages/PIL/Image.py", line 3308, in fromarray
+    mode, rawmode = _fromarray_typemap[typekey]
+KeyError: ((1, 1), '<i8')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/evaluate_waterline_20261119.py", line 135, in <module>
+    if args.weights == 'new':
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/evaluate_waterline_20261119.py", line 74, in personal_photos
+    raise ValueError('Unexpected class ID')
+  File "/root/miniconda3/envs/segman/lib/python3.10/site-packages/PIL/Image.py", line 3312, in fromarray
+    raise TypeError(msg) from e
+TypeError: Cannot handle this data type: (1, 1), <i8

@@ -1,0 +1,30 @@
+{
+  "recommended": "balanced",
+  "candidate": "balanced",
+  "gains": {
+    "calibration": {
+      "Q": 2.272629058397115,
+      "Pr": 2.577852435715215,
+      "Re": 0.7481296758104605,
+      "F1": 1.7310051011342154,
+      "mIoU": 0.6900514950666548,
+      "WE_acc": 6.036204345490248
+    },
+    "validation": {
+      "Q": 5.424281320719928,
+      "Pr": 6.8506478022414825,
+      "Re": 2.710027100271006,
+      "F1": 4.807014654997332,
+      "mIoU": 0.8729259070552189,
+      "WE_acc": 5.8748624551656405
+    }
+  },
+  "official_score_for_candidate": null,
+  "baseline_submission": 19569,
+  "weights": {
+    "outputs/segman_dino_recall_261129/dinov2_vitb14_261129.pth": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "outputs/segman_dino_recall_261129/expert_261129.pth": "92b5f469fa8333dcda6077381b8fe595dda59c380e3734b36213a4c3d9b30532",
+    "outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth": "3009d152ae5fae68ac9632329ec9f24f95cc6e01d3a09f59ddf52e787fbfa404"
+  },
+  "local_rule": "Select highest-Q hybrid on train groups. Advance if Q rises on calibration and validation and validation recall improves."
+}

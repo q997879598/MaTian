@@ -1,0 +1,6 @@
+{
+  "samples": 7972,
+  "positive": 6415,
+  "steps": 1000,
+  "trainable_params": 15609
+}

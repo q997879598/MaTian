@@ -1,0 +1,24 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+train 1 71 2.6
+train 20 71 30.0
+train 40 71 59.1
+train 60 71 85.8
+train 71 71 99.8
+frozen zoom35 eligible []
+val 1 198 1.2
+val 20 198 24.8
+val 40 198 52.0
+val 60 198 78.5
+val 80 198 105.5
+val 100 198 131.9
+val 120 198 157.8
+val 140 198 184.0
+val 160 198 208.9
+val 180 198 234.3
+val 198 198 258.4
+finished 87.08457038250545 87.71004999989573 False
+archive verified 原分辨率海事分割_waterzoomresult_17f269b52983_261129.zip

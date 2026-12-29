@@ -1,0 +1,35 @@
+{
+  "teacher": "19580 confirmed60",
+  "weight_hashes": 5,
+  "training_started": false,
+  "parameters": 46491,
+  "reference_preserved": true,
+  "tile_error": 0.0,
+  "forward_only_samples": 40,
+  "tests": [
+    "synthetic neck rollback",
+    "standalone obstacle",
+    "zoom halo",
+    "instance halo",
+    "risk veto",
+    "no interior holes",
+    "all-water/sky/land",
+    "per-pixel labels",
+    "control geometry",
+    "tiled vs full",
+    "previous failed decision rejected",
+    "source groups",
+    "teacher hashes",
+    "real crop input",
+    "finite loss without fit"
+  ],
+  "split": {
+    "fit": 2276,
+    "cal": 63,
+    "val": 198
+  },
+  "excluded_by_group": [
+    155,
+    8
+  ]
+}

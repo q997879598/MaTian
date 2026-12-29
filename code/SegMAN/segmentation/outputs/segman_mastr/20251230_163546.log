@@ -1,0 +1,1276 @@
+2025-12-30 16:35:46,710 - mmseg - INFO - Multi-processing start method is `None`
+2025-12-30 16:35:46,711 - mmseg - INFO - OpenCV num_threads is `14
+2025-12-30 16:35:46,711 - mmseg - INFO - OMP num threads is 14
+2025-12-30 16:35:46,711 - mmseg - INFO - MKL num threads is 14
+2025-12-30 16:35:46,793 - mmseg - INFO - Environment info:
+------------------------------------------------------------
+sys.platform: linux
+Python: 3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]
+CUDA available: True
+GPU 0: NVIDIA GeForce RTX 3090
+CUDA_HOME: /usr/local/cuda
+NVCC: Cuda compilation tools, release 12.1, V12.1.105
+GCC: gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
+PyTorch: 2.1.2+cu121
+PyTorch compiling details: PyTorch built with:
+  - GCC 9.3
+  - C++ Version: 201703
+  - Intel(R) oneAPI Math Kernel Library Version 2022.2-Product Build 20220804 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.1.1 (Git Hash 64f6bcbcbab628e96f33a62c3e975f8535a7bde4)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX512
+  - CUDA Runtime 12.1
+  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90
+  - CuDNN 8.9.2
+  - Magma 2.6.1
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=12.1, CUDNN_VERSION=8.9.2, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=0 -fabi-version=11 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DUSE_FBGEMM -DUSE_QNNPACK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-unused-parameter -Wno-unused-function -Wno-unused-result -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wno-psabi -Wno-error=pedantic -Wno-error=old-style-cast -Wno-invalid-partial-specialization -Wno-unused-private-field -Wno-aligned-allocation-unavailable -Wno-missing-braces -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Werror=cast-function-type -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_DISABLE_GPU_ASSERTS=ON, TORCH_VERSION=2.1.2, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, 
+
+TorchVision: 0.16.2+cu121
+OpenCV: 4.11.0
+MMCV: 1.7.2
+MMCV Compiler: GCC 9.3
+MMCV CUDA Compiler: 12.1
+MMSegmentation: 0.30.0+ac60643
+------------------------------------------------------------
+
+2025-12-30 16:35:46,793 - mmseg - INFO - Distributed training: False
+2025-12-30 16:35:47,493 - mmseg - INFO - Config:
+norm_cfg = dict(type='BN', requires_grad=True)
+model = dict(
+    type='EncoderDecoder',
+    pretrained=None,
+    backbone=dict(
+        type='SegMANEncoder_b',
+        style='pytorch',
+        pretrained=
+        '/root/autodl-tmp/SegMAN/pretrained/SegMAN_Encoder_b.pth.tar',
+        drop_path_rate=0.2),
+    decode_head=dict(
+        type='SegMANDecoder',
+        in_channels=[96, 160, 364, 560],
+        in_index=[0, 1, 2, 3],
+        channels=180,
+        dropout_ratio=0.1,
+        num_classes=3,
+        norm_cfg=dict(type='BN', requires_grad=True),
+        align_corners=False,
+        decoder_params=dict(embed_dim=128),
+        loss_decode=dict(
+            type='CrossEntropyLoss', use_sigmoid=False, loss_weight=1.0),
+        feat_proj_dim=320,
+        image_size=512),
+    train_cfg=dict(),
+    test_cfg=dict(mode='whole'))
+dataset_type = 'MaSTr1325Dataset'
+data_root = '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_MIX'
+img_norm_cfg = dict(
+    mean=[123.675, 116.28, 103.53], std=[58.395, 57.12, 57.375], to_rgb=True)
+crop_size = (512, 512)
+train_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(type='LoadAnnotations'),
+    dict(type='Resize', img_scale=(1325, 954), ratio_range=(0.5, 2.0)),
+    dict(type='RandomCrop', crop_size=(512, 512), cat_max_ratio=0.75),
+    dict(type='RandomFlip', prob=0.5),
+    dict(type='PhotoMetricDistortion'),
+    dict(
+        type='Normalize',
+        mean=[123.675, 116.28, 103.53],
+        std=[58.395, 57.12, 57.375],
+        to_rgb=True),
+    dict(type='Pad', size=(512, 512), pad_val=0, seg_pad_val=255),
+    dict(type='DefaultFormatBundle'),
+    dict(type='Collect', keys=['img', 'gt_semantic_seg'])
+]
+test_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(
+        type='MultiScaleFlipAug',
+        img_scale=(1325, 954),
+        flip=False,
+        transforms=[
+            dict(type='Resize', keep_ratio=True),
+            dict(type='RandomFlip'),
+            dict(
+                type='Normalize',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(type='Pad', size_divisor=32, pad_val=0, seg_pad_val=255),
+            dict(type='ImageToTensor', keys=['img']),
+            dict(type='Collect', keys=['img'])
+        ])
+]
+data = dict(
+    samples_per_gpu=4,
+    workers_per_gpu=4,
+    train=dict(
+        type='MaSTr1325Dataset',
+        data_root='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_MIX',
+        img_dir='images',
+        ann_dir='masks',
+        split=
+        '/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_MIX/train.txt',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(type='LoadAnnotations'),
+            dict(type='Resize', img_scale=(1325, 954), ratio_range=(0.5, 2.0)),
+            dict(type='RandomCrop', crop_size=(512, 512), cat_max_ratio=0.75),
+            dict(type='RandomFlip', prob=0.5),
+            dict(type='PhotoMetricDistortion'),
+            dict(
+                type='Normalize',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(type='Pad', size=(512, 512), pad_val=0, seg_pad_val=255),
+            dict(type='DefaultFormatBundle'),
+            dict(type='Collect', keys=['img', 'gt_semantic_seg'])
+        ],
+        img_suffix='.jpg',
+        seg_map_suffix='.png'),
+    val=dict(
+        type='MaSTr1325Dataset',
+        data_root='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_MIX',
+        img_dir='images',
+        ann_dir='masks',
+        split='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_MIX/val.txt',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(
+                type='MultiScaleFlipAug',
+                img_scale=(1325, 954),
+                flip=False,
+                transforms=[
+                    dict(type='Resize', keep_ratio=True),
+                    dict(type='RandomFlip'),
+                    dict(
+                        type='Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(
+                        type='Pad',
+                        size_divisor=32,
+                        pad_val=0,
+                        seg_pad_val=255),
+                    dict(type='ImageToTensor', keys=['img']),
+                    dict(type='Collect', keys=['img'])
+                ])
+        ],
+        img_suffix='.jpg',
+        seg_map_suffix='.png'),
+    test=dict(
+        type='MaSTr1325Dataset',
+        data_root='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_MIX',
+        img_dir='images',
+        ann_dir='masks',
+        split='/root/autodl-tmp/SegMAN/segmentation/data/MaSTr1325_MIX/val.txt',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(
+                type='MultiScaleFlipAug',
+                img_scale=(1325, 954),
+                flip=False,
+                transforms=[
+                    dict(type='Resize', keep_ratio=True),
+                    dict(type='RandomFlip'),
+                    dict(
+                        type='Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(
+                        type='Pad',
+                        size_divisor=32,
+                        pad_val=0,
+                        seg_pad_val=255),
+                    dict(type='ImageToTensor', keys=['img']),
+                    dict(type='Collect', keys=['img'])
+                ])
+        ],
+        img_suffix='.jpg',
+        seg_map_suffix='.png'))
+log_config = dict(
+    interval=50, hooks=[dict(type='TextLoggerHook', by_epoch=False)])
+dist_params = dict(backend='nccl')
+log_level = 'INFO'
+load_from = None
+resume_from = None
+workflow = [('train', 1)]
+cudnn_benchmark = True
+optimizer = dict(
+    type='AdamW',
+    lr=6e-05,
+    betas=(0.9, 0.999),
+    weight_decay=0.01,
+    paramwise_cfg=dict(
+        custom_keys=dict(
+            pos_block=dict(decay_mult=0.0),
+            norm=dict(decay_mult=0.0),
+            head=dict(lr_mult=10.0))))
+optimizer_config = dict()
+lr_config = dict(
+    policy='poly',
+    warmup='linear',
+    warmup_iters=1500,
+    warmup_ratio=1e-06,
+    power=1.0,
+    min_lr=0.0,
+    by_epoch=False)
+runner = dict(type='IterBasedRunner', max_iters=80000)
+checkpoint_config = dict(by_epoch=False, interval=4000)
+evaluation = dict(interval=4000, metric='mIoU', save_best='mIoU')
+find_unused_parameters = False
+work_dir = '/root/autodl-tmp/SegMAN/segmentation/outputs/segman_mastr'
+gpu_ids = [0]
+auto_resume = False
+
+2025-12-30 16:35:47,493 - mmseg - INFO - Set random seed to 314042808, deterministic: False
+2025-12-30 16:35:49,622 - mmseg - INFO - loaded pretrained weights using state_dict_ema from /root/autodl-tmp/SegMAN/pretrained/SegMAN_Encoder_b.pth.tar
+2025-12-30 16:35:49,839 - mmseg - INFO - EncoderDecoder(
+  (backbone): SegMANEncoder(
+    (patch_embed): Sequential(
+      (0): Conv2d(3, 48, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+      (1): BatchNorm2d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): GELU(approximate='none')
+      (3): Conv2d(48, 48, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (4): BatchNorm2d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (5): GELU(approximate='none')
+      (6): Conv2d(48, 96, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+      (7): BatchNorm2d(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (8): GELU(approximate='none')
+      (9): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (10): BatchNorm2d(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (layers): ModuleList(
+      (0): BasicLayer(
+        (rope): RoPE()
+        (blocks): ModuleList(
+          (0): Block(
+            (cpe1): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+            (norm1): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(96, 96, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=96)
+              (proj): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+                (1): BatchNorm2d(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 4x21x21])
+            )
+            (cpe2): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+            (norm2): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(96, 384, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=384)
+              (fc2): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): Identity()
+            (layer_scale1): LayerScale(96, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(96, init_value=1e-06, bias=True)
+          )
+          (1): Block(
+            (cpe1): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+            (norm1): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(96, 96, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=96)
+              (proj): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+                (1): BatchNorm2d(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 4x21x21])
+            )
+            (cpe2): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+            (norm2): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(96, 384, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=384)
+              (fc2): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.007)
+            (layer_scale1): LayerScale(96, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(96, init_value=1e-06, bias=True)
+          )
+          (2): Block(
+            (cpe1): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+            (norm1): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(96, 96, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=96)
+              (proj): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+                (1): BatchNorm2d(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 4x21x21])
+            )
+            (cpe2): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+            (norm2): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(96, 384, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=384)
+              (fc2): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.014)
+            (layer_scale1): LayerScale(96, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(96, init_value=1e-06, bias=True)
+          )
+          (3): Block(
+            (cpe1): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+            (norm1): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(96, 288, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(96, 96, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=96)
+              (proj): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+                (1): BatchNorm2d(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 4x21x21])
+            )
+            (cpe2): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=96)
+            (norm2): LayerNorm2d((96,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(96, 384, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=384)
+              (fc2): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.021)
+            (layer_scale1): LayerScale(96, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(96, init_value=1e-06, bias=True)
+          )
+        )
+      )
+      (1): Sequential(
+        (0): Conv2d(96, 160, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (1): BatchNorm2d(160, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+      (2): BasicLayer(
+        (rope): RoPE()
+        (blocks): ModuleList(
+          (0): Block(
+            (cpe1): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+            (norm1): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(160, 480, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(160, 160, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=160)
+              (proj): Conv2d(160, 160, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+                (1): BatchNorm2d(160, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 8x17x17])
+            )
+            (cpe2): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+            (norm2): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(160, 640, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(640, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=640)
+              (fc2): Conv2d(640, 160, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.028)
+            (layer_scale1): LayerScale(160, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(160, init_value=1e-06, bias=True)
+          )
+          (1): Block(
+            (cpe1): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+            (norm1): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(160, 480, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(160, 160, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=160)
+              (proj): Conv2d(160, 160, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+                (1): BatchNorm2d(160, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 8x17x17])
+            )
+            (cpe2): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+            (norm2): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(160, 640, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(640, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=640)
+              (fc2): Conv2d(640, 160, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.034)
+            (layer_scale1): LayerScale(160, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(160, init_value=1e-06, bias=True)
+          )
+          (2): Block(
+            (cpe1): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+            (norm1): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(160, 480, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(160, 160, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=160)
+              (proj): Conv2d(160, 160, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+                (1): BatchNorm2d(160, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 8x17x17])
+            )
+            (cpe2): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+            (norm2): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(160, 640, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(640, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=640)
+              (fc2): Conv2d(640, 160, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.041)
+            (layer_scale1): LayerScale(160, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(160, init_value=1e-06, bias=True)
+          )
+          (3): Block(
+            (cpe1): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+            (norm1): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(160, 480, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(160, 160, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=160)
+              (proj): Conv2d(160, 160, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+                (1): BatchNorm2d(160, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 8x17x17])
+            )
+            (cpe2): Conv2d(160, 160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=160)
+            (norm2): LayerNorm2d((160,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(160, 640, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(640, 640, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=640)
+              (fc2): Conv2d(640, 160, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.048)
+            (layer_scale1): LayerScale(160, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(160, init_value=1e-06, bias=True)
+          )
+        )
+      )
+      (3): Sequential(
+        (0): Conv2d(160, 364, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+      (4): BasicLayer(
+        (rope): RoPE()
+        (blocks): ModuleList(
+          (0): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.055)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+          (1): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.062)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+          (2): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.069)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+          (3): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.076)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+          (4): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.083)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+          (5): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.090)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+          (6): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.097)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+          (7): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.103)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+          (8): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.110)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+          (9): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.117)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+          (10): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.124)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+          (11): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.131)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+          (12): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.138)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+          (13): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.145)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+          (14): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.152)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+          (15): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.159)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+          (16): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.166)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+          (17): Block(
+            (cpe1): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm1): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(364, 364, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=364)
+              (proj): Conv2d(364, 364, kernel_size=(1, 1), stride=(1, 1))
+              (dwconv): Sequential(
+                (0): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+                (1): BatchNorm2d(364, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (ssm): VSSM()
+              (norm): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+              (rpb): ParameterList(  (0): Parameter containing: [torch.float32 of size 13x13x13])
+            )
+            (cpe2): Conv2d(364, 364, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=364)
+            (norm2): LayerNorm2d((364,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(364, 1092, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1092, 1092, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1092)
+              (fc2): Conv2d(1092, 364, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.172)
+            (layer_scale1): LayerScale(364, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(364, init_value=1e-06, bias=True)
+          )
+        )
+      )
+      (5): Sequential(
+        (0): Conv2d(364, 560, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (1): BatchNorm2d(560, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+      (6): BasicLayer(
+        (rope): RoPE()
+        (blocks): ModuleList(
+          (0): Block(
+            (cpe1): Conv2d(560, 560, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=560)
+            (norm1): LayerNorm2d((560,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(560, 1680, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(560, 560, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=560)
+              (proj): Conv2d(560, 560, kernel_size=(1, 1), stride=(1, 1))
+              (rpb): ParameterList(
+                  (0): Parameter containing: [torch.float32 of size 20x13x13]
+                  (1): Parameter containing: [torch.float32 of size 20x49x49]
+              )
+            )
+            (cpe2): Conv2d(560, 560, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=560)
+            (norm2): LayerNorm2d((560,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(560, 1680, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1680, 1680, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1680)
+              (fc2): Conv2d(1680, 560, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.179)
+            (layer_scale1): LayerScale(560, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(560, init_value=1e-06, bias=True)
+          )
+          (1): Block(
+            (cpe1): Conv2d(560, 560, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=560)
+            (norm1): LayerNorm2d((560,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(560, 1680, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(560, 560, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=560)
+              (proj): Conv2d(560, 560, kernel_size=(1, 1), stride=(1, 1))
+              (rpb): ParameterList(
+                  (0): Parameter containing: [torch.float32 of size 20x13x13]
+                  (1): Parameter containing: [torch.float32 of size 20x49x49]
+              )
+            )
+            (cpe2): Conv2d(560, 560, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=560)
+            (norm2): LayerNorm2d((560,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(560, 1680, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1680, 1680, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1680)
+              (fc2): Conv2d(1680, 560, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.186)
+            (layer_scale1): LayerScale(560, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(560, init_value=1e-06, bias=True)
+          )
+          (2): Block(
+            (cpe1): Conv2d(560, 560, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=560)
+            (norm1): LayerNorm2d((560,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(560, 1680, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(560, 560, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=560)
+              (proj): Conv2d(560, 560, kernel_size=(1, 1), stride=(1, 1))
+              (rpb): ParameterList(
+                  (0): Parameter containing: [torch.float32 of size 20x13x13]
+                  (1): Parameter containing: [torch.float32 of size 20x49x49]
+              )
+            )
+            (cpe2): Conv2d(560, 560, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=560)
+            (norm2): LayerNorm2d((560,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(560, 1680, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1680, 1680, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1680)
+              (fc2): Conv2d(1680, 560, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.193)
+            (layer_scale1): LayerScale(560, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(560, init_value=1e-06, bias=True)
+          )
+          (3): Block(
+            (cpe1): Conv2d(560, 560, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=560)
+            (norm1): LayerNorm2d((560,), eps=1e-06, elementwise_affine=True)
+            (token_mixer): Attention(
+              (qkv): Conv2d(560, 1680, kernel_size=(1, 1), stride=(1, 1))
+              (lepe): Conv2d(560, 560, kernel_size=(5, 5), stride=(1, 1), padding=(2, 2), groups=560)
+              (proj): Conv2d(560, 560, kernel_size=(1, 1), stride=(1, 1))
+              (rpb): ParameterList(
+                  (0): Parameter containing: [torch.float32 of size 20x13x13]
+                  (1): Parameter containing: [torch.float32 of size 20x49x49]
+              )
+            )
+            (cpe2): Conv2d(560, 560, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=560)
+            (norm2): LayerNorm2d((560,), eps=1e-06, elementwise_affine=True)
+            (mlp): FFN(
+              (fc1): Conv2d(560, 1680, kernel_size=(1, 1), stride=(1, 1))
+              (act_layer): GELU(approximate='none')
+              (dwconv): Conv2d(1680, 1680, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1680)
+              (fc2): Conv2d(1680, 560, kernel_size=(1, 1), stride=(1, 1))
+              (drop): Identity()
+            )
+            (drop_path): DropPath(drop_prob=0.200)
+            (layer_scale1): LayerScale(560, init_value=1e-06, bias=True)
+            (layer_scale2): LayerScale(560, init_value=1e-06, bias=True)
+          )
+        )
+      )
+      (7): Identity()
+    )
+  )
+  (decode_head): SegMANDecoder(
+    input_transform=multiple_select, ignore_index=255, align_corners=False
+    (loss_decode): CrossEntropyLoss(avg_non_ignore=False)
+    (conv_seg): Conv2d(180, 3, kernel_size=(1, 1), stride=(1, 1))
+    (dropout): Dropout2d(p=0.1, inplace=False)
+    (conv_downsample_2): ConvModule(
+      (conv): Conv2d(180, 360, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+      (bn): _BatchNormXd(360, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+    (conv_downsample_4): ConvModule(
+      (conv): Conv2d(180, 720, kernel_size=(5, 5), stride=(4, 4), padding=(1, 1), bias=False)
+      (bn): _BatchNormXd(720, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+    (linear_c4): MLP(
+      (proj): Linear(in_features=560, out_features=320, bias=True)
+    )
+    (linear_c3): MLP(
+      (proj): Linear(in_features=364, out_features=320, bias=True)
+    )
+    (linear_c2): MLP(
+      (proj): Linear(in_features=160, out_features=320, bias=True)
+    )
+    (linear_fuse): ConvModule(
+      (conv): Conv2d(960, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+    (reduce_channels): ModuleList(
+      (0): ConvModule(
+        (conv): Conv2d(720, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (1): ConvModule(
+        (conv): Conv2d(1440, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (2): ConvModule(
+        (conv): Conv2d(2880, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+    )
+    (vssm): VSSMBlock(
+      (norm1): LayerNorm2d((540,), eps=1e-06, elementwise_affine=True)
+      (cpe1): Conv2d(540, 540, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=540)
+      (token_mixer): VSSM()
+      (norm2): LayerNorm2d((540,), eps=1e-06, elementwise_affine=True)
+      (cpe2): Conv2d(540, 540, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=540)
+      (mlp): FFN(
+        (fc1): Conv2d(540, 2160, kernel_size=(1, 1), stride=(1, 1))
+        (act_layer): GELU(approximate='none')
+        (dwconv): Conv2d(2160, 2160, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=2160)
+        (fc2): Conv2d(2160, 540, kernel_size=(1, 1), stride=(1, 1))
+        (drop): Identity()
+      )
+      (drop_path): Identity()
+      (layer_scale1): Identity()
+      (layer_scale2): Identity()
+    )
+    (short_path): ConvModule(
+      (conv): Conv2d(180, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+    (image_pool): Sequential(
+      (0): AdaptiveAvgPool2d(output_size=1)
+      (1): ConvModule(
+        (conv): Conv2d(180, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+    )
+    (proj_out): ConvModule(
+      (conv): Conv2d(540, 320, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): _BatchNormXd(320, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+    (cat): ConvModule(
+      (conv): Conv2d(1860, 180, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): _BatchNormXd(180, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+  )
+  init_cfg={'type': 'Normal', 'std': 0.01, 'override': {'name': 'conv_seg'}}
+)
+2025-12-30 16:35:49,946 - mmseg - INFO - Loaded 2120 images
+2025-12-30 16:35:51,193 - mmseg - INFO - Loaded 530 images
+2025-12-30 16:35:51,193 - mmseg - INFO - Start running, host: root@autodl-container-77254baf5b-5e542721, work_dir: /root/autodl-tmp/SegMAN/segmentation/outputs/segman_mastr
+2025-12-30 16:35:51,194 - mmseg - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) PolyLrUpdaterHook                  
+(NORMAL      ) CheckpointHook                     
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) PolyLrUpdaterHook                  
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) PolyLrUpdaterHook                  
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+ -------------------- 
+after_train_iter:
+(ABOVE_NORMAL) OptimizerHook                      
+(NORMAL      ) CheckpointHook                     
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) CheckpointHook                     
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_val_epoch:
+(LOW         ) IterTimerHook                      
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_val_iter:
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_val_epoch:
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+after_run:
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+2025-12-30 16:35:51,194 - mmseg - INFO - workflow: [('train', 1)], max: 80000 iters
+2025-12-30 16:35:51,194 - mmseg - INFO - Checkpoints will be saved to /root/autodl-tmp/SegMAN/segmentation/outputs/segman_mastr by HardDiskBackend.
+2025-12-30 16:36:21,765 - mmseg - INFO - Iter [50/80000]	lr: 1.959e-06, eta: 13:26:14, time: 0.605, data_time: 0.011, memory: 19933, decode.loss_ce: 1.0024, decode.acc_seg: 52.9218, loss: 1.0024
+2025-12-30 16:36:48,539 - mmseg - INFO - Iter [100/80000]	lr: 3.955e-06, eta: 12:39:24, time: 0.535, data_time: 0.008, memory: 19933, decode.loss_ce: 0.8499, decode.acc_seg: 79.4708, loss: 0.8499
+2025-12-30 16:37:16,611 - mmseg - INFO - Iter [150/80000]	lr: 5.949e-06, eta: 12:35:00, time: 0.561, data_time: 0.009, memory: 19933, decode.loss_ce: 0.6424, decode.acc_seg: 86.6715, loss: 0.6424
+2025-12-30 16:37:43,025 - mmseg - INFO - Iter [200/80000]	lr: 7.940e-06, eta: 12:21:32, time: 0.528, data_time: 0.008, memory: 19933, decode.loss_ce: 0.4474, decode.acc_seg: 91.4970, loss: 0.4474
+2025-12-30 16:38:10,535 - mmseg - INFO - Iter [250/80000]	lr: 9.929e-06, eta: 12:19:07, time: 0.550, data_time: 0.009, memory: 19933, decode.loss_ce: 0.3726, decode.acc_seg: 90.3409, loss: 0.3726
+2025-12-30 16:38:36,517 - mmseg - INFO - Iter [300/80000]	lr: 1.192e-05, eta: 12:10:35, time: 0.520, data_time: 0.008, memory: 19933, decode.loss_ce: 0.2612, decode.acc_seg: 93.9246, loss: 0.2612
+2025-12-30 16:39:02,965 - mmseg - INFO - Iter [350/80000]	lr: 1.390e-05, eta: 12:06:08, time: 0.529, data_time: 0.008, memory: 19933, decode.loss_ce: 0.2025, decode.acc_seg: 94.8781, loss: 0.2025
+2025-12-30 16:39:30,165 - mmseg - INFO - Iter [400/80000]	lr: 1.588e-05, eta: 12:05:10, time: 0.544, data_time: 0.008, memory: 19933, decode.loss_ce: 0.1785, decode.acc_seg: 95.3049, loss: 0.1785
+2025-12-30 16:39:56,444 - mmseg - INFO - Iter [450/80000]	lr: 1.786e-05, eta: 12:01:37, time: 0.526, data_time: 0.008, memory: 19933, decode.loss_ce: 0.1619, decode.acc_seg: 95.4085, loss: 0.1619
+2025-12-30 16:40:23,081 - mmseg - INFO - Iter [500/80000]	lr: 1.984e-05, eta: 11:59:38, time: 0.533, data_time: 0.008, memory: 19933, decode.loss_ce: 0.1420, decode.acc_seg: 95.7458, loss: 0.1420
+2025-12-30 16:40:51,695 - mmseg - INFO - Iter [550/80000]	lr: 2.181e-05, eta: 12:02:41, time: 0.572, data_time: 0.050, memory: 19933, decode.loss_ce: 0.1422, decode.acc_seg: 95.6024, loss: 0.1422
+2025-12-30 16:41:17,416 - mmseg - INFO - Iter [600/80000]	lr: 2.378e-05, eta: 11:58:46, time: 0.514, data_time: 0.007, memory: 19933, decode.loss_ce: 0.1472, decode.acc_seg: 95.5834, loss: 0.1472
+2025-12-30 16:41:44,017 - mmseg - INFO - Iter [650/80000]	lr: 2.575e-05, eta: 11:57:11, time: 0.532, data_time: 0.008, memory: 19933, decode.loss_ce: 0.1498, decode.acc_seg: 95.1140, loss: 0.1498
+2025-12-30 16:42:09,868 - mmseg - INFO - Iter [700/80000]	lr: 2.772e-05, eta: 11:54:21, time: 0.517, data_time: 0.007, memory: 19933, decode.loss_ce: 0.1537, decode.acc_seg: 95.0554, loss: 0.1537
+2025-12-30 16:42:36,221 - mmseg - INFO - Iter [750/80000]	lr: 2.968e-05, eta: 11:52:43, time: 0.527, data_time: 0.008, memory: 19933, decode.loss_ce: 0.1381, decode.acc_seg: 95.5401, loss: 0.1381
+2025-12-30 16:43:02,607 - mmseg - INFO - Iter [800/80000]	lr: 3.164e-05, eta: 11:51:17, time: 0.528, data_time: 0.008, memory: 19933, decode.loss_ce: 0.1112, decode.acc_seg: 96.6886, loss: 0.1112
+2025-12-30 16:43:30,391 - mmseg - INFO - Iter [850/80000]	lr: 3.360e-05, eta: 11:52:08, time: 0.556, data_time: 0.009, memory: 19933, decode.loss_ce: 0.0944, decode.acc_seg: 97.0027, loss: 0.0944
+2025-12-30 16:43:57,658 - mmseg - INFO - Iter [900/80000]	lr: 3.556e-05, eta: 11:52:05, time: 0.545, data_time: 0.008, memory: 19933, decode.loss_ce: 0.1033, decode.acc_seg: 96.3921, loss: 0.1033
+2025-12-30 16:44:23,774 - mmseg - INFO - Iter [950/80000]	lr: 3.751e-05, eta: 11:50:24, time: 0.522, data_time: 0.008, memory: 19933, decode.loss_ce: 0.1434, decode.acc_seg: 95.6069, loss: 0.1434
+2025-12-30 16:44:51,782 - mmseg - INFO - Exp name: segman_b_mastr.py
+2025-12-30 16:44:51,782 - mmseg - INFO - Iter [1000/80000]	lr: 3.946e-05, eta: 11:51:20, time: 0.560, data_time: 0.009, memory: 19933, decode.loss_ce: 0.1269, decode.acc_seg: 95.8883, loss: 0.1269
+2025-12-30 16:45:19,036 - mmseg - INFO - Iter [1050/80000]	lr: 4.141e-05, eta: 11:51:11, time: 0.545, data_time: 0.008, memory: 19933, decode.loss_ce: 0.1300, decode.acc_seg: 95.8906, loss: 0.1300
+2025-12-30 16:45:48,041 - mmseg - INFO - Iter [1100/80000]	lr: 4.336e-05, eta: 11:53:06, time: 0.580, data_time: 0.051, memory: 19933, decode.loss_ce: 0.1082, decode.acc_seg: 96.5819, loss: 0.1082
+2025-12-30 16:46:13,939 - mmseg - INFO - Iter [1150/80000]	lr: 4.530e-05, eta: 11:51:15, time: 0.518, data_time: 0.007, memory: 19933, decode.loss_ce: 0.0937, decode.acc_seg: 96.9260, loss: 0.0937
+2025-12-30 16:46:39,992 - mmseg - INFO - Iter [1200/80000]	lr: 4.724e-05, eta: 11:49:42, time: 0.521, data_time: 0.008, memory: 19933, decode.loss_ce: 0.0949, decode.acc_seg: 97.0617, loss: 0.0949

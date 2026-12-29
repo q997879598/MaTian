@@ -1,0 +1,41 @@
+{
+  "method": "balanced",
+  "examples": [
+    {
+      "image": "inhouse_seq_191_00149",
+      "reason": "fog / tiny missed obstacle",
+      "box_xywh": [
+        168,
+        432,
+        13,
+        8
+      ],
+      "crop_xywh": [
+        126,
+        404,
+        96,
+        64
+      ],
+      "old_obstacle_pixels_in_box": 43,
+      "new_obstacle_pixels_in_box": 31
+    },
+    {
+      "image": "yt098_02_00159",
+      "reason": "heavy reflections / false obstacle pixels in annotated water",
+      "box_xywh": [
+        486,
+        328,
+        162,
+        28
+      ],
+      "crop_xywh": [
+        387,
+        221,
+        360,
+        241
+      ],
+      "old_obstacle_pixels_in_box": 1925,
+      "new_obstacle_pixels_in_box": 87
+    }
+  ]
+}

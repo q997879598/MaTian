@@ -1,0 +1,19 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_matian_20261120/MaTianTrain_SegMAN_B_20261120.pth
+The model and loaded state dict do not match exactly
+
+missing keys in source state_dict: obstacle_calibration.offset, obstacle_calibration.residual.0.weight, obstacle_calibration.residual.0.bias, obstacle_calibration.residual.2.weight, obstacle_calibration.residual.2.bias
+
+train fog/dynamic (False, False) 64
+train fog/dynamic (False, True) 64
+train fog/dynamic (True, False) 24
+train fog/dynamic (True, True) 64
+extracted 1
+extracted 41
+extracted 81
+extracted 121
+extracted 161
+extracted 201
+train finished 236377 sampled pixels; offset 0.35909345746040344
+validation predictions complete

@@ -1,0 +1,26 @@
+{
+  "paired": {
+    "frames": 84,
+    "sequences": 28,
+    "valid_columns": 96879,
+    "edge_MAE_px": 7.149789096491377,
+    "sky_fraction_in_water_band": 0.0144455602201863,
+    "band_pixels": 6781530
+  },
+  "control": {
+    "frames": 84,
+    "sequences": 28,
+    "valid_columns": 96879,
+    "edge_MAE_px": 9.909463281430517,
+    "sky_fraction_in_water_band": 0.006340162175792189,
+    "band_pixels": 6781530
+  },
+  "current": {
+    "frames": 84,
+    "sequences": 28,
+    "valid_columns": 96879,
+    "edge_MAE_px": 6.263945413097617,
+    "sky_fraction_in_water_band": 0.006611045000169578,
+    "band_pixels": 6781530
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "files": 1203,
+  "bytes": 33184381,
+  "sha256": "1505e447bdbd6cf018d87552ebdee7e0fb2bc067ea9eca9bdd9a32e03a0437f6",
+  "checkpoint": "outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth",
+  "weights_sha256": "3009d152ae5fae68ac9632329ec9f24f95cc6e01d3a09f59ddf52e787fbfa404",
+  "status": "exported; no official test score"
+}

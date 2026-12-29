@@ -1,0 +1,8 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_paired_fog_20261118/best_fog_mIoU_iter_28100.pth
+paired {'frames': 84, 'sequences': 28, 'valid_columns': 96879, 'edge_MAE_px': 7.149789096491377, 'sky_fraction_in_water_band': 0.0144455602201863, 'band_pixels': 6781530}
+load checkpoint from local path: outputs/segman_b_waterline_control_20261119/iter_400.pth
+control {'frames': 84, 'sequences': 28, 'valid_columns': 96879, 'edge_MAE_px': 9.909463281430517, 'sky_fraction_in_water_band': 0.006340162175792189, 'band_pixels': 6781530}
+load checkpoint from local path: outputs/segman_b_waterline_20261119/iter_400.pth
+current {'frames': 84, 'sequences': 28, 'valid_columns': 96879, 'edge_MAE_px': 6.263945413097617, 'sky_fraction_in_water_band': 0.006611045000169578, 'band_pixels': 6781530}

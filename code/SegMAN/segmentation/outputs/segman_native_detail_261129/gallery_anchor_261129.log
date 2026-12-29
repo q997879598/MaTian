@@ -1,0 +1,36 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/preview_native_261129.py:80: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+  pal=Image.fromarray(mask,mode='P');pal.putpalette(PALETTE);pal.save(mp)
+anchor 1 28 0001_clear.jpg
+anchor 2 28 0001_fog.jpg
+anchor 3 28 0002_clear.jpg
+anchor 4 28 0002_fog.jpg
+anchor 5 28 0003_clear.jpg
+anchor 6 28 0003_fog.jpg
+anchor 7 28 0004_clear.jpg
+anchor 8 28 0004_fog.jpg
+anchor 9 28 2007ffe9157fe5ee0ed9d9c7471f752d.jpg
+anchor 10 28 407064c73cde5f7a53f43f6251eaa3fb.jpg
+anchor 11 28 812eb3cb8a442937c61e89bd9e3438c9.jpg
+anchor 12 28 9bb54c25-d7dc-4446-9bbe-cb2028f14715.png
+anchor 13 28 IMG_20250323_174047.jpg
+anchor 14 28 IMG_20250915_093351.jpg
+anchor 15 28 IMG_20250915_121607.jpg
+anchor 16 28 IMG_20250915_121609.jpg
+anchor 17 28 IMG_20250915_121614.jpg
+anchor 18 28 IMG_20250915_121632.jpg
+anchor 19 28 a561a5c5-1543-492f-9ed8-1c9e473ff8e7.png
+anchor 20 28 b3b45e2c-c808-49c7-ada2-c132660c9b94.png
+anchor 21 28 bbb2a3d3-f7de-4eba-9a39-101f5e9b2010.png
+anchor 22 28 old_0472_clear.jpg
+anchor 23 28 old_0472_fog.jpg
+anchor 24 28 old_0473_clear.jpg
+anchor 25 28 old_0473_fog.jpg
+anchor 26 28 old_0474_clear.jpg
+anchor 27 28 old_0474_fog.jpg
+anchor 28 28 old_0475_clear.jpg
+gallery verified outputs/segman_native_detail_261129/myimages_anchor_261129.zip 28

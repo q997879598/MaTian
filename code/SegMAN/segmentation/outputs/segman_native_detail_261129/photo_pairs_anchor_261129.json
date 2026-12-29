@@ -1,0 +1,98 @@
+{
+  "kind": "anchor",
+  "bookkeeping": "same-scene appearance stability only; no ground-truth accuracy",
+  "listed_pairs": 7,
+  "aligned_pairs": 7,
+  "rows": [
+    {
+      "clear": "0001_clear.jpg",
+      "fog": "0001_fog.jpg",
+      "shift_px": [
+        0.007174852435241519,
+        0.05947240068033466
+      ],
+      "response": 0.7385659114612887,
+      "aligned": true,
+      "semantic_agreement": 98.05755615234375,
+      "obstacle_agreement_IoU": 86.95340256900792
+    },
+    {
+      "clear": "0002_clear.jpg",
+      "fog": "0002_fog.jpg",
+      "shift_px": [
+        -0.009122760009802278,
+        0.04899967844610842
+      ],
+      "response": 0.8112871501750002,
+      "aligned": true,
+      "semantic_agreement": 98.15012613932292,
+      "obstacle_agreement_IoU": 85.97377554955649
+    },
+    {
+      "clear": "0003_clear.jpg",
+      "fog": "0003_fog.jpg",
+      "shift_px": [
+        0.030018032219828683,
+        0.08228788071747317
+      ],
+      "response": 0.7878470104187727,
+      "aligned": true,
+      "semantic_agreement": 98.99139404296875,
+      "obstacle_agreement_IoU": 84.4774951076321
+    },
+    {
+      "clear": "0004_clear.jpg",
+      "fog": "0004_fog.jpg",
+      "shift_px": [
+        -0.027274517252521946,
+        0.004538924901140717
+      ],
+      "response": 0.8516118240465099,
+      "aligned": true,
+      "semantic_agreement": 99.58953857421875,
+      "obstacle_agreement_IoU": 89.66312283847829
+    },
+    {
+      "clear": "old_0472_clear.jpg",
+      "fog": "old_0472_fog.jpg",
+      "shift_px": [
+        0.07861373018045015,
+        0.05701933413826055
+      ],
+      "response": 0.7055064719170332,
+      "aligned": true,
+      "semantic_agreement": 99.26198323567708,
+      "obstacle_agreement_IoU": 87.98940485059184
+    },
+    {
+      "clear": "old_0473_clear.jpg",
+      "fog": "old_0473_fog.jpg",
+      "shift_px": [
+        0.06190578777781752,
+        0.04198131413443207
+      ],
+      "response": 0.7512330980195353,
+      "aligned": true,
+      "semantic_agreement": 99.44864908854167,
+      "obstacle_agreement_IoU": 89.60391291838496
+    },
+    {
+      "clear": "old_0474_clear.jpg",
+      "fog": "old_0474_fog.jpg",
+      "shift_px": [
+        0.015363152355320153,
+        0.09829067895168464
+      ],
+      "response": 0.8007201182966431,
+      "aligned": true,
+      "semantic_agreement": 99.51222737630208,
+      "obstacle_agreement_IoU": 88.27198238962944
+    }
+  ],
+  "overall_semantic_agreement": 99.00163922991071,
+  "class_agreement_IoU": [
+    87.09483511632494,
+    99.68515906851752,
+    98.35348456597733
+  ]
+}

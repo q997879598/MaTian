@@ -1,0 +1,16 @@
+{
+  "files": 1203,
+  "sha256": "b58caf884423a2f0a22fa1aba75cdc550ee60a553c0e7f7f53fd73cfb0949260",
+  "model": {
+    "method": "balanced",
+    "weights": {
+      "outputs/segman_dino_recall_261129/dinov2_vitb14_261129.pth": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+      "outputs/segman_dino_recall_261129/expert_261129.pth": "92b5f469fa8333dcda6077381b8fe595dda59c380e3734b36213a4c3d9b30532",
+      "outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth": "3009d152ae5fae68ac9632329ec9f24f95cc6e01d3a09f59ddf52e787fbfa404"
+    }
+  },
+  "submitted": false,
+  "inference_fps": 0.9662342268795587,
+  "timed_frames": 1198,
+  "hardware": "NVIDIA GeForce RTX 3090"
+}

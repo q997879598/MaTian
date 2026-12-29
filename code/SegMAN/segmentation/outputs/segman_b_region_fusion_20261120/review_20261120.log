@@ -1,0 +1,11 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_obstacle_fusion_20261120/SegMAN_B_fusion_20261120.pth
+Traceback (most recent call last):
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/review_region_fusion_20261120.py", line 68, in <module>
+    if __name__=='__main__':main()
+  File "/root/miniconda3/envs/segman/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/review_region_fusion_20261120.py", line 31, in main
+    assert np.array_equal(inference_segmentor(model,str(path))[0],np.asarray(Image.open(z.open(n))))
+AssertionError

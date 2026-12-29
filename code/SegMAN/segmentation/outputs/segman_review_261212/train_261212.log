@@ -1,0 +1,129 @@
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/train_review_261212.py", line 209, in <module>
+    main()
+  File "/root/autodl-tmp/MaTian/code/SegMAN/segmentation/tools/train_review_261212.py", line 109, in main
+    if fingerprint(Path(f)) != h:
+NameError: name 'Path' is not defined. Did you mean: 'math'?
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+load checkpoint from local path: outputs/segman_b_pixel_maritime_20261128/best_pixel_maritime_20261128.pth
+/root/miniconda3/envs/segman/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+fit 2431 parameters 32042 resume 0 0
+{"images": 1, "total": 2431, "step": 0, "steps": 10062, "mean_loss": null, "seconds_per_image": 3.660211019217968, "train_eta": "2026-12-12T14:49:17+08:00", "updated": "2026-12-12T12:19:50+08:00"}
+{"images": 10, "total": 2431, "step": 0, "steps": 10062, "mean_loss": null, "seconds_per_image": 2.6719098605215548, "train_eta": "2026-12-12T14:09:14+08:00", "updated": "2026-12-12T12:20:13+08:00"}
+{"images": 20, "total": 2431, "step": 40, "steps": 10062, "mean_loss": 0.6954984292387962, "seconds_per_image": 2.638163311034441, "train_eta": "2026-12-12T14:07:52+08:00", "updated": "2026-12-12T12:20:39+08:00"}
+{"images": 25, "total": 2431, "step": 50, "steps": 10062, "mean_loss": 0.5450028270483017, "seconds_per_image": 2.5840374666452406, "train_eta": "2026-12-12T14:05:41+08:00", "updated": "2026-12-12T12:20:51+08:00"}
+{"images": 50, "total": 2431, "step": 100, "steps": 10062, "mean_loss": 0.41319224298000334, "seconds_per_image": 2.5760702162981035, "train_eta": "2026-12-12T14:05:22+08:00", "updated": "2026-12-12T12:21:55+08:00"}
+{"images": 75, "total": 2431, "step": 150, "steps": 10062, "mean_loss": 0.33936979740858075, "seconds_per_image": 2.5651188628872235, "train_eta": "2026-12-12T14:04:55+08:00", "updated": "2026-12-12T12:22:59+08:00"}
+{"images": 100, "total": 2431, "step": 200, "steps": 10062, "mean_loss": 0.2808841922879219, "seconds_per_image": 2.3560434211976826, "train_eta": "2026-12-12T13:56:32+08:00", "updated": "2026-12-12T12:23:48+08:00"}
+{"images": 125, "total": 2431, "step": 250, "steps": 10062, "mean_loss": 0.2683808997273445, "seconds_per_image": 1.9914069107733667, "train_eta": "2026-12-12T13:42:07+08:00", "updated": "2026-12-12T12:24:22+08:00"}
+{"images": 150, "total": 2431, "step": 300, "steps": 10062, "mean_loss": 0.2634760531783104, "seconds_per_image": 1.6264003913849592, "train_eta": "2026-12-12T13:27:59+08:00", "updated": "2026-12-12T12:24:56+08:00"}
+{"images": 175, "total": 2431, "step": 350, "steps": 10062, "mean_loss": 0.2553375333547592, "seconds_per_image": 1.3760414322838188, "train_eta": "2026-12-12T13:18:28+08:00", "updated": "2026-12-12T12:25:31+08:00"}
+{"images": 200, "total": 2431, "step": 400, "steps": 10062, "mean_loss": 0.2626422914862633, "seconds_per_image": 1.377431215159595, "train_eta": "2026-12-12T13:18:31+08:00", "updated": "2026-12-12T12:26:05+08:00"}
+{"images": 225, "total": 2431, "step": 450, "steps": 10062, "mean_loss": 0.25524505496025085, "seconds_per_image": 1.3809445733204484, "train_eta": "2026-12-12T13:18:39+08:00", "updated": "2026-12-12T12:26:40+08:00"}
+{"images": 250, "total": 2431, "step": 500, "steps": 10062, "mean_loss": 0.25588832527399064, "seconds_per_image": 1.3779664477333426, "train_eta": "2026-12-12T13:18:32+08:00", "updated": "2026-12-12T12:27:14+08:00"}
+{"images": 275, "total": 2431, "step": 550, "steps": 10062, "mean_loss": 0.268276002407074, "seconds_per_image": 1.3756542433984578, "train_eta": "2026-12-12T13:18:27+08:00", "updated": "2026-12-12T12:27:48+08:00"}
+{"images": 300, "total": 2431, "step": 600, "steps": 10062, "mean_loss": 0.2618715041875839, "seconds_per_image": 1.3571879560127855, "train_eta": "2026-12-12T13:17:47+08:00", "updated": "2026-12-12T12:28:22+08:00"}
+{"images": 325, "total": 2431, "step": 650, "steps": 10062, "mean_loss": 0.2399713096022606, "seconds_per_image": 1.3522305684164166, "train_eta": "2026-12-12T13:17:36+08:00", "updated": "2026-12-12T12:28:56+08:00"}
+{"images": 350, "total": 2431, "step": 700, "steps": 10062, "mean_loss": 0.25448302179574966, "seconds_per_image": 1.3560461609624326, "train_eta": "2026-12-12T13:17:45+08:00", "updated": "2026-12-12T12:29:30+08:00"}
+{"images": 375, "total": 2431, "step": 750, "steps": 10062, "mean_loss": 0.2767576530575752, "seconds_per_image": 1.3606730360537767, "train_eta": "2026-12-12T13:17:54+08:00", "updated": "2026-12-12T12:30:04+08:00"}
+{"images": 400, "total": 2431, "step": 800, "steps": 10062, "mean_loss": 0.24439326912164688, "seconds_per_image": 1.3675150524824857, "train_eta": "2026-12-12T13:18:09+08:00", "updated": "2026-12-12T12:30:38+08:00"}
+{"images": 425, "total": 2431, "step": 850, "steps": 10062, "mean_loss": 0.2343900802731514, "seconds_per_image": 1.3685299879871309, "train_eta": "2026-12-12T13:18:11+08:00", "updated": "2026-12-12T12:31:13+08:00"}
+{"images": 450, "total": 2431, "step": 900, "steps": 10062, "mean_loss": 0.27141399681568146, "seconds_per_image": 1.3610999601893128, "train_eta": "2026-12-12T13:17:55+08:00", "updated": "2026-12-12T12:31:46+08:00"}
+{"images": 475, "total": 2431, "step": 950, "steps": 10062, "mean_loss": 0.2640364146232605, "seconds_per_image": 1.3573093052953482, "train_eta": "2026-12-12T13:17:48+08:00", "updated": "2026-12-12T12:32:20+08:00"}
+{"images": 500, "total": 2431, "step": 1000, "steps": 10062, "mean_loss": 0.23829296916723253, "seconds_per_image": 1.3573590404354037, "train_eta": "2026-12-12T13:17:48+08:00", "updated": "2026-12-12T12:32:54+08:00"}
+{"images": 525, "total": 2431, "step": 1050, "steps": 10062, "mean_loss": 0.2627535146474838, "seconds_per_image": 1.365148683078587, "train_eta": "2026-12-12T13:18:03+08:00", "updated": "2026-12-12T12:33:28+08:00"}
+{"images": 550, "total": 2431, "step": 1100, "steps": 10062, "mean_loss": 0.25753566533327105, "seconds_per_image": 1.3602249521762133, "train_eta": "2026-12-12T13:17:54+08:00", "updated": "2026-12-12T12:34:02+08:00"}
+{"images": 575, "total": 2431, "step": 1150, "steps": 10062, "mean_loss": 0.2549642324447632, "seconds_per_image": 1.3601462852209807, "train_eta": "2026-12-12T13:17:54+08:00", "updated": "2026-12-12T12:34:36+08:00"}
+{"images": 600, "total": 2431, "step": 1200, "steps": 10062, "mean_loss": 0.26443125218153, "seconds_per_image": 1.35713019547984, "train_eta": "2026-12-12T13:17:48+08:00", "updated": "2026-12-12T12:35:10+08:00"}
+{"images": 625, "total": 2431, "step": 1250, "steps": 10062, "mean_loss": 0.2558772638440132, "seconds_per_image": 1.3601770161651074, "train_eta": "2026-12-12T13:17:53+08:00", "updated": "2026-12-12T12:35:44+08:00"}
+{"images": 650, "total": 2431, "step": 1300, "steps": 10062, "mean_loss": 0.24887325525283813, "seconds_per_image": 1.3626652552746237, "train_eta": "2026-12-12T13:17:58+08:00", "updated": "2026-12-12T12:36:18+08:00"}
+{"images": 675, "total": 2431, "step": 1350, "steps": 10062, "mean_loss": 0.2469373255968094, "seconds_per_image": 1.3691669750958682, "train_eta": "2026-12-12T13:18:10+08:00", "updated": "2026-12-12T12:36:53+08:00"}
+{"images": 700, "total": 2431, "step": 1400, "steps": 10062, "mean_loss": 0.24005703657865524, "seconds_per_image": 1.379668672569096, "train_eta": "2026-12-12T13:18:28+08:00", "updated": "2026-12-12T12:37:27+08:00"}
+{"images": 725, "total": 2431, "step": 1450, "steps": 10062, "mean_loss": 0.24583480179309844, "seconds_per_image": 1.3821595137938858, "train_eta": "2026-12-12T13:18:32+08:00", "updated": "2026-12-12T12:38:02+08:00"}
+{"images": 750, "total": 2431, "step": 1500, "steps": 10062, "mean_loss": 0.24787600874900817, "seconds_per_image": 1.3750535731203855, "train_eta": "2026-12-12T13:18:20+08:00", "updated": "2026-12-12T12:38:36+08:00"}
+{"images": 775, "total": 2431, "step": 1550, "steps": 10062, "mean_loss": 0.2513317224383354, "seconds_per_image": 1.368936579953879, "train_eta": "2026-12-12T13:18:10+08:00", "updated": "2026-12-12T12:39:10+08:00"}
+{"images": 800, "total": 2431, "step": 1600, "steps": 10062, "mean_loss": 0.2538397926092148, "seconds_per_image": 1.3661211340688169, "train_eta": "2026-12-12T13:18:05+08:00", "updated": "2026-12-12T12:39:44+08:00"}
+{"images": 825, "total": 2431, "step": 1650, "steps": 10062, "mean_loss": 0.24738769233226776, "seconds_per_image": 1.3627222020179033, "train_eta": "2026-12-12T13:18:00+08:00", "updated": "2026-12-12T12:40:18+08:00"}
+{"images": 850, "total": 2431, "step": 1700, "steps": 10062, "mean_loss": 0.2563352778553963, "seconds_per_image": 1.369083398487419, "train_eta": "2026-12-12T13:18:10+08:00", "updated": "2026-12-12T12:40:53+08:00"}
+{"images": 875, "total": 2431, "step": 1750, "steps": 10062, "mean_loss": 0.2510588401556015, "seconds_per_image": 1.3728498375043272, "train_eta": "2026-12-12T13:18:16+08:00", "updated": "2026-12-12T12:41:27+08:00"}
+{"images": 900, "total": 2431, "step": 1800, "steps": 10062, "mean_loss": 0.24748764485120772, "seconds_per_image": 1.3741443892940879, "train_eta": "2026-12-12T13:18:18+08:00", "updated": "2026-12-12T12:42:01+08:00"}
+{"images": 925, "total": 2431, "step": 1850, "steps": 10062, "mean_loss": 0.24284470468759536, "seconds_per_image": 1.3775746279396117, "train_eta": "2026-12-12T13:18:23+08:00", "updated": "2026-12-12T12:42:36+08:00"}
+{"images": 950, "total": 2431, "step": 1900, "steps": 10062, "mean_loss": 0.2393897569179535, "seconds_per_image": 1.3760451952926815, "train_eta": "2026-12-12T13:18:21+08:00", "updated": "2026-12-12T12:43:11+08:00"}
+{"images": 975, "total": 2431, "step": 1950, "steps": 10062, "mean_loss": 0.2407480975985527, "seconds_per_image": 1.3860865221358836, "train_eta": "2026-12-12T13:18:36+08:00", "updated": "2026-12-12T12:43:45+08:00"}
+{"images": 1000, "total": 2431, "step": 2000, "steps": 10062, "mean_loss": 0.23255558520555497, "seconds_per_image": 1.3883142952807248, "train_eta": "2026-12-12T13:18:40+08:00", "updated": "2026-12-12T12:44:20+08:00"}
+{"images": 1025, "total": 2431, "step": 2050, "steps": 10062, "mean_loss": 0.2553841671347618, "seconds_per_image": 1.3785830075852572, "train_eta": "2026-12-12T13:18:25+08:00", "updated": "2026-12-12T12:44:54+08:00"}
+{"images": 1050, "total": 2431, "step": 2100, "steps": 10062, "mean_loss": 0.2565962883830071, "seconds_per_image": 1.372449398878962, "train_eta": "2026-12-12T13:18:17+08:00", "updated": "2026-12-12T12:45:28+08:00"}
+{"images": 1075, "total": 2431, "step": 2150, "steps": 10062, "mean_loss": 0.2446730676293373, "seconds_per_image": 1.373634625878185, "train_eta": "2026-12-12T13:18:18+08:00", "updated": "2026-12-12T12:46:03+08:00"}
+{"images": 1100, "total": 2431, "step": 2200, "steps": 10062, "mean_loss": 0.2371742507815361, "seconds_per_image": 1.37021723119542, "train_eta": "2026-12-12T13:18:13+08:00", "updated": "2026-12-12T12:46:37+08:00"}
+{"images": 1125, "total": 2431, "step": 2250, "steps": 10062, "mean_loss": 0.2343704104423523, "seconds_per_image": 1.3724084261804819, "train_eta": "2026-12-12T13:18:16+08:00", "updated": "2026-12-12T12:47:11+08:00"}
+{"images": 1150, "total": 2431, "step": 2300, "steps": 10062, "mean_loss": 0.233792484998703, "seconds_per_image": 1.374365179426968, "train_eta": "2026-12-12T13:18:19+08:00", "updated": "2026-12-12T12:47:46+08:00"}
+{"images": 1175, "total": 2431, "step": 2350, "steps": 10062, "mean_loss": 0.2384903734922409, "seconds_per_image": 1.3781673698686063, "train_eta": "2026-12-12T13:18:24+08:00", "updated": "2026-12-12T12:48:20+08:00"}
+{"images": 1200, "total": 2431, "step": 2400, "steps": 10062, "mean_loss": 0.23352264404296874, "seconds_per_image": 1.3700490455143153, "train_eta": "2026-12-12T13:18:13+08:00", "updated": "2026-12-12T12:48:54+08:00"}
+{"images": 1225, "total": 2431, "step": 2450, "steps": 10062, "mean_loss": 0.24359361380338668, "seconds_per_image": 1.3677772496826948, "train_eta": "2026-12-12T13:18:11+08:00", "updated": "2026-12-12T12:49:28+08:00"}
+{"images": 1250, "total": 2431, "step": 2500, "steps": 10062, "mean_loss": 0.23240206092596055, "seconds_per_image": 1.3633117584511638, "train_eta": "2026-12-12T13:18:05+08:00", "updated": "2026-12-12T12:50:03+08:00"}
+{"images": 1275, "total": 2431, "step": 2550, "steps": 10062, "mean_loss": 0.2431117305159569, "seconds_per_image": 1.37170601002872, "train_eta": "2026-12-12T13:18:16+08:00", "updated": "2026-12-12T12:50:37+08:00"}
+{"images": 1300, "total": 2431, "step": 2600, "steps": 10062, "mean_loss": 0.2525339323282242, "seconds_per_image": 1.3770260815508664, "train_eta": "2026-12-12T13:18:22+08:00", "updated": "2026-12-12T12:51:12+08:00"}
+{"images": 1325, "total": 2431, "step": 2650, "steps": 10062, "mean_loss": 0.2458698880672455, "seconds_per_image": 1.3784863088279962, "train_eta": "2026-12-12T13:18:23+08:00", "updated": "2026-12-12T12:51:46+08:00"}
+{"images": 1350, "total": 2431, "step": 2700, "steps": 10062, "mean_loss": 0.24141521096229554, "seconds_per_image": 1.3744086061604321, "train_eta": "2026-12-12T13:18:19+08:00", "updated": "2026-12-12T12:52:20+08:00"}
+{"images": 1375, "total": 2431, "step": 2750, "steps": 10062, "mean_loss": 0.2617615556716919, "seconds_per_image": 1.3663240587338805, "train_eta": "2026-12-12T13:18:10+08:00", "updated": "2026-12-12T12:52:54+08:00"}
+{"images": 1400, "total": 2431, "step": 2800, "steps": 10062, "mean_loss": 0.23639864712953568, "seconds_per_image": 1.3684589774347842, "train_eta": "2026-12-12T13:18:12+08:00", "updated": "2026-12-12T12:53:29+08:00"}
+{"images": 1425, "total": 2431, "step": 2850, "steps": 10062, "mean_loss": 0.2518441677093506, "seconds_per_image": 1.3652379006147384, "train_eta": "2026-12-12T13:18:09+08:00", "updated": "2026-12-12T12:54:03+08:00"}
+{"images": 1450, "total": 2431, "step": 2900, "steps": 10062, "mean_loss": 0.23754930645227432, "seconds_per_image": 1.3699255902320147, "train_eta": "2026-12-12T13:18:14+08:00", "updated": "2026-12-12T12:54:37+08:00"}
+{"images": 1475, "total": 2431, "step": 2950, "steps": 10062, "mean_loss": 0.23920174062252045, "seconds_per_image": 1.3806065931916236, "train_eta": "2026-12-12T13:18:25+08:00", "updated": "2026-12-12T12:55:12+08:00"}
+{"images": 1500, "total": 2431, "step": 3000, "steps": 10062, "mean_loss": 0.2614900788664818, "seconds_per_image": 1.3922362903133034, "train_eta": "2026-12-12T13:18:36+08:00", "updated": "2026-12-12T12:55:47+08:00"}
+{"images": 1525, "total": 2431, "step": 3050, "steps": 10062, "mean_loss": 0.24860504359006882, "seconds_per_image": 1.3909984374418856, "train_eta": "2026-12-12T13:18:35+08:00", "updated": "2026-12-12T12:56:22+08:00"}
+{"images": 1550, "total": 2431, "step": 3100, "steps": 10062, "mean_loss": 0.24998620957136153, "seconds_per_image": 1.393166012968868, "train_eta": "2026-12-12T13:18:37+08:00", "updated": "2026-12-12T12:56:57+08:00"}
+{"images": 1575, "total": 2431, "step": 3150, "steps": 10062, "mean_loss": 0.24301870182156562, "seconds_per_image": 1.3848546620458364, "train_eta": "2026-12-12T13:18:29+08:00", "updated": "2026-12-12T12:57:31+08:00"}
+{"images": 1600, "total": 2431, "step": 3200, "steps": 10062, "mean_loss": 0.2553978943824768, "seconds_per_image": 1.3805352265946567, "train_eta": "2026-12-12T13:18:26+08:00", "updated": "2026-12-12T12:58:06+08:00"}
+{"images": 1625, "total": 2431, "step": 3250, "steps": 10062, "mean_loss": 0.23948401600122451, "seconds_per_image": 1.3874216909520327, "train_eta": "2026-12-12T13:18:32+08:00", "updated": "2026-12-12T12:58:41+08:00"}
+{"images": 1650, "total": 2431, "step": 3300, "steps": 10062, "mean_loss": 0.24187729507684708, "seconds_per_image": 1.3819764191284776, "train_eta": "2026-12-12T13:18:27+08:00", "updated": "2026-12-12T12:59:15+08:00"}
+{"images": 1675, "total": 2431, "step": 3350, "steps": 10062, "mean_loss": 0.2463942477107048, "seconds_per_image": 1.3867085718549788, "train_eta": "2026-12-12T13:18:31+08:00", "updated": "2026-12-12T12:59:49+08:00"}
+{"images": 1700, "total": 2431, "step": 3400, "steps": 10062, "mean_loss": 0.245854275226593, "seconds_per_image": 1.381576557457447, "train_eta": "2026-12-12T13:18:27+08:00", "updated": "2026-12-12T13:00:24+08:00"}
+{"images": 1725, "total": 2431, "step": 3450, "steps": 10062, "mean_loss": 0.2515195226669312, "seconds_per_image": 1.3893866159953177, "train_eta": "2026-12-12T13:18:33+08:00", "updated": "2026-12-12T13:00:59+08:00"}
+{"images": 1750, "total": 2431, "step": 3500, "steps": 10062, "mean_loss": 0.2371014326810837, "seconds_per_image": 1.387271787878126, "train_eta": "2026-12-12T13:18:31+08:00", "updated": "2026-12-12T13:01:34+08:00"}
+{"images": 1775, "total": 2431, "step": 3550, "steps": 10062, "mean_loss": 0.24329991459846498, "seconds_per_image": 1.3865511328913271, "train_eta": "2026-12-12T13:18:30+08:00", "updated": "2026-12-12T13:02:08+08:00"}
+{"images": 1800, "total": 2431, "step": 3600, "steps": 10062, "mean_loss": 0.25431848406791685, "seconds_per_image": 1.378783621545881, "train_eta": "2026-12-12T13:18:25+08:00", "updated": "2026-12-12T13:02:42+08:00"}
+{"images": 1825, "total": 2431, "step": 3650, "steps": 10062, "mean_loss": 0.2589867761731148, "seconds_per_image": 1.377984608989209, "train_eta": "2026-12-12T13:18:25+08:00", "updated": "2026-12-12T13:03:17+08:00"}
+{"images": 1850, "total": 2431, "step": 3700, "steps": 10062, "mean_loss": 0.24244670450687408, "seconds_per_image": 1.376460681296885, "train_eta": "2026-12-12T13:18:24+08:00", "updated": "2026-12-12T13:03:51+08:00"}
+{"images": 1875, "total": 2431, "step": 3750, "steps": 10062, "mean_loss": 0.2425475561618805, "seconds_per_image": 1.3744101117365062, "train_eta": "2026-12-12T13:18:22+08:00", "updated": "2026-12-12T13:04:25+08:00"}
+{"images": 1900, "total": 2431, "step": 3800, "steps": 10062, "mean_loss": 0.2471514195203781, "seconds_per_image": 1.3743412504903971, "train_eta": "2026-12-12T13:18:23+08:00", "updated": "2026-12-12T13:05:00+08:00"}
+{"images": 1925, "total": 2431, "step": 3850, "steps": 10062, "mean_loss": 0.25780618846416475, "seconds_per_image": 1.3783634454943239, "train_eta": "2026-12-12T13:18:25+08:00", "updated": "2026-12-12T13:05:35+08:00"}
+{"images": 1950, "total": 2431, "step": 3900, "steps": 10062, "mean_loss": 0.23628371179103852, "seconds_per_image": 1.3861501826904714, "train_eta": "2026-12-12T13:18:29+08:00", "updated": "2026-12-12T13:06:09+08:00"}
+{"images": 1975, "total": 2431, "step": 3950, "steps": 10062, "mean_loss": 0.24983109384775162, "seconds_per_image": 1.385737692937255, "train_eta": "2026-12-12T13:18:29+08:00", "updated": "2026-12-12T13:06:44+08:00"}
+{"images": 2000, "total": 2431, "step": 4000, "steps": 10062, "mean_loss": 0.23404237031936645, "seconds_per_image": 1.3882359698414803, "train_eta": "2026-12-12T13:18:30+08:00", "updated": "2026-12-12T13:07:19+08:00"}
+{"images": 2025, "total": 2431, "step": 4050, "steps": 10062, "mean_loss": 0.24059969902038575, "seconds_per_image": 1.386142191570252, "train_eta": "2026-12-12T13:18:29+08:00", "updated": "2026-12-12T13:07:53+08:00"}
+{"images": 2050, "total": 2431, "step": 4100, "steps": 10062, "mean_loss": 0.2441039863228798, "seconds_per_image": 1.3821418211795389, "train_eta": "2026-12-12T13:18:27+08:00", "updated": "2026-12-12T13:08:28+08:00"}
+{"images": 2075, "total": 2431, "step": 4150, "steps": 10062, "mean_loss": 0.24573549300432204, "seconds_per_image": 1.3800485570915044, "train_eta": "2026-12-12T13:18:26+08:00", "updated": "2026-12-12T13:09:02+08:00"}
+{"images": 2100, "total": 2431, "step": 4200, "steps": 10062, "mean_loss": 0.2445905476808548, "seconds_per_image": 1.3759416680783034, "train_eta": "2026-12-12T13:18:25+08:00", "updated": "2026-12-12T13:09:37+08:00"}
+{"images": 2125, "total": 2431, "step": 4250, "steps": 10062, "mean_loss": 0.2425694954395294, "seconds_per_image": 1.370651783887297, "train_eta": "2026-12-12T13:18:23+08:00", "updated": "2026-12-12T13:10:11+08:00"}
+{"images": 2150, "total": 2431, "step": 4300, "steps": 10062, "mean_loss": 0.22890887469053267, "seconds_per_image": 1.3703832109458745, "train_eta": "2026-12-12T13:18:23+08:00", "updated": "2026-12-12T13:10:45+08:00"}
+{"images": 2175, "total": 2431, "step": 4350, "steps": 10062, "mean_loss": 0.2408602237701416, "seconds_per_image": 1.370293438155204, "train_eta": "2026-12-12T13:18:23+08:00", "updated": "2026-12-12T13:11:19+08:00"}
+{"images": 2200, "total": 2431, "step": 4400, "steps": 10062, "mean_loss": 0.2430642145872116, "seconds_per_image": 1.377925977203995, "train_eta": "2026-12-12T13:18:25+08:00", "updated": "2026-12-12T13:11:54+08:00"}
+{"images": 2225, "total": 2431, "step": 4450, "steps": 10062, "mean_loss": 0.23801299944519996, "seconds_per_image": 1.3855092369019986, "train_eta": "2026-12-12T13:18:27+08:00", "updated": "2026-12-12T13:12:29+08:00"}
+{"images": 2250, "total": 2431, "step": 4500, "steps": 10062, "mean_loss": 0.23571413964033128, "seconds_per_image": 1.373313883226365, "train_eta": "2026-12-12T13:18:24+08:00", "updated": "2026-12-12T13:13:02+08:00"}
+{"images": 2275, "total": 2431, "step": 4550, "steps": 10062, "mean_loss": 0.24386130422353744, "seconds_per_image": 1.3749504941515625, "train_eta": "2026-12-12T13:18:24+08:00", "updated": "2026-12-12T13:13:37+08:00"}
+{"images": 2300, "total": 2431, "step": 4600, "steps": 10062, "mean_loss": 0.24674106270074844, "seconds_per_image": 1.3735699199140072, "train_eta": "2026-12-12T13:18:24+08:00", "updated": "2026-12-12T13:14:12+08:00"}
+{"images": 2325, "total": 2431, "step": 4650, "steps": 10062, "mean_loss": 0.25395667999982835, "seconds_per_image": 1.3818623046390712, "train_eta": "2026-12-12T13:18:26+08:00", "updated": "2026-12-12T13:14:46+08:00"}
+{"images": 2350, "total": 2431, "step": 4700, "steps": 10062, "mean_loss": 0.24163556843996048, "seconds_per_image": 1.3802132268436254, "train_eta": "2026-12-12T13:18:25+08:00", "updated": "2026-12-12T13:15:21+08:00"}
+{"images": 2375, "total": 2431, "step": 4750, "steps": 10062, "mean_loss": 0.2321867224574089, "seconds_per_image": 1.3751929383724928, "train_eta": "2026-12-12T13:18:25+08:00", "updated": "2026-12-12T13:15:55+08:00"}
+{"images": 2400, "total": 2431, "step": 4800, "steps": 10062, "mean_loss": 0.24735015094280244, "seconds_per_image": 1.3741333200596273, "train_eta": "2026-12-12T13:18:25+08:00", "updated": "2026-12-12T13:16:29+08:00"}
+{"images": 2425, "total": 2431, "step": 4850, "steps": 10062, "mean_loss": 0.2560095801949501, "seconds_per_image": 1.378546731453389, "train_eta": "2026-12-12T13:18:25+08:00", "updated": "2026-12-12T13:17:04+08:00"}
+{"images": 2431, "total": 2431, "step": 4862, "steps": 10062, "mean_loss": 0.25291511168082553, "seconds_per_image": 1.3791692728176712, "train_eta": "2026-12-12T13:18:25+08:00", "updated": "2026-12-12T13:17:12+08:00"}
+replay 5000 0.24401
+replay 5500 0.24036
+replay 6000 0.24543
+replay 6500 0.24436
+replay 7000 0.23881
+replay 7500 0.24144
+replay 8000 0.23812
+replay 8500 0.23991
+replay 9000 0.23659
+replay 9500 0.2348
+replay 10000 0.23884
+对话备份_20261212.zip，80 个文件，SHA-256 1427566274d94ac75c09b4b4be4c87b1e23fb51022f4be5707dfd75b566d1f37
+verified backup single_review_d1124ff7308b84af_261212.zip
+trained 10062

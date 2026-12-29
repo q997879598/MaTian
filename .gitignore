@@ -19,9 +19,10 @@ code/SegMAN/pretrained/
 *.pth.tar
 code/SegMAN/segmentation/outputs/
 
-# 仅保留归档工具，禁止公开对话、个人材料和运行时凭据
-/PROJECT_MEMORY/*
-!/PROJECT_MEMORY/续写_20261128.py
+# 私人归档只保存在本机，仓库仅保留工具源码
+/PROJECT_MEMORY/
+/code/项目资料/备份工具/*
+!/code/项目资料/备份工具/续写_20261128.py
 .env
 .env.*
 *.key

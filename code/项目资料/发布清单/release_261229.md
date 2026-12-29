@@ -15,6 +15,6 @@
 | [prediction_masks_261229.zip](https://github.com/q997879598/MaTian/releases/download/segman-19580-261229/prediction_masks_261229.zip) | 45.52 | 历次实验生成的 PNG 掩膜，共 4878 个文件 |
 | [visual_reports_261229.zip](https://github.com/q997879598/MaTian/releases/download/segman-19580-261229/visual_reports_261229.zip) | 165.74 | 衍生图片与 PDF 报告，共 395 个文件 |
 
-校验值见 [SHA256SUMS_261229.txt](SHA256SUMS_261229.txt)。在包含全部十个附件的目录运行 `sha256sum -c /path/to/MaTian/docs/SHA256SUMS_261229.txt`。
+校验值见 [SHA256SUMS_261229.txt](SHA256SUMS_261229.txt)。在包含全部十个附件的目录运行 `sha256sum -c /path/to/MaTian/code/项目资料/发布清单/SHA256SUMS_261229.txt`。
 
 导出包名称中的 Q88_64 是本地验证集数值。官方隐藏测试结果以 MaCVi 提交记录为准。请勿将已提交的预测当作新结果重复提交。

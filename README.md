@@ -16,9 +16,17 @@ cd MaTian
 | 运行本地回放服务或核验历史结果 | Python 3.10、NumPy、Pillow | [无卡验证](#无卡验证) |
 | 对新照片实际分割 | NVIDIA GPU、CUDA 扩展、五份权重 | [安装推理环境](#安装推理环境) → [恢复模型](#恢复模型) → [新照片推理](#新照片推理) |
 | 重新验证或训练分支 | 推理环境、LaRS 数据 | [实验复现](#实验复现) |
-| 查找历史文件 | [Release 附件](docs/release_261229.md) · [大文件清单](docs/large_files_261229.tsv) | [文件范围](#文件范围) |
+| 查找历史文件 | [Release 附件](code/项目资料/发布清单/release_261229.md) · [大文件清单](code/项目资料/发布清单/large_files_261229.tsv) | [文件范围](#文件范围) |
 
 除明确切换路径的步骤外，下文命令均在克隆后的 `MaTian` 根目录执行。示例使用 Bash。以下代码和实验记录对应 2026-12-29 归档。
+
+## 仓库目录
+
+| 目录 | 内容 |
+|---|---|
+| [code](code/) | [SegMAN 模型](code/SegMAN/)、[单图感知系统](code/System1228/)和[项目资料](code/项目资料/) |
+| [proposal](proposal/) | 开题报告 |
+| [thesis](thesis/) | [临时论文大纲与研究进度](thesis/船舶雾航环境感知_论文详细大纲与研究进度.md) |
 
 ## 网页操作
 
@@ -202,20 +210,22 @@ python code/System1228/experiment_261229.py train large --paired-fog --out exper
 
 ### 源码与论文
 
-- [临时论文大纲与进度](thesis/船舶雾航环境感知_论文详细大纲与研究进度.md) · [开题报告](proposal/) · [架构图及论文材料](thesis/)。大纲中未勾选的功能或实验属于后续计划。
+- [临时论文大纲与进度](thesis/船舶雾航环境感知_论文详细大纲与研究进度.md) · [开题报告](proposal/) · [架构图及论文附件](code/项目资料/论文附件/)。大纲中未勾选的功能或实验属于后续计划。
 - [网页代码](code/System1228/) 负责图像导入、标签叠加、单目几何、风险计算及结果导出。[serve_261228.py](code/System1228/serve_261228.py) 将新照片转换为 BGR，调用 `SupportedZoom().predict(bgr, "confirmed60")`。
 - [SegMAN-B 像素融合配置](code/SegMAN/segmentation/local_configs/segman/base/segman_b_pixel_maritime_20261128.py) 与 [像素融合实现](code/SegMAN/segmentation/mmseg/models/segmentors/pixel_maritime_20261128.py) 使用四个尺度。两条 DINOv2 分支提供上下文和局部信息。[分块推理](code/SegMAN/segmentation/tools/water_zoom_261129.py) 与 [候选判定](code/SegMAN/segmentation/tools/supported_zoom_261129.py) 处理水域小目标及孤立响应。
-- [训练、校准、导出脚本](code/SegMAN/segmentation/tools/) 和 [原始实验记录](code/SegMAN/segmentation/outputs/) 保留日期后缀。261212 复核版未通过筛选，261222 岸线复核为研究分支。旧脚本可能写入固定输出目录或开发机的 PROJECT_MEMORY，运行前检查路径，建议在独立副本中实验。[早期源码](archive/early_261229/) 从两个历史结果包中恢复，仅作追溯。
+- [训练、校准、导出脚本](code/SegMAN/segmentation/tools/) 和 [原始实验记录](code/SegMAN/segmentation/outputs/) 保留日期后缀。261212 复核版未通过筛选，261222 岸线复核为研究分支。旧脚本可能写入固定输出目录或开发机的 PROJECT_MEMORY，运行前检查路径，建议在独立副本中实验。[早期源码](code/项目资料/早期源码_261229/) 从两个历史结果包中恢复，仅作追溯。
 - 上游代码及数据请遵守各自许可和引用要求，参见 [SegMAN](https://github.com/yunxiangfu2001/SegMAN)、[上游许可证](code/SegMAN/LICENSE)、[DINOv2](https://github.com/facebookresearch/dinov2) 和 [LaRS 评测器](https://github.com/lojzezust/lars_evaluator)。
+
+仅在复用开发机的旧归档流程时，才需要把[备份工具](code/项目资料/备份工具/续写_20261128.py)复制到本机的 `PROJECT_MEMORY/` 并创建 `PROJECT_MEMORY/证据/`。该目录由 Git 忽略。回放、推理和独立训练均不依赖私人备份。
 
 ## 文件范围
 
-Git 主分支保留源码、配置、网页样例、论文材料、数据索引、训练日志及评测记录。权重、批量预测和报告由 [Release](https://github.com/q997879598/MaTian/releases/tag/segman-19580-261229) 单独分发。[附件位置表](docs/release_261229.md) 列出了 10 个附件的用途与恢复路径，[SHA-256](docs/SHA256SUMS_261229.txt) 可用于核验下载。以下内容未直接放入 Git 工作树。
+Git 主分支保留源码、配置、网页样例、论文材料、数据索引、训练日志及评测记录。权重、批量预测和报告由 [Release](https://github.com/q997879598/MaTian/releases/tag/segman-19580-261229) 单独分发。[附件位置表](code/项目资料/发布清单/release_261229.md) 列出了 10 个附件的用途与恢复路径，[SHA-256](code/项目资料/发布清单/SHA256SUMS_261229.txt) 可用于核验下载。以下内容未直接放入 Git 工作树。
 
 - 共 59 个文件超过 100 MiB。3 个已作为 Release 附件发布，分别为主模型 `best_pixel_maritime_20261128.pth`、联合训练模型 `joint/best_20261124.pth` 和 `best_scale_refine_20261127.pth`。其余 56 个见下表，包括 2 个可自动下载的 DINOv2 文件、51 个历史训练权重或优化器快照、1 个 SegMAN 初始权重和 2 个数据压缩包。初始权重可从上游 SegMAN 获取。
 - 不打包第三方数据集及其派生副本、MODD2 样例、个人原图、原始图库、私人对话和登录信息。网页保留缩小的演示图和标签。实验图片及报告限授权范围使用。若需要严格复现配对训练，应从原实验存储恢复 `MaSTr1325_Fog`。公开数据无法保证生成逐像素一致的雾图。
 - 忽略重复图片压缩包、第三方临时包与字体、旧日志事件文件、锁文件、半成品、缓存和符号链接。历史 `cache_20261127` 的 1019 个特征缓存可用 Release 的 `joint/best_20261124.pth` 与 LaRS 训练集在独立副本中重建。切换到 `code/SegMAN/segmentation`，执行 `PYTHONPATH="$PWD:$PWD/tools" python tools/cache_evidence_20261127.py --cache outputs/segman_b_scale_refine_20261127/cache_20261127`。
-- [完整大文件清单](docs/large_files_261229.tsv) 包括原始路径、字节数与分发方式。下表路径相对于 `code/SegMAN/`。大文件缺失不影响离线演示。
+- [完整大文件清单](code/项目资料/发布清单/large_files_261229.tsv) 包括原始路径、字节数与分发方式。下表路径相对于 `code/SegMAN/`。大文件缺失不影响离线演示。
 
 <details>
 <summary>展开查看未托管在本项目 GitHub Release 的 56 个大文件</summary>

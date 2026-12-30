@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单帧瞭望 · 分区复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#153244;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1220px;padding:24px;margin:auto}h1{font-size:26px;margin:0}small{color:#436277}
+section,header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid #bfcdd5;padding-bottom:14px}button,input{padding:9px;border:1px solid #a7bbc7;font:inherit;border-radius:5px;background:white;color:#153244}
+button{cursor:pointer}button:first-of-type{background:#086765;color:white}input{width:70px}article{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin:12px 0}
+canvas{width:100%;display:block;max-height:550px;object-fit:contain;background:#122d3c}aside{background:white;padding:18px;max-height:550px;overflow:auto}
+p{margin:12px 0}#banner{padding:10px;background:#e1ede9;border-left:4px solid #14827d;font-weight:bold}#banner.bad{background:#fbead7;border-color:#ba5b1a}
+#rows div{padding:10px 0;border-top:1px solid #d6e1e8}strong{color:#145e66}#rows .warn{color:#a34613}
+#stamp,#status{font-variant-numeric:tabular-nums} @media(max-width:780px){article{grid-template-columns:1fr}main{padding:14px}}
+</style>
+<main><header><div><h1>单帧瞭望　分区复核</h1><small id="mode"></small></div>
+<section><label>周期（秒） <input type="number" id="period" min="1" max="600" value="3"></label>
+<label>超时（秒） <input type="number" id="limit" min="0.1" max="300" step=".1" value="10"></label>
+<button id="start">开始采样</button><button id="next">单次读取</button><button id="save">导出记录</button></section></header>
+<p id="banner" role="status">正在读取首帧</p>
+<article><canvas id="frame"></canvas><aside><strong id="title">等待输入</strong><p id="stamp"></p><div id="rows"></div></aside></article>
+<section><small>黄色为障碍物，蓝色为水面，紫色为天空。T 为独立目标，B 为连续边界。</small><small id="status"></small></section>
+<p><small>纵坐标 ±2 px 与地平线 ±1% 图高联合扰动。示例参数仅供回放，未经实船测距验证。画面编号仅在本帧有效。</small></p></main>
+<script>const scenes=@@gallery@@;</script><script>@@geometry@@</script><script>@@zones@@</script>
+<script>
+const el=k=>document.getElementById(k), logs=[], now=()=>performance.now();
+let live=false,active=false,clock=null,cursor=0,token=0,previous='',stamp='',controller;
+const photo=async src=>{const i=new Image();i.src=src;await i.decode();return i};
+function clear(msg){
+  let canvas=el('frame');canvas.width=960;canvas.height=540;
+  el('title').textContent='无当前结果';el('rows').replaceChildren();el('stamp').textContent='';
+  el('banner').className='bad';el('banner').textContent=msg;
+}
+async function prepare(s,r){
+  const [img,mask]=await Promise.all([photo(s.im),photo(s.mask)]);
+  const w=mask.width,h=mask.height, cv=document.createElement('canvas');
+  if(Math.abs(img.width/img.height-w/h)>.01)throw Error('图像尺寸不匹配');
+  cv.width=w;cv.height=h;
+  const ctx=cv.getContext('2d',{willReadFrequently:true});
+  ctx.drawImage(mask,0,0);
+  const raw=ctx.getImageData(0,0,w,h),m=new Uint8Array(w*h);
+  for(let i=0;i<m.length;i++)m[i]=raw.data[4*i];
+  const t=now();
+  const a=Zones.analyze(m,w,h,live?s.calibration:{horizon:s.horizon},!live);
+  r.geometry_ms=now()-t;
+  const draw=now();
+  const pixels=new Uint32Array(raw.data.buffer);
+  const colors=[0xff25c3f7,0xffe0a729,0xffa44b5a];
+  for(let i=0;i<m.length;i++)pixels[i]=colors[m[i]];
+  ctx.putImageData(raw,0,0);
+  ctx.globalAlpha=.66;
+  ctx.drawImage(img,0,0,w,h);
+  ctx.globalAlpha=1;
+  const list=document.createDocumentFragment(),states=[];
+  for(const p of a.data){
+    const z=p.joint, valid=z.state==='分区稳定', color=!valid?'#ffd76a':z.zone==='危险'?'#ff806a':'#8ffbe4';
+    const d=Math.max(14,w/55);
+    ctx.fillStyle='#0c2738';ctx.fillRect(p.u-d,p.v-d*1.7,2*d,1.32*d);ctx.fillStyle=color;ctx.font='bold '+d+'px sans-serif';ctx.textAlign='center';
+    ctx.fillText(p.id,p.u,p.v-d*.68);ctx.beginPath();ctx.arc(p.u,p.v,d*.22,0,7);ctx.fill();
+    const item=document.createElement('div');
+    item.className=valid && z.zone==='常规'?'':'warn';
+    item.textContent=p.id+'　'+z.state+'　'+(z.reason||z.zones.join(' / ')+'　'+z.lo.toFixed(1)+'–'+z.hi.toFixed(1)+' m'+(valid?'':'　请人工确认'));
+    list.append(item);states.push(valid?z.zone:z.state);
+  }
+  r.draw_ms=now()-draw;
+  Object.assign(r,{key:s.key,source:s.source,sha256:s.sha256,stamp:s.stamp,width:w,height:h,...a});
+  const message=['危险','警戒','可能跨区','无法可靠定位','常规'].filter(k=>states.includes(k)).join(' · ')||'无独立目标或边界候选';
+  return ()=>{const f=el('frame');f.width=Math.min(w,1440);f.height=Math.round(h*f.width/w);f.getContext('2d').drawImage(cv,0,0,f.width,f.height);
+    el('title').textContent=(s.name||s.key)+'　'+a.data.length+' 个代表点';el('rows').replaceChildren(list);
+    el('banner').textContent=message+(a.overflow?'　候选超限 '+a.overflow:'');
+    el('banner').className=states.some(x=>x!=='常规')?'bad':'';};
+}
+async function sample(){
+  if(active){logs.push({input:Date.now(),status:'skip'});return}
+  active=true;
+  const id=++token, start=now(),r={input:Date.now(),version:'261230'},limit=Math.max(100,1000*Number(el('limit').value));
+  controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),limit);
+  try{
+    let s;
+    if(live){
+      const res=await fetch('/sample',{method:'POST',headers:{'X-System1228':'1','X-Previous':previous,'X-Stamp':stamp},signal:controller.signal});
+      if(res.status===204){r.status='unchanged';el('banner').textContent='暂无新图，显示上次采样结果';return}
+      if(!res.ok)throw Error(({409:'前次推理仍在运行，本周期跳过',410:'输入已过期',412:'图像与标签时间不匹配',422:'无法读取图像或标签'})[res.status]||'推理失败');
+      s=await res.json();
+      for(const k of ['read_ms','preprocess_ms','model_ms','label_ms'])r[k]=s[k];
+    }else s=scenes[cursor++%scenes.length];
+    r.receive_ms=now()-start;
+    const commit=await prepare(s,r);
+    if(id!==token||now()-start>=limit)throw Error('处理超时');
+    commit();
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    if(id!==token||now()-start>=limit)throw Error('处理超时');
+    previous=s.sha256||'';stamp=String(s.stamp||'');
+    r.display=Date.now();r.total_ms=now()-start;r.status='ok';
+    el('stamp').textContent='采样 '+new Date(r.input).toLocaleTimeString()+'　显示 '+new Date(r.display).toLocaleTimeString()+'　'+r.total_ms.toFixed(0)+' ms';
+  }catch(e){
+    r.status=e.name==='AbortError'||now()-start>=limit?'timeout':'error';
+    r.error=r.status==='timeout'?'处理超时，未采用本次结果':e.message;
+    previous='';stamp='';clear(r.error);
+  }finally{
+    clearTimeout(timer);logs.push(r);active=false;
+    el('status').textContent='记录 '+logs.length+'　跳过 '+logs.filter(a=>a.status==='skip').length+'　超时 '+logs.filter(a=>a.status==='timeout').length;
+  }
+}
+el('start').onclick=()=>{
+  if(clock){clearInterval(clock);clock=null;el('start').textContent='开始采样';return}
+  clock=setInterval(sample,Math.min(600,Math.max(1,Number(el('period').value)))*1000);
+  el('start').textContent='停止采样';sample();
+};
+el('next').onclick=sample;
+el('save').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(logs,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='monitor_261230.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+fetch('/mode').then(r=>r.json()).then(m=>{
+  live=m.live;el('mode').textContent=live?'实时文件采样 · 使用文件更新时间':'#19580 样例回放 · 示例标定 · 无模型推理';sample();
+}).catch(()=>clear('请通过 monitor_261230.py 启动'));
+</script></html>

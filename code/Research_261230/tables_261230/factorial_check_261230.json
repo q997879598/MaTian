@@ -1,0 +1,31 @@
+{
+  "arms": {
+    "A": {
+      "parameters": 51776213,
+      "new": 0
+    },
+    "B": {
+      "parameters": 51793557,
+      "new": 17344
+    },
+    "C": {
+      "parameters": 51880761,
+      "new": 104548
+    },
+    "D": {
+      "parameters": 51898105,
+      "new": 121892
+    },
+    "E": {
+      "parameters": 51898105,
+      "new": 121892
+    },
+    "Dclear": {
+      "parameters": 51898105,
+      "new": 121892
+    }
+  },
+  "sampled": 7,
+  "changed": 3,
+  "labels_identical": true
+}

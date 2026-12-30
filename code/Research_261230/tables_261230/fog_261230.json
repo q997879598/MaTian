@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "uniform": 9136,
+    "replace": 5397,
+    "positive": 8404,
+    "ADE": 2885,
+    "fog": 3575
+  },
+  "sha256": "9b202025403fcfbdaf41d913fcdc87f47046fedd59ca64ec869fdd24b12934b4",
+  "fit": 2274,
+  "paired": 1256,
+  "paired_fit": 1067,
+  "numpy": "1.26.4",
+  "groups": 49,
+  "images": 196,
+  "reasons": {
+    "fog": 10,
+    "included": 49,
+    "train_group": 50,
+    "repeat_group": 89
+  },
+  "train_hash_overlap": 0
+}

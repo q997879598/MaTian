@@ -1,0 +1,38 @@
+{
+  "sha256": {
+    "information_list.csv": "ae38971a1603aab539954a5abb8fcd734160a7b420fd3f81b73b079d4ef03db6",
+    "val.txt": "72c1a0d1b6a01607b8376e05d2351cacabfd47df45695b709141a0ab0022b5d1",
+    "calib.zip": "6035eadeb1576571794551de13d6d8fd9cf5f52b0a07c461d81e7ec2136a9aa0",
+    "detection.zip": "a7367c3a02fdfb73c9be438c40d3615ebae94787077031b658ed79a9b398fdf1",
+    "imu.zip": "bf9aad73bfa7e2c6254d9d6a4278d15762aa401b30127d5d3091ba4e64db59cd",
+    "radar.zip": "d480588a67271df833b93581c4d9617eae96b4da69c3abadac1c10de891365b6"
+  },
+  "weather": {
+    "sunny": 41217,
+    "rainy": 10363,
+    "overcast": 2174,
+    "snowy": 366
+  },
+  "val": 10824,
+  "on_water": 8732,
+  "pool": 1600,
+  "within_time_candidates": 748,
+  "natural": {
+    "n": 200,
+    "unique_radar_times": 200,
+    "with_match": 120,
+    "calibrations": 4,
+    "within_5m": 19,
+    "imu_within_100ms": 193,
+    "reprojection_px": 0.4
+  },
+  "review": {
+    "n": 120,
+    "unique_radar_times": 120,
+    "with_match": 120,
+    "calibrations": 4,
+    "within_5m": 104,
+    "imu_within_100ms": 120,
+    "reprojection_px": 0.397
+  }
+}
